@@ -6,32 +6,36 @@ Vidéo pédagogique de **L’Élan by Esra**, module 1 (vidéo 2) de l’accompa
 
 | Fichier | À quoi il sert |
 |---|---|
-| `output/construis-ta-premiere-offre-digitale.mp4` | La vidéo finale 16:9 (1920×1080, 30 i/s), avec les petits effets sonores et sans voix ni musique. |
+| `output/construis-ta-premiere-offre-digitale.mp4` | La vidéo finale 16:9 (1920×1080, 30 i/s) avec la voix off générée et les petits effets sonores, sans musique. |
+| `output/voix_off.wav` | La voix off seule, calée sur la vidéo. |
 | `output/video_sans_son.mp4` | La même vidéo sans aucun son, si tu préfères placer les effets toi-même. |
 | `output/effets_sonores.wav` | La piste des effets sonores seule (pop, clic, whoosh, ding), calée sur la vidéo. |
-| `docs/calage-voix-off.md` | Ton texte de voix off avec le minutage de chaque paragraphe, pour enregistrer en suivant l’image. |
+| `docs/calage-voix-off.md` | Le texte de la voix off avec le minutage réel de chaque paragraphe. |
+
+## Voix off
+
+La voix est générée avec **Kokoro** (modèle libre, voix française féminine `ff_siwis`), à un débit posé (vitesse 0,84) avec des respirations entre les phrases. Chaque phrase est générée séparément, puis toutes les animations sont recalées sur la durée réelle de la voix : chaque élément apparaît juste avant le mot qui lui correspond.
 
 ## Durée et découpage
 
-5 min 45 au total. Les parties suivent ton plan, avec un écran de transition rose au début des parties 2 à 6 :
+5 min 16 au total :
 
-1. Repars de ta niche : 0:00 à 0:44 (écran titre muet pendant les 3 premières secondes)
-2. Définis le résultat : 0:44 à 1:34
-3. Explique ta méthode et ce qui la distingue : 1:34 à 2:38
-4. Choisis le format et ce qui est inclus : 2:38 à 3:41
-5. Pose un premier prix : 3:41 à 4:35
-6. Résume ton offre en une phrase : 4:35 à 5:36, puis l’écran final reste affiché 9 secondes
+1. Repars de ta niche : 0:00 à 0:40 (écran titre muet pendant les 3 premières secondes)
+2. Définis le résultat : 0:40 à 1:26
+3. Explique ta méthode et ce qui la distingue : 1:26 à 2:25
+4. Choisis le format et ce qui est inclus : 2:25 à 3:25
+5. Pose un premier prix : 3:25 à 4:15
+6. Résume ton offre en une phrase : 4:15 à 5:08, puis l’écran final reste affiché 9 secondes
 
-Le minutage suppose un débit de parole naturel d’environ 145 mots par minute. Chaque élément apparaît sur le mot qui lui correspond (voir les mots en gras dans `docs/calage-voix-off.md`).
+## Modifier et reconstruire
 
-## Caler la vidéo exactement sur ton enregistrement
+- Texte de la voix off : dans `tools/cues.py` (les repères `{nom}` marquent le mot qui déclenche un élément à l’écran).
+- Débit et pauses de la voix : `SPEED`, `GAP_SENT`, `GAP_PARA` dans `tools/voice.py`.
+- Puis `./build.sh` (il faut ffmpeg, Python 3 avec numpy, soundfile et kokoro-onnx, les fichiers du modèle Kokoro dans `.models/`, Node.js et Playwright avec Chromium).
 
-Les instants d’apparition sont calculés à partir du texte de la voix off (`tools/cues.py`). Si ta lecture est plus lente ou plus rapide :
+Pour enregistrer ta propre voix à la place, lance `python3 tools/cues.py` (minutage estimé) au lieu de `tools/voice.py` dans `build.sh`, puis enregistre en suivant `docs/calage-voix-off.md`.
 
-1. Ajuste `WORD` (secondes par mot) ou la respiration de chaque partie (`lead`, `tail`) dans `tools/cues.py`.
-2. Relance `./build.sh` (il faut ffmpeg, Python 3 avec numpy, Node.js et Playwright avec Chromium).
-
-Toute l’animation se trouve dans `src/index.html` : les couleurs dans `src/style.css`, le moteur dans `src/engine.js`. Pour revoir la vidéo en direct dans un navigateur, ouvre `src/index.html?play`, ou `src/index.html?t=120` pour afficher l’image à 2:00.
+L’animation se trouve dans `src/index.html`, les couleurs dans `src/style.css` et le moteur dans `src/engine.js`. Pour la revoir en direct dans un navigateur, ouvre `src/index.html?play`.
 
 ## Consigne à coller sous la vidéo dans Skool
 

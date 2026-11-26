@@ -1,2 +1,4 @@
 output/render.log
 node_modules/
+.models/
+.cache_voix/
