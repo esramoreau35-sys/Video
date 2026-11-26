@@ -14,18 +14,18 @@ Vidéo pédagogique de **L’Élan by Esra**, module 1 (vidéo 2) de l’accompa
 
 ## Voix off
 
-La voix est générée avec **Kokoro** (modèle libre, voix française féminine `ff_siwis`), abaissée de 2,5 demi-tons (timbre préservé) pour se rapprocher de la voix de la première vidéo, à un débit posé (vitesse 0,80) avec de vraies respirations entre les phrases. Chaque phrase est générée séparément, puis toutes les animations sont recalées sur la durée réelle de la voix : chaque élément apparaît juste avant le mot qui lui correspond.
+La voix est générée avec **Kokoro** (modèle libre, voix française féminine `ff_siwis`), abaissée de 2,5 demi-tons (timbre préservé) pour se rapprocher de la voix de la première vidéo, à un débit posé (vitesse 0,74) avec de vraies respirations entre les phrases. Chaque phrase est générée séparément, puis toutes les animations sont recalées sur la durée réelle de la voix : chaque élément apparaît juste avant le mot qui lui correspond.
 
 ## Durée et découpage
 
-5 min 53 au total :
+6 min 24 au total :
 
-1. Repars de ta niche : 0:00 à 0:45 (écran titre muet pendant les 3 premières secondes)
-2. Définis le résultat : 0:45 à 1:36
-3. Explique ta méthode et ce qui la distingue : 1:36 à 2:43
-4. Choisis le format et ce qui est inclus : 2:43 à 3:50
-5. Pose un premier prix : 3:50 à 4:46
-6. Résume ton offre en une phrase : 4:46 à 5:44, puis l’écran final reste affiché 9 secondes
+1. Repars de ta niche : 0:00 à 0:49 (écran titre muet pendant les 3 premières secondes)
+2. Définis le résultat : 0:49 à 1:44
+3. Explique ta méthode et ce qui la distingue : 1:44 à 2:56
+4. Choisis le format et ce qui est inclus : 2:56 à 4:10
+5. Pose un premier prix : 4:10 à 5:11
+6. Résume ton offre en une phrase : 5:11 à 6:15, puis l’écran final reste affiché 9 secondes
 
 ## Modifier et reconstruire
 

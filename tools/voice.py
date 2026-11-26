@@ -22,10 +22,10 @@ from cues import SECTIONS, FINAL_HOLD, TOKEN, mmss  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / ".models"
 CACHE = ROOT / ".cache_voix"
-VOICE, SPEED, SR = "ff_siwis", 0.80, 24000
+VOICE, SPEED, SR = "ff_siwis", 0.74, 24000
 PITCH_SEMITONES = -2.5   # voix plus grave, proche de la première vidéo (~175 Hz)
-GAP_SENT = 0.85     # silence entre deux phrases
-GAP_PARA = 1.6      # silence entre deux paragraphes
+GAP_SENT = 0.95     # silence entre deux phrases
+GAP_PARA = 1.8      # silence entre deux paragraphes
 END_SENT = re.compile(r"[.?!…]”?$")
 
 
