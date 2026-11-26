@@ -22,9 +22,10 @@ from cues import SECTIONS, FINAL_HOLD, TOKEN, mmss  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / ".models"
 CACHE = ROOT / ".cache_voix"
-VOICE, SPEED, SR = "ff_siwis", 0.84, 24000
-GAP_SENT = 0.6      # silence entre deux phrases
-GAP_PARA = 1.25     # silence entre deux paragraphes
+VOICE, SPEED, SR = "ff_siwis", 0.80, 24000
+PITCH_SEMITONES = -2.5   # voix plus grave, proche de la première vidéo (~175 Hz)
+GAP_SENT = 0.85     # silence entre deux phrases
+GAP_PARA = 1.6      # silence entre deux paragraphes
 END_SENT = re.compile(r"[.?!…]”?$")
 
 
@@ -127,7 +128,14 @@ def main():
     peak = np.abs(track).max()
     track *= 0.71 / peak                      # crête à -3 dBFS
     (ROOT / "output").mkdir(exist_ok=True)
-    sf.write(ROOT / "output" / "voix_off.wav", track[: int(cues["video.end"] * SR)], SR, subtype="PCM_16")
+    raw = ROOT / ".cache_voix" / "voix_brute.wav"
+    sf.write(raw, track[: int(cues["video.end"] * SR)], SR, subtype="PCM_16")
+    # Abaisse la hauteur sans changer la durée ni le timbre (formants préservés)
+    import subprocess
+    ratio = 2 ** (PITCH_SEMITONES / 12)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
+                    f"rubberband=pitch={ratio:.5f}:formant=preserved:pitchq=quality:window=long",
+                    "-ar", str(SR), "-ac", "1", str(ROOT / "output" / "voix_off.wav")], check=True)
 
     out = ["# Voix off — « Construis ta première offre digitale »", "",
            f"Voix générée (Kokoro, voix française « {VOICE} »). Durée totale : **{mmss(cues['video.end'])}**.", ""]

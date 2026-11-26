@@ -14,23 +14,23 @@ Vidéo pédagogique de **L’Élan by Esra**, module 1 (vidéo 2) de l’accompa
 
 ## Voix off
 
-La voix est générée avec **Kokoro** (modèle libre, voix française féminine `ff_siwis`), à un débit posé (vitesse 0,84) avec des respirations entre les phrases. Chaque phrase est générée séparément, puis toutes les animations sont recalées sur la durée réelle de la voix : chaque élément apparaît juste avant le mot qui lui correspond.
+La voix est générée avec **Kokoro** (modèle libre, voix française féminine `ff_siwis`), abaissée de 2,5 demi-tons (timbre préservé) pour se rapprocher de la voix de la première vidéo, à un débit posé (vitesse 0,80) avec de vraies respirations entre les phrases. Chaque phrase est générée séparément, puis toutes les animations sont recalées sur la durée réelle de la voix : chaque élément apparaît juste avant le mot qui lui correspond.
 
 ## Durée et découpage
 
-5 min 16 au total :
+5 min 53 au total :
 
-1. Repars de ta niche : 0:00 à 0:40 (écran titre muet pendant les 3 premières secondes)
-2. Définis le résultat : 0:40 à 1:26
-3. Explique ta méthode et ce qui la distingue : 1:26 à 2:25
-4. Choisis le format et ce qui est inclus : 2:25 à 3:25
-5. Pose un premier prix : 3:25 à 4:15
-6. Résume ton offre en une phrase : 4:15 à 5:08, puis l’écran final reste affiché 9 secondes
+1. Repars de ta niche : 0:00 à 0:45 (écran titre muet pendant les 3 premières secondes)
+2. Définis le résultat : 0:45 à 1:36
+3. Explique ta méthode et ce qui la distingue : 1:36 à 2:43
+4. Choisis le format et ce qui est inclus : 2:43 à 3:50
+5. Pose un premier prix : 3:50 à 4:46
+6. Résume ton offre en une phrase : 4:46 à 5:44, puis l’écran final reste affiché 9 secondes
 
 ## Modifier et reconstruire
 
 - Texte de la voix off : dans `tools/cues.py` (les repères `{nom}` marquent le mot qui déclenche un élément à l’écran).
-- Débit et pauses de la voix : `SPEED`, `GAP_SENT`, `GAP_PARA` dans `tools/voice.py`.
+- Débit, hauteur et pauses de la voix : `SPEED`, `PITCH_SEMITONES`, `GAP_SENT`, `GAP_PARA` dans `tools/voice.py`.
 - Puis `./build.sh` (il faut ffmpeg, Python 3 avec numpy, soundfile et kokoro-onnx, les fichiers du modèle Kokoro dans `.models/`, Node.js et Playwright avec Chromium).
 
 Pour enregistrer ta propre voix à la place, lance `python3 tools/cues.py` (minutage estimé) au lieu de `tools/voice.py` dans `build.sh`, puis enregistre en suivant `docs/calage-voix-off.md`.
