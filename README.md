@@ -42,3 +42,20 @@ L’animation se trouve dans `src/index.html`, les couleurs dans `src/style.css`
 > Reprends les réponses de la première vidéo, puis complète les questions 4 à 7 de la fiche « Définir exactement mon offre ». Précise le résultat que ta cliente pourra obtenir, ta façon de l’aider, ce qui est inclus, le format en ligne et le tarif envisagé. Termine en écrivant ton offre en une phrase.
 >
 > Quand ta fiche est prête, passe à la leçon « Envoie-moi ta fiche ».
+
+---
+
+# Module 2 · Construis ta première offre digitale (version sans voix)
+
+Vidéo de **L’Élan by Esra** pour le module 2 (semaine 2) sur Skool : 16:9, 1920×1080, 30 i/s, **3 min 00**, sans voix off ni musique.
+
+| Fichier | À quoi il sert |
+|---|---|
+| `output/module2/construis-ta-premiere-offre-digitale-module2.mp4` | La vidéo finale à publier. |
+| `output/module2/video_sans_son.mp4` | La même vidéo, complètement muette. |
+| `output/module2/effets_sonores.wav` | La piste des effets seule. |
+| `output/module2/miniature.png` | Une image de l’écran titre, utilisable comme miniature. |
+
+Les 7 effets sonores, tous discrets, avec du silence entre eux : pop de la pastille (0:00), clic de la carte « Son problème » (0:19), pop de la pochette (0:38), pop de la bulle « Qu’est-ce qui distingue ton approche ? » (1:13), clic sur la dernière coche (1:42), crayon sur « Mon tarif envisagé » (2:07), dernier clic (2:48). L’écran final reste fixe de 2:50 à 3:00.
+
+Pour modifier : les textes et le minutage (en secondes, attributs `data-in` / `data-out`) sont dans `module2/index.html`, les couleurs dans `module2/style.css`. Pour la revoir en direct : `module2/index.html?play`. Pour reconstruire : `./module2/build.sh`.

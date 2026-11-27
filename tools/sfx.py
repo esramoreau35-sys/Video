@@ -45,7 +45,15 @@ def ding():
     s = sum(a * np.sin(2 * np.pi * f * t) for f, a in [(1318.5, 1), (1975.5, .45), (2637, .2)])
     return s * env(n, .003, .45) * .16
 
-GEN = {"pop": pop, "tick": tick, "click": click, "whoosh": whoosh, "ding": ding}
+def pencil():
+    # grattement de crayon : bruit filtré en petites touches régulières
+    n = int(1.8 * SR); t = np.arange(n) / SR
+    noise = np.convolve(rng.standard_normal(n), [1, -1], 'same')
+    strokes = (np.sin(2 * np.pi * 7.5 * t) * .5 + .5) ** 3
+    fade = np.minimum(1, t / .08) * np.minimum(1, (t[-1] - t) / .25)
+    return noise * strokes * fade * .07
+
+GEN = {"pencil": pencil, "pop": pop, "tick": tick, "click": click, "whoosh": whoosh, "ding": ding}
 
 def main(events_path, out_path, gain_db=-12.0):
     data = json.load(open(events_path))

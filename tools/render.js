@@ -5,14 +5,14 @@ const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const OUT = path.join(ROOT, 'output');
+const OUT = path.join(ROOT, process.env.OUT_DIR || 'output');
 const WORKERS = parseInt(process.argv[2] || '4');
 const FPS = parseInt(process.argv[3] || '30');
 
 async function openPage(browser) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   page.on('pageerror', e => { console.error('Erreur page :', e); process.exit(1); });
-  await page.goto('file://' + path.join(ROOT, 'src/index.html'));
+  await page.goto('file://' + path.join(ROOT, process.env.PAGE || 'src/index.html'));
   await page.waitForFunction(() => window.READY);
   await page.evaluate(() => document.fonts.ready);
   return page;

@@ -1,0 +1,33 @@
+{
+ "end": 180,
+ "events": [
+  {
+   "t": 0.4,
+   "type": "pop"
+  },
+  {
+   "t": 19.1,
+   "type": "click"
+  },
+  {
+   "t": 38.7,
+   "type": "pop"
+  },
+  {
+   "t": 73,
+   "type": "pop"
+  },
+  {
+   "t": 102.2,
+   "type": "click"
+  },
+  {
+   "t": 127.6,
+   "type": "pencil"
+  },
+  {
+   "t": 168.4,
+   "type": "click"
+  }
+ ]
+}
