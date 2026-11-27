@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Trouve une idée pour ton premier contenu</title>
+<link rel="stylesheet" href="style.css">
+<script src="cues.js"></script>
+<script src="engine.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#FF2E93"/><circle cx="11" cy="11" r="3.6" fill="#fff"/>
+    </pattern>
+    <pattern id="wood" width="120" height="40" patternUnits="userSpaceOnUse">
+      <rect width="120" height="40" fill="#EBCDB0"/><path d="M0 14 C30 10 60 18 120 12 M0 32 C40 28 80 36 120 30" stroke="#DDB894" stroke-width="3" fill="none"/>
+    </pattern>
+    <radialGradient id="light" cx="70%" cy="10%" r="80%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- petite machine (plan large) -->
+    <symbol id="sym-machine" viewBox="0 0 410 260">
+      <rect x="20" y="200" width="360" height="46" rx="14" fill="#fff" stroke="#111" stroke-width="6"/>
+      <rect x="290" y="70" width="80" height="140" rx="18" fill="#fff" stroke="#111" stroke-width="6"/>
+      <rect x="50" y="50" width="320" height="72" rx="30" fill="#fff" stroke="#111" stroke-width="6"/>
+      <rect x="40" y="50" width="88" height="122" rx="18" fill="#fff" stroke="#111" stroke-width="6"/>
+      <rect x="140" y="76" width="140" height="16" rx="8" fill="#FF2E93"/>
+      <circle cx="372" cy="112" r="34" fill="#FF2E93" stroke="#111" stroke-width="6"/>
+      <circle cx="372" cy="112" r="10" fill="#fff"/>
+      <rect x="79" y="170" width="8" height="34" fill="#111"/>
+      <rect x="62" y="196" width="42" height="9" rx="4" fill="#111"/>
+      <rect x="203" y="20" width="26" height="32" rx="4" fill="#FF2E93" stroke="#111" stroke-width="5"/>
+      <rect x="196" y="14" width="40" height="9" rx="4" fill="#111"/>
+    </symbol>
+    <!-- tête de machine (gros plan, trajet du fil) : viewBox 900x600 -->
+    <symbol id="sym-head" viewBox="0 0 900 600">
+      <rect x="0" y="0" width="900" height="600" fill="#FCE4EE"/>
+      <rect x="0" y="0" width="900" height="600" fill="url(#light)"/>
+      <rect x="0" y="530" width="900" height="70" fill="url(#wood)"/>
+      <rect x="40" y="490" width="820" height="62" rx="22" fill="#fff" stroke="#111" stroke-width="7"/>
+      <rect x="640" y="150" width="190" height="360" rx="40" fill="#fff" stroke="#111" stroke-width="7"/>
+      <rect x="80" y="150" width="760" height="140" rx="60" fill="#fff" stroke="#111" stroke-width="7"/>
+      <rect x="70" y="150" width="210" height="280" rx="40" fill="#fff" stroke="#111" stroke-width="7"/>
+      <rect x="330" y="200" width="260" height="14" rx="7" fill="#FF2E93"/>
+      <rect x="330" y="226" width="160" height="10" rx="5" fill="#FFD0E4"/>
+      <circle cx="842" cy="235" r="56" fill="#FF2E93" stroke="#111" stroke-width="7"/>
+      <circle cx="842" cy="235" r="16" fill="#fff" stroke="#111" stroke-width="5"/>
+      <!-- porte-bobine + bobine -->
+      <rect x="514" y="60" width="12" height="94" rx="4" fill="#111"/>
+      <rect x="478" y="74" width="84" height="56" rx="8" fill="#FF2E93" stroke="#111" stroke-width="6"/>
+      <path d="M486 92 H554 M486 104 H554 M486 116 H554" stroke="#fff" stroke-width="3" opacity=".7"/>
+      <rect x="470" y="64" width="100" height="12" rx="5" fill="#111"/>
+      <rect x="470" y="128" width="100" height="12" rx="5" fill="#111"/>
+      <!-- guide-fil -->
+      <rect x="306" y="140" width="40" height="14" rx="5" fill="#111"/>
+      <path d="M314 142 v-22 a12 12 0 1 1 24 0 v8" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <!-- fente de tension + molette -->
+      <rect x="176" y="178" width="26" height="226" rx="13" fill="#FFD0E4" stroke="#111" stroke-width="5"/>
+      <circle cx="240" cy="236" r="26" fill="#FF2E93" stroke="#111" stroke-width="5"/>
+      <path d="M240 216 v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <!-- releveur de fil -->
+      <rect x="42" y="200" width="80" height="16" rx="8" fill="#111"/>
+      <circle cx="56" cy="208" r="5" fill="#fff"/>
+      <!-- barre à aiguille, aiguille, pied -->
+      <rect x="150" y="428" width="14" height="30" fill="#111"/>
+      <path d="M157 456 V488" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+      <rect x="130" y="478" width="56" height="10" rx="4" fill="#111"/>
+    </symbol>
+    <!-- repères numérotés -->
+    <symbol id="sym-marks" viewBox="0 0 900 600">
+      <g font-family="Inter" font-weight="800" font-size="26" text-anchor="middle">
+        <circle cx="612" cy="100" r="24" fill="#fff" stroke="#FF2E93" stroke-width="5"/><text x="612" y="109" fill="#FF2E93">1</text>
+        <circle cx="326" cy="80" r="24" fill="#fff" stroke="#FF2E93" stroke-width="5"/><text x="326" y="89" fill="#FF2E93">2</text>
+        <circle cx="240" cy="392" r="24" fill="#fff" stroke="#FF2E93" stroke-width="5"/><text x="240" y="401" fill="#FF2E93">3</text>
+        <circle cx="56" cy="168" r="24" fill="#fff" stroke="#FF2E93" stroke-width="5"/><text x="56" y="177" fill="#FF2E93">4</text>
+        <circle cx="214" cy="462" r="24" fill="#fff" stroke="#FF2E93" stroke-width="5"/><text x="214" y="471" fill="#FF2E93">5</text>
+      </g>
+    </symbol>
+    <symbol id="sym-path" viewBox="0 0 900 600">
+      <g stroke="#FF2E93" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 16">
+        <path d="M520 100 Q420 80 330 118"/><path d="M330 118 Q200 120 189 200 L189 395"/>
+        <path d="M189 395 Q120 420 90 330 L62 212"/><path d="M62 212 Q110 300 157 476"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div class="blob" style="width:520px;height:520px;right:-160px;top:-180px"></div>
+  <div class="blob" style="width:380px;height:380px;left:-140px;bottom:-160px"></div>
+
+  <div id="topbar">
+    <div class="brand"><span class="dot"></span>L’Élan <em>by Esra</em></div>
+    <div id="stepper"><span class="lbl"></span><span class="dots"></span></div>
+  </div>
+
+  <!-- ================= SCÈNE 1 · Repars de ton offre (0:00 → 0:20) ================= -->
+  <section class="scene" data-in="0" data-out="6.6">
+    <div class="abs" style="left:160px;top:290px;width:1100px">
+      <div data-in="0.3" data-anim="pop" data-sfx="pop" class="tag" style="font-size:32px;padding:14px 30px">Module 3 · Vidéo 1</div>
+      <div class="h1" style="margin-top:44px" data-in="0.9">Trouve une idée pour</div>
+      <div class="h1 kw" style="font-size:130px;letter-spacing:-4.5px;margin-top:8px" data-in="1.4">ton premier contenu</div>
+      <svg width="960" height="60" viewBox="0 0 960 60" style="margin-top:4px"><path data-in="2.1" data-anim="draw" data-dur="0.9" d="M8 40 C 240 12, 560 12, 950 34" stroke="#111" stroke-width="10" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="abs" style="right:170px;top:300px;width:440px;height:440px" data-in="1.0" data-anim="zoom">
+      <div data-loop="float" style="width:100%;height:100%">
+        <svg viewBox="0 0 440 440" width="440" height="440">
+          <circle cx="220" cy="220" r="210" fill="#FFD0E4"/>
+          <g transform="translate(220 205)">
+            <path d="M-70 40 a95 95 0 1 1 140 0 c-18 18-24 34-24 54 h-92 c0-20-6-36-24-54z" fill="#fff" stroke="#111" stroke-width="9" stroke-linejoin="round"/>
+            <rect x="-46" y="104" width="92" height="22" rx="10" fill="#111"/>
+            <rect x="-34" y="134" width="68" height="18" rx="9" fill="#111"/>
+            <path d="M-30 40 l15 -40 15 25 15 -25 15 40" stroke="#FF2E93" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g stroke="#FF2E93" stroke-width="10" stroke-linecap="round"><path d="M220 30 v-12"/><path d="M80 90 l-12 -10"/><path d="M360 90 l12 -10"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-in="6.6" data-out="20">
+    <div class="abs h2" style="left:160px;top:170px" data-in="7.2" data-out="12.6">Reprends <span class="kw">ton offre</span> en une phrase.</div>
+    <div class="abs card" style="left:160px;top:330px;width:620px;height:560px;padding:44px 48px" data-in="7.0" data-anim="left">
+      <div class="row" style="gap:20px"><span class="ic big" data-ic="file"></span><span class="h2">Mon offre</span></div>
+      <div style="margin-top:46px;display:flex;flex-direction:column;gap:26px">
+        <div style="height:18px;width:100%;border-radius:9px;background:#F3E2EA"></div>
+        <div style="height:18px;width:88%;border-radius:9px;background:#F3E2EA"></div>
+        <div style="height:18px;width:94%;border-radius:9px;background:#F3E2EA"></div>
+        <div style="height:26px;width:76%;border-radius:13px;background:var(--pink);transform-origin:left center" data-in="9.0" data-anim="grow" data-dur="1.0"></div>
+        <div style="height:18px;width:60%;border-radius:9px;background:#F3E2EA"></div>
+      </div>
+      <div class="abs" style="right:40px;bottom:36px"><span class="ic" data-ic="pencil" data-loop="wiggle"></span></div>
+    </div>
+    <div class="bubble-l row" style="left:880px;top:420px;width:880px;gap:30px;align-items:flex-start" data-in="13.0" data-anim="right" data-sfx="pop" data-dur="0.7">
+      <span class="qmark">?</span>
+      <span class="h3" style="font-size:48px;line-height:1.22">Quelle <span class="kw">difficulté</span> ta cliente rencontre-t-elle avant d’obtenir le résultat qu’elle veut ?</span>
+    </div>
+  </section>
+
+  <!-- ================= SCÈNE 2 · Écoute les mots de ta cliente (0:20 → 0:45) ================= -->
+  <section class="scene" data-in="20" data-out="44.6">
+    <div class="abs row" style="left:120px;top:150px;gap:26px" data-in="20.3" data-anim="left">
+      <span class="num big">1</span><span class="h2">Quel est son <span class="kw">problème</span> ?</span>
+    </div>
+    <div class="photo" style="left:132px;top:300px;width:880px;height:680px" data-in="21.0" data-anim="fade">
+      <div class="kbw" data-in="21.0" data-anim="kb" data-dur="24" style="transform-origin:45% 55%">
+        <svg viewBox="0 0 820 634" width="880" height="680" preserveAspectRatio="xMidYMid slice">
+          <rect width="820" height="634" fill="#FCE4EE"/>
+          <rect width="820" height="634" fill="url(#light)"/>
+          <rect x="560" y="60" width="200" height="150" rx="14" fill="#fff" opacity=".8"/>
+          <path d="M660 60 V210 M560 135 H760" stroke="#FCE4EE" stroke-width="8"/>
+          <rect x="90" y="70" width="120" height="90" rx="10" fill="#FFD0E4"/>
+          <!-- cliente -->
+          <path d="M148 300 Q215 250 282 300 L318 480 L128 480 Z" fill="#E0127A"/>
+          <rect x="200" y="258" width="30" height="30" fill="#F4C7A9"/>
+          <circle cx="215" cy="222" r="52" fill="#F4C7A9"/>
+          <path d="M163 224 Q160 160 218 160 Q270 163 268 214 Q246 190 206 196 Q182 202 176 246 Z" fill="#3a2621"/>
+          <circle cx="168" cy="170" r="28" fill="#3a2621"/>
+          <circle cx="244" cy="220" r="5.5" fill="#111"/>
+          <path d="M232 200 l18 -4" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+          <path d="M234 252 Q244 248 254 252" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M262 318 Q320 390 400 430" stroke="#E0127A" stroke-width="36" fill="none" stroke-linecap="round"/>
+          <circle cx="404" cy="432" r="19" fill="#F4C7A9"/>
+          <!-- table, machine, tissu, bobine -->
+          <rect x="0" y="468" width="820" height="166" fill="url(#wood)"/>
+          <rect x="0" y="462" width="820" height="12" fill="#D9B48F"/>
+          <use href="#sym-machine" x="380" y="222" width="410" height="260"/>
+          <path d="M120 520 L330 506 L350 586 L130 600 Z" fill="url(#dots)" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M130 600 L350 586 L352 598 L134 612 Z" fill="#E0127A" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <g transform="translate(600 520)">
+            <rect x="-10" y="-4" width="64" height="12" rx="5" fill="#111"/>
+            <rect x="-2" y="6" width="48" height="56" rx="6" fill="#FF2E93" stroke="#111" stroke-width="5"/>
+            <rect x="-10" y="60" width="64" height="12" rx="5" fill="#111"/>
+            <path d="M46 30 C 80 40, 70 70, 110 72" stroke="#FF2E93" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="bubble-l pinkb" style="left:1090px;top:330px;width:700px" data-in="26.0" data-out="36.4" data-anim="pop" data-sfx="pop">
+      <div class="h3" style="font-size:46px;line-height:1.28">« Je veux coudre ma première pochette, mais je ne sais même pas <span class="ulw">enfiler ma machine<span class="ul" data-in="30.0" data-anim="grow" data-dur="0.8"></span></span>. »</div>
+    </div>
+    <div class="abs card col" style="left:1090px;top:400px;width:700px;gap:26px;padding:42px 44px" data-in="37.0" data-anim="up">
+      <span class="ic big" data-ic="pencil"></span>
+      <span class="h3" style="font-size:48px;line-height:1.2">Écris le problème <span class="kw">comme ta cliente te le dirait.</span></span>
+    </div>
+  </section>
+
+  <!-- ================= SCÈNE 3 · Repère où elle bloque (0:45 → 1:05) ================= -->
+  <section class="scene" data-in="45" data-out="64.6">
+    <div class="abs row" style="left:120px;top:150px;gap:26px" data-in="45.3" data-anim="left">
+      <span class="num big">2</span><span class="h2">Pourquoi elle <span class="kw">bloque</span> ?</span>
+    </div>
+    <div class="photo" style="left:132px;top:300px;width:1000px;height:680px" data-in="45.8" data-anim="fade">
+      <div class="kbw" data-in="45.8" data-anim="kb" data-dur="19" style="transform-origin:38% 30%">
+        <svg viewBox="0 0 900 612" width="1000" height="680" preserveAspectRatio="xMidYMid slice">
+          <rect width="900" height="612" fill="#FCE4EE"/>
+          <rect width="900" height="612" fill="url(#light)"/>
+          <rect x="-60" y="260" width="1020" height="260" rx="90" fill="#fff" stroke="#111" stroke-width="9"/>
+          <rect x="120" y="320" width="380" height="18" rx="9" fill="#FF2E93"/>
+          <rect x="120" y="352" width="220" height="12" rx="6" fill="#FFD0E4"/>
+          <circle cx="250" cy="440" r="48" fill="#FF2E93" stroke="#111" stroke-width="7"/>
+          <path d="M250 404 v18" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+          <rect x="0" y="520" width="900" height="92" fill="url(#wood)"/>
+          <!-- guide-fil -->
+          <rect x="308" y="246" width="64" height="20" rx="7" fill="#111"/>
+          <path d="M322 250 v-40 a18 18 0 1 1 36 0 v12" stroke="#111" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <!-- porte-bobine + bobine -->
+          <rect x="593" y="110" width="14" height="156" rx="5" fill="#111"/>
+          <rect x="535" y="120" width="130" height="18" rx="7" fill="#111"/>
+          <rect x="545" y="136" width="110" height="100" rx="12" fill="#FF2E93" stroke="#111" stroke-width="7"/>
+          <path d="M555 160 H645 M555 180 H645 M555 200 H645 M555 220 H645" stroke="#fff" stroke-width="4" opacity=".65"/>
+          <rect x="535" y="234" width="130" height="18" rx="7" fill="#111"/>
+          <!-- fil sorti, qui pend -->
+          <path d="M655 190 C 730 200, 760 280, 720 340 C 690 390, 740 420, 770 440" stroke="#FF2E93" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- main qui tient le bout du fil -->
+          <g transform="translate(770 444) rotate(-20)">
+            <rect x="-6" y="-14" width="70" height="34" rx="17" fill="#F4C7A9" stroke="#111" stroke-width="4"/>
+            <rect x="-14" y="10" width="60" height="30" rx="15" fill="#F4C7A9" stroke="#111" stroke-width="4"/>
+            <rect x="20" y="-10" width="120" height="70" rx="30" fill="#F4C7A9" stroke="#111" stroke-width="4"/>
+          </g>
+          <g data-in="51.0" data-anim="pop" data-sfx="pop"><g data-loop="bob">
+            <circle cx="420" cy="150" r="52" fill="#fff" stroke="#FF2E93" stroke-width="6"/>
+            <text x="420" y="176" font-size="76" font-weight="800" fill="#FF2E93" text-anchor="middle">?</text>
+          </g></g>
+          <path data-in="51.3" data-anim="draw" data-dur="0.6" d="M392 186 L362 214" stroke="#FF2E93" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="abs card" style="left:1200px;top:420px;width:600px;padding:44px 46px" data-in="47.5" data-out="56.8" data-anim="up">
+      <span class="h3" style="font-size:48px;line-height:1.22">Elle a sorti le fil, mais elle ne sait pas <span class="kw">par où le faire passer.</span></span>
+    </div>
+    <div class="abs card col" style="left:1200px;top:420px;width:600px;gap:26px;padding:42px 46px" data-in="57.5" data-anim="up">
+      <span class="ic big" data-ic="search"></span>
+      <span class="h3" style="font-size:48px;line-height:1.2">Repère <span class="kw">le moment</span> où elle s’arrête.</span>
+    </div>
+  </section>
+
+  <!-- ================= SCÈNE 4 · Choisis une petite action (1:05 → 1:30) ================= -->
+  <section class="scene" data-in="65" data-out="89.6">
+    <div class="abs row" style="left:120px;top:150px;gap:26px" data-in="65.3" data-anim="left">
+      <span class="num big">3</span><span class="h2">Que peux-tu lui <span class="kw">montrer</span> ?</span>
+    </div>
+    <div class="photo" style="left:132px;top:300px;width:1020px;height:680px" data-in="65.6" data-anim="fade">
+      <svg viewBox="0 0 900 600" width="1020" height="680">
+        <use href="#sym-head" x="0" y="0" width="900" height="600"/>
+        <g font-family="Inter" font-weight="800" font-size="26" text-anchor="middle">
+          <g data-in="66.6" data-anim="pop"><circle cx="612" cy="100" r="24" fill="#fff" stroke="#FF2E93" stroke-width="5"/><text x="612" y="109" fill="#FF2E93">1</text></g>
+          <g data-in="66.9" data-anim="pop"><circle cx="326" cy="80" r="24" fill="#fff" stroke="#FF2E93" stroke-width="5"/><text x="326" y="89" fill="#FF2E93">2</text></g>
+          <g data-in="67.2" data-anim="pop"><circle cx="240" cy="392" r="24" fill="#fff" stroke="#FF2E93" stroke-width="5"/><text x="240" y="401" fill="#FF2E93">3</text></g>
+          <g data-in="67.5" data-anim="pop"><circle cx="56" cy="168" r="24" fill="#fff" stroke="#FF2E93" stroke-width="5"/><text x="56" y="177" fill="#FF2E93">4</text></g>
+          <g data-in="67.8" data-anim="pop"><circle cx="214" cy="462" r="24" fill="#fff" stroke="#FF2E93" stroke-width="5"/><text x="214" y="471" fill="#FF2E93">5</text></g>
+        </g>
+        <g stroke="#FF2E93" stroke-width="9" fill="none" stroke-linecap="round">
+          <path data-in="70.6" data-anim="draw" data-dur="1.9" d="M520 100 Q420 80 330 118"/>
+          <path data-in="73.0" data-anim="draw" data-dur="2.0" d="M330 118 Q200 120 189 200 L189 395"/>
+          <path data-in="75.4" data-anim="draw" data-dur="2.0" d="M189 395 Q120 420 90 330 L62 212"/>
+          <path data-in="77.8" data-anim="draw" data-dur="2.0" d="M62 212 Q110 300 157 466"/>
+        </g>
+        <g data-in="79.8" data-anim="pop" data-sfx="click"><path d="M143 458 L171 458 L157 486 Z" fill="#FF2E93" stroke="#FF2E93" stroke-width="4" stroke-linejoin="round"/></g>
+        <!-- doigt qui suit le trajet -->
+        <g data-keys="68.4:980:760,70.2:520:100,70.6:520:100,72.5:330:118,73.0:330:118,75.0:189:395,75.4:189:395,77.4:62:212,77.8:62:212,79.8:157:476,90:157:476">
+          <g transform="rotate(-28) translate(0 14)">
+            <rect x="-13" y="0" width="26" height="96" rx="13" fill="#F4C7A9" stroke="#111" stroke-width="4"/>
+            <path d="M-20 70 h62 a30 30 0 0 1 30 30 v40 a40 40 0 0 1 -40 40 h-24 a40 40 0 0 1 -40 -40 v-40 a30 30 0 0 1 12 -30z" fill="#F4C7A9" stroke="#111" stroke-width="4"/>
+            <path d="M14 94 a10 10 0 0 1 20 0 M36 98 a10 10 0 0 1 20 0" stroke="#111" stroke-width="4" fill="none"/>
+            <rect x="-34" y="160" width="100" height="70" fill="#E0127A"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="abs card" style="left:1220px;top:420px;width:580px;padding:44px 46px" data-in="67.5" data-out="78.6" data-anim="up">
+      <span class="h3" style="font-size:48px;line-height:1.22">Montre-lui comment repérer <span class="kw">le trajet du fil</span> sur sa machine.</span>
+    </div>
+    <div class="abs card col" style="left:1220px;top:420px;width:580px;gap:26px;padding:42px 46px" data-in="81.0" data-anim="up">
+      <span class="ic big" data-ic="hand"></span>
+      <span class="h3" style="font-size:48px;line-height:1.2">Choisis <span class="kw">un seul geste</span> qu’elle peut essayer.</span>
+    </div>
+  </section>
+
+  <!-- ================= SCÈNE 5 · Le conseil devient une publication (1:30 → 2:00) ================= -->
+  <section class="scene" data-in="90" data-out="119.6">
+    <div class="abs row" style="left:120px;top:150px;gap:26px" data-in="90.3" data-anim="left">
+      <span class="num big">4</span><span class="h2">Quelle <span class="kw">publication</span> en tirer ?</span>
+    </div>
+    <div class="abs card" style="left:120px;top:360px;width:960px;padding:50px 54px" data-in="92.0" data-out="104.4" data-anim="left">
+      <span class="tag">Mon accroche</span>
+      <div class="h3" style="font-size:54px;line-height:1.22;margin-top:30px">« Tu viens d’acheter ta machine à coudre ? Voici comment repérer <span class="kw">le trajet du fil.</span> »</div>
+    </div>
+    <div class="abs card" style="left:120px;top:360px;width:960px;padding:50px 54px" data-in="105.3" data-anim="left">
+      <span class="tag dark">Ce que je montre</span>
+      <div class="row" style="margin-top:34px;gap:30px"><span class="ic big" data-ic="eye"></span>
+      <span class="h3" style="font-size:54px;line-height:1.22">Un <span class="kw">gros plan</span> sur les repères à suivre.</span></div>
+    </div>
+    <div class="phone" style="left:1290px;top:160px" data-in="90.8" data-anim="up">
+      <div class="notch"></div>
+      <div class="screen">
+        <!-- le gros plan glisse dans l'écran -->
+        <div class="abs" style="left:0;top:270px;width:368px;height:420px;background:#FCE4EE" data-in="106.4" data-anim="up" data-dur="0.8">
+          <svg viewBox="10 40 680 500" width="368" height="420" preserveAspectRatio="xMidYMid meet">
+            <use href="#sym-head" width="900" height="600"/>
+            <use href="#sym-path" width="900" height="600"/>
+            <use href="#sym-marks" width="900" height="600"/>
+          </svg>
+        </div>
+        <div class="cap" style="top:70px" data-in="92.8" data-anim="pop" data-sfx="pop">Tu viens d’acheter ta machine à coudre ? Voici comment repérer <span class="kw">le trajet du fil.</span></div>
+        <div class="abs" style="left:150px;top:420px" data-in="93.4" data-out="106.2" data-anim="pop">
+          <svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="34" fill="#fff" opacity=".9"/><path d="M27 21 L48 34 L27 47 Z" fill="#FF2E93"/></svg>
+        </div>
+        <div class="abs col" style="right:16px;bottom:120px;gap:20px">
+          <span class="ic onpink" data-ic="heart" style="background:rgba(17,17,17,.25)"></span>
+          <span class="ic onpink" data-ic="message" style="background:rgba(17,17,17,.25)"></span>
+        </div>
+        <div class="abs" style="left:22px;right:22px;bottom:34px;height:8px;border-radius:4px;background:rgba(17,17,17,.15)">
+          <div style="width:100%;height:100%;border-radius:4px;background:#FF2E93;transform-origin:left center" data-in="93" data-anim="grow" data-dur="26"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCÈNE 6 · À toi de jouer (2:00 → 2:30) ================= -->
+  <section class="scene" data-in="120" data-out="139.4">
+    <div class="abs h2" style="left:120px;top:160px;width:1120px" data-in="120.4" data-anim="left">Ouvre ta fiche <span class="kw" style="white-space:nowrap">« Ma banque de problématiques »</span></div>
+    <div class="abs col" style="left:120px;top:440px;width:1040px;gap:28px">
+      <div class="card row" data-in="125.6"><span class="chk" data-in="127.0" data-anim="check" data-sfx="click"></span><span class="h3" style="font-size:46px">Note <span class="kw">3 difficultés</span> de ta cliente idéale.</span></div>
+      <div class="card row" data-in="129.4"><span class="chk" data-in="130.6" data-anim="check" data-sfx="click"></span><span class="h3" style="font-size:46px">Choisis <span class="kw">1 difficulté</span> à traiter.</span></div>
+      <div class="card row" data-in="134.4"><span class="chk" data-in="135.8" data-anim="check" data-sfx="click"></span><span class="h3" style="font-size:46px">Complète <span class="kw">les 4 étapes</span> de ta fiche.</span></div>
+    </div>
+    <div class="abs" style="left:1270px;top:330px;width:520px;height:640px" data-in="121.2" data-anim="right">
+      <svg viewBox="0 0 520 640" width="520" height="640">
+        <rect x="20" y="20" width="480" height="600" rx="28" fill="#fff" stroke="#111" stroke-width="7"/>
+        <rect x="20" y="20" width="70" height="600" rx="28" fill="#FFD0E4"/>
+        <rect x="60" y="20" width="30" height="600" fill="#FFD0E4"/>
+        <g fill="#fff" stroke="#111" stroke-width="5"><circle cx="56" cy="110" r="13"/><circle cx="56" cy="240" r="13"/><circle cx="56" cy="370" r="13"/><circle cx="56" cy="500" r="13"/></g>
+        <rect x="130" y="70" width="230" height="22" rx="11" fill="#FF2E93"/>
+        <g stroke="#111" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path data-in="122.4" data-anim="draw" data-dur="0.9" d="M140 200 c20 -18 30 14 50 -2 s28 -16 44 2 s30 10 50 -6 s26 -8 46 4 s30 -4 54 -2"/>
+          <path data-in="123.2" data-anim="draw" data-dur="0.9" d="M140 330 c18 -16 32 12 50 -4 s30 -14 46 0 s26 12 46 -4 s30 -10 48 4"/>
+          <path data-in="124.0" data-anim="draw" data-dur="0.9" d="M140 460 c22 -16 30 12 52 -4 s26 -12 44 2 s30 8 52 -6 s26 -6 56 2"/>
+        </g>
+        <path data-in="132.0" data-anim="draw" data-dur="1.0" data-sfx="pencil" d="M290 280 C 430 278, 470 330, 420 368 C 360 404, 170 400, 120 360 C 80 326, 120 286, 250 280 C 300 278, 330 284, 350 292" stroke="#FF2E93" stroke-width="9" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- écran final : fixe de 2:20 à 2:30 -->
+  <section class="scene" data-in="139.6" style="background:var(--blush)">
+    <div class="abs row" style="left:0;right:0;top:300px;justify-content:center;gap:22px">
+      <div class="stepchip" data-in="139.9" data-anim="pop"><span class="num big">1</span><span class="h3">Problème</span></div>
+      <span class="ic plain" data-ic="arrow" data-in="140.1" data-anim="fade"></span>
+      <div class="stepchip" data-in="140.2" data-anim="pop"><span class="num big">2</span><span class="h3">Pourquoi</span></div>
+      <span class="ic plain" data-ic="arrow" data-in="140.4" data-anim="fade"></span>
+      <div class="stepchip" data-in="140.5" data-anim="pop"><span class="num big">3</span><span class="h3">Solution</span></div>
+      <span class="ic plain" data-ic="arrow" data-in="140.7" data-anim="fade"></span>
+      <div class="stepchip" style="background:var(--pink)" data-in="140.8" data-anim="pop"><span class="num big" style="background:#fff;color:var(--pink)">4</span><span class="h3" style="color:#fff">Contenu</span></div>
+    </div>
+    <div class="abs h2 center" style="left:200px;right:200px;top:660px;font-size:60px" data-in="141.2" data-anim="up">Dans la prochaine vidéo, tu transformeras ton idée en <span class="kw">premier brouillon.</span></div>
+  </section>
+
+  <div id="progress"></div>
+</div>
+</body>
+</html>
