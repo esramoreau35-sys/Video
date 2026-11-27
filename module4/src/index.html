@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tester, ajuster et avancer en autonomie</title>
+<link rel="stylesheet" href="style.css">
+<script src="cues.js"></script>
+<script src="engine.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#FF2E93"/><circle cx="11" cy="11" r="3.6" fill="#fff"/>
+    </pattern>
+    <pattern id="dots2" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#FFD0E4"/><circle cx="11" cy="11" r="3.6" fill="#FF2E93"/>
+    </pattern>
+    <pattern id="lines" width="40" height="58" patternUnits="userSpaceOnUse">
+      <rect width="40" height="58" fill="#fff"/><rect y="56" width="40" height="2" fill="#F6C3DA"/>
+    </pattern>
+    <symbol id="sym-machine" viewBox="0 0 410 260">
+      <rect x="20" y="200" width="360" height="46" rx="14" fill="#fff" stroke="#111" stroke-width="6"/>
+      <rect x="290" y="70" width="80" height="140" rx="18" fill="#fff" stroke="#111" stroke-width="6"/>
+      <rect x="50" y="50" width="320" height="72" rx="30" fill="#fff" stroke="#111" stroke-width="6"/>
+      <rect x="40" y="50" width="88" height="122" rx="18" fill="#fff" stroke="#111" stroke-width="6"/>
+      <rect x="140" y="76" width="140" height="16" rx="8" fill="#FF2E93"/>
+      <circle cx="372" cy="112" r="34" fill="#FF2E93" stroke="#111" stroke-width="6"/>
+      <circle cx="372" cy="112" r="10" fill="#fff"/>
+      <rect x="79" y="170" width="8" height="34" fill="#111"/>
+      <rect x="62" y="196" width="42" height="9" rx="4" fill="#111"/>
+      <rect x="203" y="20" width="26" height="32" rx="4" fill="#FF2E93" stroke="#111" stroke-width="5"/>
+      <rect x="196" y="14" width="40" height="9" rx="4" fill="#111"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div class="blob" style="width:620px;height:620px;right:-220px;top:-240px"></div>
+  <div class="blob" style="width:460px;height:460px;left:-180px;bottom:-200px"></div>
+  <div class="blob" style="width:200px;height:200px;right:-70px;bottom:-60px;background:var(--blush-3);opacity:.6"></div>
+
+  <div id="topbar">
+    <div class="brand"><span class="dot"></span>L’Élan <em>by Esra</em></div>
+    <div id="stepper"><span class="dots"></span></div>
+  </div>
+
+  <!-- =========================================================== -->
+  <!-- SCÈNE 1 · Par quoi continuer ? (0:00 – 0:20)                 -->
+  <!-- =========================================================== -->
+  <section class="scene" data-in="0" data-out="6.8">
+    <div class="abs" style="left:160px;top:280px;width:1150px">
+      <div data-in="0.3" data-anim="pop" data-sfx="pop" style="transform-origin:left center"><span class="tag">Module 4 — Semaine 4</span></div>
+      <div class="h1" style="margin-top:56px" data-in="1.0">Tester, ajuster</div>
+      <div class="h1 kw" style="margin-top:14px" data-in="1.8">et avancer en autonomie</div>
+      <svg width="1000" height="60" viewBox="0 0 1000 60" style="margin-top:4px"><path data-in="2.6" data-anim="draw" data-dur="0.9" d="M8 40 C 260 12, 600 12, 990 32" stroke="#111" stroke-width="10" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="abs" style="right:150px;top:300px;width:470px;height:470px" data-in="1.4" data-anim="zoom">
+      <div data-loop="float" style="width:100%;height:100%">
+        <svg viewBox="0 0 470 470" width="470" height="470">
+          <circle cx="235" cy="235" r="220" fill="#FFD0E4"/>
+          <use href="#sym-machine" x="40" y="110" width="390" height="250"/>
+          <path d="M261 140 C 300 60, 360 90, 330 40" stroke="#FF2E93" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-in="6.8" data-out="19.4">
+    <div class="lead" data-in="7.4">Tu as préparé <span class="kw">ton offre</span> et <span class="kw">ton premier contenu</span>.</div>
+    <div class="lead" style="margin-top:26px" data-in="12.6">Maintenant, comment décider <span class="kw">par quoi continuer</span>&nbsp;?</div>
+
+    <!-- fiche Mon offre -->
+    <div class="abs" style="left:150px;top:420px" data-in="8.8">
+      <div class="card" style="width:420px;height:500px;padding:0;overflow:hidden;transform:rotate(-3deg)">
+        <div style="background:var(--pink);height:96px;display:flex;align-items:center;padding:0 34px;gap:16px"><i class="ic onpink" data-ic="file" style="width:54px;height:54px"></i><span class="h3" style="color:#fff">Mon offre</span></div>
+        <div class="col" style="gap:30px;padding:40px 36px">
+          <div class="row" style="gap:18px"><span class="chk on" style="width:38px;height:38px;border-width:4px"></span><span style="height:14px;width:250px;border-radius:7px;background:#F6C3DA;display:block"></span></div>
+          <div class="row" style="gap:18px"><span class="chk on" style="width:38px;height:38px;border-width:4px"></span><span style="height:14px;width:200px;border-radius:7px;background:#F6C3DA;display:block"></span></div>
+          <div class="row" style="gap:18px"><span class="chk on" style="width:38px;height:38px;border-width:4px"></span><span style="height:14px;width:270px;border-radius:7px;background:#F6C3DA;display:block"></span></div>
+          <div class="row" style="gap:18px"><span class="chk on" style="width:38px;height:38px;border-width:4px"></span><span style="height:14px;width:170px;border-radius:7px;background:#F6C3DA;display:block"></span></div>
+          <div style="margin-top:6px;font-size:44px;font-weight:800;color:var(--pink)">€</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- téléphone Mon premier contenu -->
+    <div class="phone" style="left:670px;top:390px;width:300px;height:580px" data-in="10.0">
+      <div class="notch"></div>
+      <div class="screen">
+        <svg viewBox="0 0 264 544" width="264" height="544" style="position:absolute;inset:0">
+          <rect width="264" height="544" fill="#FFD0E4"/>
+          <use href="#sym-machine" x="22" y="150" width="220" height="140"/>
+          <circle cx="132" cy="222" r="42" fill="#fff" opacity=".92"/>
+          <path d="M120 200 L152 222 L120 244 Z" fill="#FF2E93"/>
+          <rect x="22" y="330" width="220" height="8" rx="4" fill="#fff"/>
+          <rect x="22" y="330" width="90" height="8" rx="4" fill="#FF2E93"/>
+        </svg>
+        <div style="position:absolute;left:22px;right:22px;bottom:70px;font-size:28px;font-weight:800;line-height:1.15">Mon premier contenu</div>
+        <div style="position:absolute;right:26px;top:80px"><span class="ic plain" data-ic="heart" style="width:50px;height:50px"></span></div>
+      </div>
+    </div>
+
+    <!-- flèche + carte Ma prochaine action -->
+    <svg class="abs" style="left:1010px;top:600px" width="260" height="120" viewBox="0 0 260 120">
+      <path data-in="14.6" data-anim="draw" data-dur="0.9" d="M10 70 C 80 20, 160 20, 230 60" stroke="#FF2E93" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path data-in="15.3" data-anim="fade" d="M200 36 L236 62 L196 82" stroke="#FF2E93" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="abs" style="left:1300px;top:470px" data-in="15.6" data-anim="pop">
+      <div class="card outline" style="width:470px;height:360px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;padding:44px">
+        <span class="ic big" data-ic="target"></span>
+        <span class="h2" style="font-size:54px">Ma prochaine <span class="kw">action</span></span>
+      </div>
+      <div class="abs" style="right:-24px;top:-40px" data-in="16.4" data-anim="pop"><div data-loop="bob"><span class="num" style="width:84px;height:84px;font-size:52px">?</span></div></div>
+    </div>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SCÈNE 2 · Choisis ce que tu veux vérifier (0:20 – 0:47)      -->
+  <!-- =========================================================== -->
+  <section class="scene" data-in="19.6" data-out="46.4">
+    <div class="stephead" data-in="20.1" data-anim="left"><span class="num">1</span><span class="h2">Je choisis <span class="kw">une question</span></span></div>
+  </section>
+
+  <section class="scene" data-in="19.6" data-out="33.2">
+    <div class="lead abs" style="left:120px;top:300px" data-in="22.0">Reprends ta phrase de la phase précédente.</div>
+    <!-- carnet -->
+    <div class="abs" style="left:310px;top:430px;width:1300px;height:520px" data-in="23.2" data-anim="zoom">
+      <div class="abs" style="left:0;top:0;width:650px;height:520px;transform-origin:right center" data-in="24.4" data-anim="grow" data-dur="1.1">
+        <div style="width:100%;height:100%;border-radius:26px 0 0 26px;box-shadow:var(--shadow);overflow:hidden">
+          <svg width="650" height="520"><rect width="650" height="520" fill="url(#lines)"/><rect x="70" width="4" height="520" fill="#FFB3D3"/>
+            <path d="M120 120 h300 M120 178 h220" stroke="#e9d9e0" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="520" cy="400" r="54" fill="#FFE3EF"/><path d="M496 400 l16 16 l32 -34" stroke="#FF2E93" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="abs" style="left:650px;top:0;width:650px;height:520px;border-radius:0 26px 26px 0;box-shadow:var(--shadow);overflow:hidden">
+        <svg width="650" height="520" style="position:absolute;inset:0"><rect width="650" height="520" fill="url(#lines)"/></svg>
+        <div class="hand" style="position:absolute;left:56px;top:150px;width:560px;font-size:50px;line-height:1.35" data-in="25.8" data-anim="type" data-dur="2.4">«&nbsp;Cette semaine, je veux vérifier si…&nbsp;»</div>
+        <div class="abs" style="left:56px;top:370px;width:300px;height:8px;border-radius:4px;background:var(--pink);transform-origin:left center" data-in="28.6" data-anim="grow"></div>
+      </div>
+      <div class="abs" style="left:640px;top:-10px;width:20px;height:540px;border-radius:10px;background:#111"></div>
+      <!-- couverture qui s'ouvre -->
+      <div class="abs" style="left:650px;top:-6px;width:660px;height:532px;transform-origin:left center" data-in="24.4" data-anim="shrink" data-dur="1.1">
+        <div style="width:100%;height:100%;border-radius:0 30px 30px 0;box-shadow:var(--shadow);overflow:hidden">
+          <svg width="660" height="532"><rect width="660" height="532" fill="url(#dots)"/><rect x="170" y="200" width="320" height="120" rx="20" fill="#fff"/><rect x="560" width="40" height="532" fill="#111" opacity=".85"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-in="33.2" data-out="46.4">
+    <!-- courte vidéo de couture dans un téléphone -->
+    <div class="phone" style="left:150px;top:270px;width:360px;height:700px" data-in="33.7">
+      <div class="notch"></div>
+      <div class="screen">
+        <svg viewBox="0 0 324 664" width="324" height="664" style="position:absolute;inset:0">
+          <rect width="324" height="664" fill="#FFE3EF"/>
+          <!-- tissu qui défile -->
+          <g data-loop="scroll" data-amp="0.7"><rect x="-44" y="430" width="420" height="234" fill="url(#dots2)"/><path d="M-44 520 H376" stroke="#111" stroke-width="5" stroke-dasharray="16 12"/></g>
+          <!-- bras de la machine -->
+          <rect x="-20" y="60" width="370" height="150" rx="40" fill="#fff" stroke="#111" stroke-width="7"/>
+          <rect x="40" y="96" width="180" height="18" rx="9" fill="#FF2E93"/>
+          <rect x="140" y="200" width="56" height="70" rx="10" fill="#fff" stroke="#111" stroke-width="7"/>
+          <!-- aiguille -->
+          <g data-loop="needle" data-amp="2.6">
+            <rect x="160" y="262" width="16" height="96" rx="6" fill="#d8d8d8" stroke="#111" stroke-width="5"/>
+            <rect x="165" y="350" width="6" height="74" fill="#111"/>
+          </g>
+          <rect x="120" y="404" width="96" height="22" rx="8" fill="#111"/>
+          <!-- fil -->
+          <path d="M60 60 C 60 20, 120 20, 168 40 L 168 270" stroke="#FF2E93" stroke-width="5" fill="none"/>
+          <!-- lecture -->
+          <rect x="24" y="620" width="276" height="10" rx="5" fill="#fff"/>
+          <rect data-in="34.2" data-anim="grow" data-dur="11.5" x="24" y="620" width="276" height="10" rx="5" fill="#FF2E93" style="transform-origin:left center;transform-box:fill-box"/>
+          <circle cx="294" cy="40" r="10" fill="#FF2E93" data-loop="blink"/>
+        </svg>
+      </div>
+    </div>
+    <div class="abs" style="left:680px;top:330px" data-in="35.6" data-anim="pop"><span class="tag dark">Exemple</span></div>
+    <div class="abs h2" style="left:680px;top:440px;width:1150px;line-height:1.35" data-in="36.6">
+      Après ma vidéo, ma cliente sait-elle<br>
+      <span class="kw" style="position:relative;display:inline-block">où faire passer le fil<svg style="position:absolute;left:-6px;bottom:-26px" width="580" height="34" viewBox="0 0 580 34"><path data-in="39.6" data-anim="draw" data-dur="1.0" data-sfx="pencil" d="M6 22 C 120 10, 260 8, 380 16 S 540 26, 574 12" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/></svg></span>&nbsp;?
+    </div>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SCÈNE 3 · Fais un petit test (0:47 – 1:16)                   -->
+  <!-- =========================================================== -->
+  <section class="scene" data-in="46.6" data-out="67.4">
+    <div class="stephead" data-in="47.1" data-anim="left"><span class="num">2</span><span class="h2">Je montre <span class="kw">mon travail</span></span></div>
+    <div class="lead abs" style="left:120px;top:330px;width:780px" data-in="49.0">Partage ton contenu ou ta présentation d’offre avec une personne qui <span class="kw">ressemble à ta cliente idéale</span>.</div>
+    <div class="abs row" style="left:120px;top:720px;gap:22px" data-in="51.0" data-anim="left">
+      <span class="avatar big"></span>
+      <span class="ic big" data-ic="message"></span>
+    </div>
+
+    <!-- message privé -->
+    <div class="chat" style="left:990px;top:250px;width:800px;height:730px" data-in="52.0">
+      <div class="top"><span class="avatar"></span><span style="width:160px;height:16px;border-radius:8px;background:#F6C3DA;display:block"></span><span style="margin-left:auto" class="ic plain" data-ic="message"></span></div>
+      <!-- contenu partagé -->
+      <div class="abs" style="right:34px;top:150px" data-in="53.0" data-anim="right">
+        <div style="width:420px;height:250px;border-radius:26px;border-bottom-right-radius:8px;overflow:hidden;background:var(--pink);padding:10px">
+          <svg viewBox="0 0 400 230" width="400" height="230" style="border-radius:20px;display:block"><rect width="400" height="230" fill="#FFD0E4"/><use href="#sym-machine" x="70" y="30" width="260" height="170"/><circle cx="200" cy="112" r="36" fill="#fff" opacity=".92"/><path d="M190 94 L216 112 L190 130 Z" fill="#FF2E93"/></svg>
+        </div>
+      </div>
+      <div class="msg me" style="right:34px;top:430px;width:600px" data-in="57.2" data-anim="pop" data-sfx="pop">«&nbsp;Après avoir vu ma vidéo, qu’est-ce que tu ferais en premier ?&nbsp;»</div>
+      <div class="msg her" style="left:34px;top:640px" data-in="62.6" data-anim="pop">
+        <div class="typing"><i data-loop="pulse" data-phase="0"></i><i data-loop="pulse" data-phase="0.35"></i><i data-loop="pulse" data-phase="0.7"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- la réponse, seule à l'écran -->
+  <section class="scene" data-in="67.6" data-out="75.4">
+    <div class="abs" style="left:0;right:0;top:330px;display:flex;justify-content:center">
+      <div class="row" style="gap:36px;align-items:flex-end" data-in="68.2" data-anim="pop" data-sfx="pop">
+        <span class="avatar big"></span>
+        <div class="card" style="max-width:1280px;padding:52px 64px;border-radius:44px;border-bottom-left-radius:10px">
+          <div class="h2" style="line-height:1.3">«&nbsp;J’ai compris l’idée, mais je ne vois pas <span class="kw">par où passe le fil</span>.&nbsp;»</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SCÈNE 4 · Fais un ajustement précis (1:16 – 1:47)            -->
+  <!-- =========================================================== -->
+  <section class="scene" data-in="75.6" data-out="106.4">
+    <div class="stephead" data-in="76.1" data-anim="left"><span class="num">3</span><span class="h2">Je décide <span class="kw">quoi ajuster</span></span></div>
+  </section>
+
+  <section class="scene" data-in="75.6" data-out="88.2">
+    <div class="abs row" style="left:120px;top:360px;gap:60px;align-items:stretch">
+      <div class="card" style="width:790px;padding:50px 54px" data-in="78.0">
+        <div class="row" style="gap:22px"><span class="ic big" data-ic="eye"></span><span class="h3 grey">Ce que j’ai appris</span></div>
+        <div class="h2" style="margin-top:40px;line-height:1.25">Le repère est <span class="kw">difficile à voir</span>.</div>
+      </div>
+      <div class="card outline" style="width:790px;padding:50px 54px" data-in="82.4">
+        <div class="row" style="gap:22px"><span class="ic big" data-ic="pencil"></span><span class="h3 grey">Ce que je change</span></div>
+        <div class="h2" style="margin-top:40px;line-height:1.25">J’ajoute un <span class="kw">gros plan</span> sur le passage du fil.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-in="88.2" data-out="106.4">
+    <!-- AVANT : la machine de loin -->
+    <div class="photo" style="left:120px;top:280px;width:760px;height:600px" data-in="88.8" data-anim="left">
+      <svg viewBox="0 0 760 600" width="760" height="600">
+        <rect width="760" height="600" fill="#FFF3F8"/>
+        <rect y="400" width="760" height="200" fill="#FFE3EF"/>
+        <rect x="560" y="90" width="120" height="160" rx="10" fill="#fff" stroke="#f3cfe0" stroke-width="6"/>
+        <path d="M120 110 h70 l-20 70 h-30z" fill="#FFD0E4"/><rect x="152" y="180" width="6" height="140" fill="#e0b9cb"/>
+        <rect x="80" y="384" width="600" height="22" rx="8" fill="#111"/>
+        <rect x="120" y="404" width="18" height="160" fill="#111"/><rect x="622" y="404" width="18" height="160" fill="#111"/>
+        <use href="#sym-machine" x="280" y="298" width="150" height="95"/>
+        <path d="M357 304 C 370 280, 392 290, 382 270" stroke="#FF2E93" stroke-width="2.5" fill="none"/>
+        <g data-in="91.0" data-anim="pop"><circle cx="460" cy="290" r="30" fill="#fff" stroke="#d8c6cf" stroke-width="4"/><text x="460" y="304" text-anchor="middle" font-size="40" font-weight="800" fill="#b8a9b0">?</text></g>
+      </svg>
+      <span class="tag dark">Avant</span>
+    </div>
+    <svg class="abs" style="left:892px;top:530px" width="140" height="100" viewBox="0 0 140 100">
+      <path data-in="92.2" data-anim="draw" data-dur="0.6" d="M10 50 H112 M86 22 L118 50 L86 78" stroke="#FF2E93" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <!-- APRÈS : gros plan sur la main et le repère -->
+    <div class="photo" style="left:1040px;top:280px;width:760px;height:600px;box-shadow:var(--shadow), inset 0 0 0 6px var(--pink)" data-in="93.2" data-anim="zoom" data-sfx="click">
+      <svg viewBox="0 0 760 600" width="760" height="600">
+        <rect width="760" height="600" fill="#FFE3EF"/>
+        <!-- tête de machine en gros plan -->
+        <rect x="-40" y="-40" width="560" height="230" rx="60" fill="#fff" stroke="#111" stroke-width="9"/>
+        <rect x="200" y="96" width="220" height="26" rx="13" fill="#FF2E93"/>
+        <rect x="300" y="186" width="110" height="200" rx="18" fill="#fff" stroke="#111" stroke-width="9"/>
+        <rect x="342" y="380" width="26" height="110" fill="#d8d8d8" stroke="#111" stroke-width="6"/>
+        <rect x="300" y="486" width="140" height="30" rx="10" fill="#111"/>
+        <rect y="516" width="760" height="84" fill="url(#dots2)"/>
+        <!-- le repère (guide-fil) -->
+        <path d="M470 250 h70 a22 22 0 0 1 0 44 h-30" stroke="#111" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <!-- trajet du fil -->
+        <path data-in="94.2" data-anim="draw" data-dur="1.4" d="M760 120 C 640 140, 560 200, 545 270 C 532 330, 470 300, 410 330 L 355 400 L 355 490" stroke="#FF2E93" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <!-- main -->
+        <g>
+          <path d="M760 300 C 700 280, 640 250, 600 250 C 576 250, 572 276, 596 284 L 650 300 C 610 304, 600 330, 630 336 L 700 340 C 690 360, 710 380, 760 380 Z" fill="#F4C7A9" stroke="#c98f6e" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M604 258 c-14 -4 -20 18 -6 24" fill="#fbe0cf"/>
+        </g>
+        <circle data-in="95.6" data-anim="draw" data-dur="0.8" cx="520" cy="272" r="72" stroke="#FF2E93" stroke-width="9" fill="none" stroke-dasharray="1"/>
+      </svg>
+      <span class="tag">Après</span>
+    </div>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SCÈNE 5 · Choisis toi-même la suite (1:47 – 2:15)            -->
+  <!-- =========================================================== -->
+  <section class="scene" data-in="106.6" data-out="134.4">
+    <div class="stephead" data-in="107.1" data-anim="left"><span class="num">4</span><span class="h2">Je choisis <span class="kw">ma prochaine action</span></span></div>
+    <div class="abs row" style="left:120px;top:300px;gap:45px;align-items:stretch">
+      <div class="card" style="width:530px;height:620px;padding:46px" data-in="109.0">
+        <span class="ic big" data-ic="heart"></span>
+        <div class="h3 kw" style="margin-top:34px">Qu’est-ce que je garde&nbsp;?</div>
+        <div class="body" style="margin-top:28px;font-size:38px;line-height:1.35;font-weight:600">L’idée de montrer le trajet du fil.</div>
+      </div>
+      <div class="card" style="width:530px;height:620px;padding:46px" data-in="115.2">
+        <span class="ic big" data-ic="refresh"></span>
+        <div class="h3 kw" style="margin-top:34px">Qu’est-ce que je teste ensuite&nbsp;?</div>
+        <div class="body" style="margin-top:28px;font-size:38px;line-height:1.35;font-weight:600">Je montre la nouvelle version à une autre débutante.</div>
+      </div>
+      <div class="card outline" style="width:530px;height:620px;padding:46px;position:relative" data-in="121.4">
+        <span class="ic big" data-ic="clock"></span>
+        <div class="h3 kw" style="margin-top:34px">Si j’attends encore un retour</div>
+        <div class="body" style="margin-top:28px;font-size:38px;line-height:1.35;font-weight:600">Je note à qui je vais demander et quand.</div>
+        <!-- mini calendrier -->
+        <div class="abs" style="left:46px;right:46px;bottom:40px;height:120px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+          <div style="background:var(--blush-2);border-radius:12px;text-align:center;padding-top:8px;font-size:20px;font-weight:800;color:var(--grey)">L</div>
+          <div style="background:var(--blush-2);border-radius:12px;text-align:center;padding-top:8px;font-size:20px;font-weight:800;color:var(--grey)">M</div>
+          <div style="background:var(--blush-2);border-radius:12px;text-align:center;padding-top:8px;font-size:20px;font-weight:800;color:var(--grey)">M</div>
+          <div style="background:var(--blush-2);border-radius:12px;text-align:center;padding-top:8px;font-size:20px;font-weight:800;color:var(--grey);position:relative">J
+            <div class="abs" style="left:-36px;top:44px" data-in="125.2" data-anim="pop" data-sfx="click"><span class="slot"><span class="ic onpink" data-ic="user"></span>18 h</span></div>
+          </div>
+          <div style="background:var(--blush-2);border-radius:12px;text-align:center;padding-top:8px;font-size:20px;font-weight:800;color:var(--grey)">V</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SCÈNE 6 · Prépare ton plan pour la suite (2:15 – 3:00)       -->
+  <!-- =========================================================== -->
+  <section class="scene" data-in="134.6">
+    <div class="h2" data-in="135.2" data-anim="left">Ton plan pour les <span class="kw">14 prochains jours</span></div>
+  </section>
+
+  <section class="scene" data-in="134.6" data-out="156.6">
+    <div class="cal" style="left:120px;top:290px;width:1680px;grid-template-rows:40px 270px 270px" data-in="136.8">
+      <div class="d">L</div><div class="d">M</div><div class="d">M</div><div class="d">J</div><div class="d">V</div><div class="d">S</div><div class="d">D</div>
+      <div class="c"><b>1</b></div>
+      <div class="c"><b>2</b><div class="ev" data-in="139.6" data-anim="pop">Ajouter le gros plan</div></div>
+      <div class="c"><b>3</b></div>
+      <div class="c"><b>4</b><div class="ev" data-in="142.8" data-anim="pop">Montrer la nouvelle version</div></div>
+      <div class="c"><b>5</b></div>
+      <div class="c we"><b>6</b></div>
+      <div class="c we"><b>7</b><div class="ev dark" data-in="146.0" data-anim="pop">Faire le point</div></div>
+      <div class="c"><b>8</b></div><div class="c"><b>9</b></div><div class="c"><b>10</b></div><div class="c"><b>11</b></div><div class="c"><b>12</b></div><div class="c we"><b>13</b></div><div class="c we"><b>14</b></div>
+    </div>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <path data-in="141.8" data-anim="draw" data-dur="0.9" d="M500 470 C 620 390, 820 390, 930 462" stroke="#FF2E93" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path data-in="142.5" data-anim="fade" d="M902 438 L936 466 L896 478" stroke="#FF2E93" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path data-in="145.0" data-anim="draw" data-dur="1.1" d="M990 470 C 1200 380, 1500 380, 1660 462" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path data-in="146.0" data-anim="fade" d="M1632 438 L1666 466 L1626 478" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </section>
+
+  <section class="scene" data-in="156.6">
+    <div class="col abs" style="left:120px;top:290px;gap:26px;width:1060px">
+      <div class="card row" style="padding:28px 36px" data-in="157.6"><span class="chk" data-in="157.6" data-anim="check"></span><span class="h3">Un <span class="kw">objectif</span> que tu choisis</span></div>
+      <div class="card row" style="padding:28px 36px" data-in="160.0"><span class="chk" data-in="160.0" data-anim="check"></span><span class="h3">Deux <span class="kw">actions</span> avec leurs dates</span></div>
+      <div class="card row" style="padding:28px 36px" data-in="162.4"><span class="chk" data-in="162.4" data-anim="check"></span><span class="h3">Ce que tu vas <span class="kw">observer</span> pour voir si tu avances</span></div>
+      <div class="card row" style="padding:28px 36px" data-in="164.8"><span class="chk" data-in="167.0" data-anim="check" data-sfx="click"></span><span class="h3">Une <span class="kw">date</span> pour faire le point</span></div>
+    </div>
+    <div class="abs" style="right:120px;top:360px;transform:rotate(2deg)">
+      <div class="card pinkc" style="width:520px;padding:46px" data-in="170.4" data-anim="pop">
+        <i class="ic onpink big" data-ic="video"></i>
+        <div class="h3" style="margin-top:26px;line-height:1.3">Dans la prochaine phase, prépare ton plan pour <span style="color:#111">notre dernière visio</span>.</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="progress"></div>
+</div>
+</body>
+</html>

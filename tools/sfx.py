@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthétise les petits effets sonores (pop, clic, tick, whoosh, ding) aux instants
+"""Synthétise les petits effets sonores (pop, clic, tick, whoosh, ding, crayon) aux instants
 exportés par la page (output/sfx_events.json) -> output/sfx.wav (48 kHz mono)."""
 import json, sys, wave
 import numpy as np
@@ -45,7 +45,17 @@ def ding():
     s = sum(a * np.sin(2 * np.pi * f * t) for f, a in [(1318.5, 1), (1975.5, .45), (2637, .2)])
     return s * env(n, .003, .45) * .16
 
-GEN = {"pop": pop, "tick": tick, "click": click, "whoosh": whoosh, "ding": ding}
+def pencil():
+    """Trait de crayon : frottement granuleux, filtré, en petits à-coups."""
+    n = int(.9 * SR); t = np.arange(n) / SR
+    noise = rng.standard_normal(n)
+    hp = np.convolve(noise, [1, -1], 'same')
+    bp = np.convolve(hp, np.ones(6) / 6, 'same')            # garde les médiums-aigus
+    grain = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 7 * t)) # petits à-coups du geste
+    e = np.minimum(1, t / .05) * np.minimum(1, (t[-1] - t) / .12)
+    return bp * grain * e * .35
+
+GEN = {"pop": pop, "tick": tick, "click": click, "whoosh": whoosh, "ding": ding, "pencil": pencil}
 
 def main(events_path, out_path, gain_db=-12.0):
     data = json.load(open(events_path))

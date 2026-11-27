@@ -2,6 +2,8 @@
 
 Vidéo pédagogique de **L’Élan by Esra**, module 1 (vidéo 2) de l’accompagnement sur Skool.
 
+> Autre vidéo dans ce dépôt : **Module 4 — Semaine 4 · Tester, ajuster et avancer en autonomie**, dans le dossier [`module4/`](module4/README.md).
+
 ## Les fichiers à utiliser
 
 | Fichier | À quoi il sert |

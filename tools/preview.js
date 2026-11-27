@@ -8,7 +8,7 @@ const path = require('path');
   const errs = [];
   page.on('pageerror', e => errs.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  await page.goto('file://' + path.resolve(__dirname, '../src/index.html'));
+  await page.goto('file://' + path.resolve(process.env.VIDEO_DIR || path.join(__dirname, '..'), 'src/index.html'));
   await page.waitForFunction(() => window.READY);
   await page.evaluate(() => document.fonts.ready);
   for (const t of times) {
