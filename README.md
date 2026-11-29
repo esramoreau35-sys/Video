@@ -10,6 +10,7 @@ Vidéo pédagogique de **L’Élan by Esra**, module 1 (vidéo 2) de l’accompa
 | `output/voix_off.wav` | La voix off seule, calée sur la vidéo. |
 | `output/video_sans_son.mp4` | La même vidéo sans aucun son, si tu préfères placer les effets toi-même. |
 | `output/effets_sonores.wav` | La piste des effets sonores seule (pop, clic, whoosh, ding), calée sur la vidéo. |
+| `docs/voix-off-a-lire.pdf` | Le texte exact de la voix off à lire, phrase par phrase, avec le minutage de chaque phrase (PDF à imprimer). |
 | `docs/calage-voix-off.md` | Le texte de la voix off avec le minutage réel de chaque paragraphe. |
 
 ## Voix off

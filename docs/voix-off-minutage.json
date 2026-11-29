@@ -1,0 +1,274 @@
+{
+ "sections": [
+  {
+   "num": 1,
+   "title": "Repars de ta niche",
+   "start": 0.0,
+   "end": 49.4,
+   "sents": [
+    {
+     "t": 3.6,
+     "text": "Dans la première vidéo, tu as choisi une niche, une personne que tu veux aider et un problème précis.",
+     "para": false
+    },
+    {
+     "t": 12.3,
+     "text": "Reprends tes trois premières réponses.",
+     "para": false
+    },
+    {
+     "t": 16.0,
+     "text": "Aujourd’hui, on va s’en servir pour construire une offre que cette personne pourra comprendre et acheter en ligne.",
+     "para": false
+    },
+    {
+     "t": 25.9,
+     "text": "On garde notre exemple.",
+     "para": true
+    },
+    {
+     "t": 28.9,
+     "text": "Ta cliente vient d’acheter une machine à coudre.",
+     "para": false
+    },
+    {
+     "t": 33.2,
+     "text": "Elle veut réaliser une pochette, mais elle bloque dès qu’elle doit enfiler sa machine.",
+     "para": false
+    },
+    {
+     "t": 40.1,
+     "text": "Maintenant, qu’est-ce que tu peux lui proposer pour l’aider à avancer ?",
+     "para": false
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "title": "Définis le résultat",
+   "start": 49.4,
+   "end": 104.6,
+   "sents": [
+    {
+     "t": 52.8,
+     "text": "Commence par te demander ce que ta cliente aura obtenu ou ce qu’elle saura faire à la fin.",
+     "para": false
+    },
+    {
+     "t": 60.7,
+     "text": "Dans notre exemple, elle repart avec une pochette qu’elle a cousue elle-même.",
+     "para": false
+    },
+    {
+     "t": 66.9,
+     "text": "Elle sait aussi enfiler sa machine et faire une couture droite.",
+     "para": false
+    },
+    {
+     "t": 72.7,
+     "text": "Quand tu décris ton offre, ce genre de détail aide ta cliente à se projeter.",
+     "para": false
+    },
+    {
+     "t": 80.6,
+     "text": "À toi.",
+     "para": true
+    },
+    {
+     "t": 82.4,
+     "text": "Complète cette phrase : “À la fin, ma cliente repart avec…",
+     "para": false
+    },
+    {
+     "t": 87.9,
+     "text": "et elle sait…”",
+     "para": false
+    },
+    {
+     "t": 90.1,
+     "text": "Si tu as plusieurs idées, choisis le résultat qui répond le plus directement au problème que tu as identifié.",
+     "para": false
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "title": "Explique ta méthode et ce qui la distingue",
+   "start": 104.6,
+   "end": 176.9,
+   "sents": [
+    {
+     "t": 108.0,
+     "text": "Ensuite, explique comment tu vas l’aider.",
+     "para": false
+    },
+    {
+     "t": 111.8,
+     "text": "Par exemple, pendant un atelier en visio, tu lui montres comment enfiler sa machine.",
+     "para": false
+    },
+    {
+     "t": 119.2,
+     "text": "Elle essaie sur la sienne, tu regardes où elle bloque et tu l’aides à refaire le geste.",
+     "para": false
+    },
+    {
+     "t": 126.2,
+     "text": "Après l’atelier, elle garde une fiche illustrée pour pouvoir recommencer seule.",
+     "para": false
+    },
+    {
+     "t": 133.9,
+     "text": "Dans cet exemple, ce qui distingue ton approche, c’est qu’ elle s’entraîne sur sa propre machine et repart avec un support qu’elle peut réutiliser.",
+     "para": true
+    },
+    {
+     "t": 146.0,
+     "text": "Ton style, c’est de montrer le geste, de la laisser essayer et de lui faire un retour.",
+     "para": false
+    },
+    {
+     "t": 154.3,
+     "text": "Si ton offre est un produit à télécharger, ta méthode peut se voir dans le produit lui-même.",
+     "para": true
+    },
+    {
+     "t": 162.6,
+     "text": "Par exemple, un patron PDF avec une photo à chaque étape ou une checklist pour vérifier son matériel avant de commencer.",
+     "para": false
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "title": "Choisis le format et ce qui est inclus",
+   "start": 176.9,
+   "end": 250.4,
+   "sents": [
+    {
+     "t": 180.3,
+     "text": "Tu peux vendre un accompagnement en ligne, un produit digital, ou combiner les deux.",
+     "para": false
+    },
+    {
+     "t": 187.6,
+     "text": "Choisis le format selon ce dont ta cliente a besoin pour atteindre le résultat.",
+     "para": false
+    },
+    {
+     "t": 195.5,
+     "text": "Si elle a besoin que quelqu’un regarde son geste en direct, tu peux proposer des ateliers en visio.",
+     "para": true
+    },
+    {
+     "t": 204.3,
+     "text": "Si elle peut avancer seule avec des consignes claires, tu peux créer un patron téléchargeable avec un tutoriel.",
+     "para": false
+    },
+    {
+     "t": 213.9,
+     "text": "Tu peux aussi proposer les deux ensemble : par exemple, trois ateliers de 45 minutes en visio, un patron PDF et une fiche illustrée.",
+     "para": false
+    },
+    {
+     "t": 227.6,
+     "text": "Écris concrètement ce que la cliente reçoit.",
+     "para": true
+    },
+    {
+     "t": 232.0,
+     "text": "Pour un accompagnement, précise la durée, le nombre de rendez-vous et les supports.",
+     "para": false
+    },
+    {
+     "t": 239.0,
+     "text": "Pour un produit digital, précise ce qu’elle télécharge ou consulte et ce qu’elle pourra en faire.",
+     "para": false
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "title": "Pose un premier prix",
+   "start": 250.4,
+   "end": 311.5,
+   "sents": [
+    {
+     "t": 253.8,
+     "text": "Pour poser un premier tarif, regarde ce que ton offre comprend et le temps qu’elle te demande.",
+     "para": false
+    },
+    {
+     "t": 261.9,
+     "text": "Trois ateliers de 45 minutes, ça fait deux heures et quart de séance.",
+     "para": false
+    },
+    {
+     "t": 268.8,
+     "text": "Si tu ajoutes 30 minutes de préparation et 15 minutes de suivi, tu arrives à trois heures de travail au total pour cette cliente.",
+     "para": false
+    },
+    {
+     "t": 281.2,
+     "text": "Pour un produit téléchargeable, pense au temps investi pour le créer et aux éventuelles mises à jour ou réponses aux questions.",
+     "para": true
+    },
+    {
+     "t": 291.3,
+     "text": "Tu peux regarder quelques offres comparables pour voir ce qui est inclus et à quel prix.",
+     "para": false
+    },
+    {
+     "t": 298.9,
+     "text": "Puis note un premier tarif.",
+     "para": false
+    },
+    {
+     "t": 302.1,
+     "text": "Si tu hésites, garde-le comme hypothèse et on en parlera en visio.",
+     "para": false
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "title": "Résume ton offre en une phrase",
+   "start": 311.5,
+   "end": 375.9,
+   "sents": [
+    {
+     "t": 314.9,
+     "text": "Maintenant, termine les questions 4 à 7 de ta fiche et rassemble tes idées en une phrase.",
+     "para": false
+    },
+    {
+     "t": 323.1,
+     "text": "Tu peux partir de ce modèle : “J’aide [qui] à [résoudre quel problème] pour [quel résultat], grâce à [mon approche].”",
+     "para": false
+    },
+    {
+     "t": 333.2,
+     "text": "Pour notre exemple, ça pourrait donner : “J’aide les débutantes qui viennent d’acheter leur machine à coudre à la prendre en main et à réaliser leur première pochette grâce à des ateliers en visio et à un patron guidé.”",
+     "para": true
+    },
+    {
+     "t": 350.8,
+     "text": "Lis ta phrase à voix haute.",
+     "para": true
+    },
+    {
+     "t": 353.8,
+     "text": "Est-ce qu’une personne qui découvre ton projet peut comprendre à qui tu t’adresses, ce que tu proposes et ce que ça lui permettra de faire ?",
+     "para": false
+    },
+    {
+     "t": 365.1,
+     "text": "S’il te reste une hésitation sur le format, le prix ou le résultat, note-la sur ta fiche pour qu’on puisse en parler ensemble.",
+     "para": false
+    }
+   ]
+  }
+ ],
+ "final": 375.5,
+ "end": 384.5
+}
