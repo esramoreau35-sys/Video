@@ -7,6 +7,7 @@ Vidéo de 40 s en 16:9 (1920×1080, 30 i/s) pour **L’Élan by Esra** sur Skool
 | `output/semaine-4-ton-planning-reutilisable.mp4` | La vidéo avec les petits effets sonores, à monter avec ta voix. |
 | `output/video_sans_son.mp4` | La même vidéo sans aucun son. |
 | `output/effets_sonores.wav` | La piste des effets seule, calée sur la vidéo. |
+| `voix-off-a-lire.pdf` | Le texte de la voix off à lire, phrase par phrase, avec le minutage. |
 
 ## Découpage
 
