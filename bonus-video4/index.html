@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le setting en DM</title>
+<style>
+  :root {
+    --champ: #F4EBDC; --champ2: #EADCC4; --ivory: #FFFCF6; --ink: #141210; --ink2: #4A433A;
+    --gold: #B8913F; --gold-d: #96732A; --gold-l: #E3C987; --line: rgba(150, 115, 42, .22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--champ); }
+  body { font-family: 'Inter', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(1200px 800px at 78% 30%, #FBF5EA 0%, rgba(251,245,234,0) 70%),
+                radial-gradient(900px 700px at 8% 100%, #EEDFC5 0%, rgba(238,223,197,0) 70%), var(--champ); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  .serif { font-family: 'Caladea', serif; font-style: italic; font-weight: 400; }
+
+  /* décor */
+  .orb { position: absolute; border-radius: 50%; border: 1.5px solid var(--line); }
+
+  /* logo */
+  #logo { left: 120px; top: 58px; display: flex; align-items: center; gap: 16px; }
+  #logo .mark { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(140deg, #D9BC78, #A9812F);
+    display: grid; place-items: center; box-shadow: 0 6px 18px rgba(150,115,42,.3); }
+  #logo .mark svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  #logo .name { font-family: 'Caladea', serif; font-size: 34px; letter-spacing: .2px; }
+  #logo .name b { font-weight: 700; font-style: normal; }
+  #logo .name i { color: var(--gold-d); }
+  #crumb { left: 120px; top: 126px; font: 600 19px 'Inter'; letter-spacing: 2.6px; text-transform: uppercase; color: var(--gold-d); }
+
+  /* colonne gauche */
+  .scene { position: absolute; left: 120px; top: 0; width: 930px; height: 1080px; }
+  .kick { position: absolute; left: 0; display: flex; align-items: center; gap: 18px; font: 600 22px 'Inter'; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-d); }
+  .kick .num { font: 400 64px 'Caladea'; font-style: italic; letter-spacing: 0; color: var(--gold); line-height: 1; }
+  .kick .bar { width: 54px; height: 2px; background: var(--gold); }
+  h1 { position: absolute; left: 0; width: 920px; font: 700 76px/1.08 'Inter Display', 'Inter'; letter-spacing: -1.8px; color: var(--ink); }
+  h1 em, h2 em { font-family: 'Caladea', serif; font-style: italic; font-weight: 400; color: var(--gold-d); letter-spacing: -.5px; }
+  h2 { position: absolute; left: 0; width: 900px; font: 700 66px/1.1 'Inter Display', 'Inter'; letter-spacing: -1.5px; }
+  .goldline { position: absolute; left: 0; height: 3px; background: linear-gradient(90deg, var(--gold), rgba(184,145,63,0)); transform-origin: left center; }
+
+  .card { position: absolute; left: 0; background: var(--ivory); border-radius: 30px; border: 1.5px solid var(--line);
+    box-shadow: 0 18px 50px rgba(110, 82, 30, .12), 0 2px 6px rgba(110,82,30,.06); }
+  .tipcard { width: 860px; padding: 34px 40px 34px 44px; display: flex; gap: 28px; align-items: center; }
+  .tipcard .ic { flex: none; width: 74px; height: 74px; border-radius: 22px; background: var(--ink); display: grid; place-items: center; }
+  .tipcard .ic svg { width: 36px; height: 36px; fill: none; stroke: var(--gold-l); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tipcard p { font: 600 38px/1.25 'Inter'; letter-spacing: -.4px; }
+  .tipcard p em { font-family: 'Caladea', serif; font-style: italic; font-weight: 400; color: var(--gold-d); font-size: 42px; }
+
+  .choice { width: 880px; padding: 30px 38px; display: flex; gap: 26px; align-items: center; }
+  .choice .ic { flex: none; width: 80px; height: 80px; border-radius: 24px; background: linear-gradient(140deg, #E2C680, #AF8834); display: grid; place-items: center; }
+  .choice .ic svg { width: 38px; height: 38px; fill: none; stroke: #fff; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .choice .need { font: 600 25px 'Inter'; color: var(--gold-d); letter-spacing: .2px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+  .choice .act { font: 700 36px/1.2 'Inter'; letter-spacing: -.5px; }
+  .choice .arrow { font: 400 30px 'Inter'; color: var(--gold); }
+
+  .hesit { position: absolute; left: 0; display: flex; align-items: center; gap: 14px; padding: 16px 26px; border-radius: 999px;
+    background: var(--ink); color: var(--champ); font: 600 27px 'Inter'; }
+  .hesit .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gold-l); }
+
+  /* puces du bas (scène 2) */
+  #chips { left: 120px; top: 900px; display: flex; align-items: center; gap: 10px; }
+  .chip { padding: 15px 22px; border-radius: 999px; background: var(--ivory); border: 1.5px solid var(--line);
+    font: 600 25px 'Inter'; letter-spacing: -.2px; box-shadow: 0 8px 22px rgba(110,82,30,.1); white-space: nowrap; }
+  .sep { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  #chipsLab { left: 122px; top: 852px; font: 600 19px 'Inter'; letter-spacing: 2.6px; text-transform: uppercase; color: var(--gold-d); }
+
+  /* chaîne finale */
+  #chain { left: 120px; top: 820px; display: flex; align-items: center; gap: 18px; }
+  .step { padding: 22px 32px; border-radius: 26px; background: var(--ivory); border: 1.5px solid var(--line); font: 700 32px 'Inter';
+    letter-spacing: -.4px; box-shadow: 0 12px 30px rgba(110,82,30,.12); white-space: nowrap; }
+  .step.last { background: var(--ink); color: var(--gold-l); border-color: var(--ink); }
+  .arr { width: 58px; height: 24px; }
+  .arr svg { width: 58px; height: 24px; fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* téléphone */
+  #phone { left: 1196px; top: 44px; width: 600px; height: 992px; border-radius: 78px; background: #151311; padding: 15px;
+    box-shadow: 0 50px 100px rgba(80, 58, 20, .28), 0 10px 26px rgba(80,58,20,.18), inset 0 0 0 2px #3A342C; }
+  #phone::after { content: ''; position: absolute; inset: -4px; border-radius: 82px; border: 2px solid rgba(201,164,92,.55); pointer-events: none; }
+  #screen { position: relative; width: 100%; height: 100%; border-radius: 64px; overflow: hidden; background: #FCF9F3; }
+  #notch { position: absolute; left: 50%; top: 14px; width: 150px; height: 40px; margin-left: -75px; border-radius: 22px; background: #151311; z-index: 5; }
+  #sbar { position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex; justify-content: space-between; align-items: center; padding: 8px 46px 0; font: 600 21px 'Inter'; z-index: 4; }
+  #sbar .r { display: flex; gap: 8px; align-items: center; }
+  #sbar .bat { width: 34px; height: 16px; border: 2px solid #141210; border-radius: 5px; padding: 1.5px; }
+  #sbar .bat i { display: block; width: 70%; height: 100%; background: #141210; border-radius: 2px; }
+  #head { position: absolute; left: 0; right: 0; top: 64px; height: 108px; display: flex; align-items: center; gap: 18px; padding: 0 30px;
+    border-bottom: 1.5px solid rgba(150,115,42,.15); background: rgba(252,249,243,.96); z-index: 3; }
+  #head .back svg { width: 30px; height: 30px; fill: none; stroke: #141210; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  #head .av { width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: linear-gradient(140deg, #E5CB86, #A9812F); }
+  #head .av div { width: 100%; height: 100%; border-radius: 50%; background: #F1E4CC; border: 3px solid #FCF9F3; display: grid; place-items: center; font: 600 26px 'Inter'; color: var(--gold-d); }
+  #head .who b { display: block; font: 700 27px 'Inter'; }
+  #head .who span { font: 500 19px 'Inter'; color: #8C8273; }
+  #head .ico { margin-left: auto; display: flex; gap: 22px; }
+  #head .ico svg { width: 32px; height: 32px; fill: none; stroke: #141210; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #msgs { position: absolute; left: 0; right: 0; top: 172px; bottom: 104px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34px, #000 100%); }
+  #feed { position: absolute; left: 0; right: 0; top: 0; }
+  #input { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; display: flex; align-items: center; gap: 16px; padding: 0 26px 14px; background: #FCF9F3; }
+  #input .field { flex: 1; height: 62px; border-radius: 31px; border: 1.5px solid rgba(150,115,42,.25); font: 500 22px 'Inter'; color: #A39886; display: flex; align-items: center; padding-left: 26px; }
+  #input .send { width: 62px; height: 62px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+  #input .send svg { width: 26px; height: 26px; fill: none; stroke: var(--gold-l); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  .item { position: absolute; left: 0; right: 0; padding: 0 26px; }
+  .bub { max-width: 456px; padding: 20px 26px 22px; border-radius: 32px; font: 500 30px/1.36 'Inter'; letter-spacing: -.25px; }
+  .esra .bub { margin-left: auto; background: var(--ink); color: #FBF4E6; border-bottom-right-radius: 10px; transform-origin: 100% 100%; }
+  .cli .bub { background: #fff; color: var(--ink); border: 1.5px solid rgba(150,115,42,.18); border-bottom-left-radius: 10px; box-shadow: 0 6px 16px rgba(110,82,30,.07); transform-origin: 0 100%; }
+  .typing .bub { width: 112px; height: 64px; padding: 0; display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .typing .bub i { width: 13px; height: 13px; border-radius: 50%; background: currentColor; opacity: .5; }
+  .esra.typing .bub i { background: var(--gold-l); }
+  .cli.typing .bub i { background: #9C8F79; }
+  .pill { display: flex; justify-content: center; }
+  .pill span { padding: 9px 20px; border-radius: 999px; background: rgba(184,145,63,.12); color: var(--gold-d); font: 600 19px 'Inter'; letter-spacing: 1.4px; text-transform: uppercase; }
+  .mark { position: relative; white-space: nowrap; }
+  .mark::before { content: ''; position: absolute; left: -6px; right: -6px; top: 3px; bottom: 1px; border-radius: 8px; background: var(--gold-l);
+    transform: scaleX(var(--m, 0)); transform-origin: left center; z-index: 0; }
+  .mark span { position: relative; z-index: 1; transition: none; }
+  .uline { position: relative; white-space: nowrap; }
+  .uline::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 5px; border-radius: 3px; background: var(--gold);
+    transform: scaleX(var(--m, 0)); transform-origin: left center; }
+  .heart { position: absolute; width: 50px; height: 50px; border-radius: 50%; background: #fff; border: 1.5px solid rgba(150,115,42,.25);
+    display: grid; place-items: center; box-shadow: 0 4px 12px rgba(110,82,30,.15); }
+  .heart svg { width: 26px; height: 26px; fill: var(--gold); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="orb" style="left:-260px;top:620px;width:720px;height:720px"></div>
+  <div class="orb" style="left:980px;top:-380px;width:640px;height:640px"></div>
+
+  <div id="logo" class="abs">
+    <div class="mark"><svg viewBox="0 0 24 24"><path d="M5 17l5-5 3 3 6-7"/><path d="M14 8h5v5"/></svg></div>
+    <div class="name"><b>L’Élan</b> <i>by Esra</i></div>
+  </div>
+  <div id="crumb" class="abs">Bonus · Vidéo 4 / 4</div>
+
+  <!-- Intro -->
+  <div class="scene" id="sc0">
+    <div class="kick abs" id="i-kick" style="top:330px"><span class="bar"></span>Comment vendre son produit digital ?</div>
+    <h1 class="abs" id="i-title" style="top:392px;font-size:112px;letter-spacing:-3px">Le setting<br><em>en DM</em></h1>
+    <div class="goldline abs" id="i-line" style="top:668px;width:420px"></div>
+  </div>
+
+  <!-- Scène 1 -->
+  <div class="scene" id="sc1">
+    <div class="kick abs" id="k1" style="top:300px"><span class="num">01</span><span class="bar"></span>Crée du lien</div>
+    <h1 class="abs" id="t1" style="top:400px">Crée du lien en <em>rebondissant</em> sur sa réponse</h1>
+  </div>
+
+  <!-- Scène 2 -->
+  <div class="scene" id="sc2">
+    <div class="kick abs" id="k2" style="top:300px"><span class="num">02</span><span class="bar"></span>Le setting en DM</div>
+    <h1 class="abs" id="t2" style="top:400px">Découvre sa <em>situation</em></h1>
+  </div>
+  <div id="chips" class="abs">
+    <div class="chip" id="c0">Situation</div><div class="sep" id="d1"></div>
+    <div class="chip" id="c1">Blocage</div><div class="sep" id="d2"></div>
+    <div class="chip" id="c2">Motivation</div><div class="sep" id="d3"></div>
+    <div class="chip" id="c3">Temps disponible</div><div class="sep" id="d4"></div>
+    <div class="chip" id="c4">Attentes</div>
+  </div>
+
+  <!-- Scène 3 -->
+  <div class="scene" id="sc3">
+    <div class="kick abs" id="k3" style="top:250px"><span class="num">03</span><span class="bar"></span>Le setting en DM</div>
+    <h1 class="abs" id="t3" style="top:350px">Donne une piste <em>adaptée</em></h1>
+    <div class="card tipcard abs" id="tip3" style="top:610px">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div>
+      <p>Reformule son blocage, puis <em>propose une piste</em></p>
+    </div>
+  </div>
+
+  <!-- Scène 4 -->
+  <div class="scene" id="sc4">
+    <div class="kick abs" id="k4" style="top:200px"><span class="num">04</span><span class="bar"></span>Le setting en DM</div>
+    <h2 class="abs" id="t4" style="top:286px">Propose la suite et réponds aux <em>hésitations</em></h2>
+    <div class="card choice abs" id="ch1" style="top:510px">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></div>
+      <div><div class="need">Elle veut avancer seule <span class="arrow">→</span></div><div class="act">Propose le lien du produit.</div></div>
+    </div>
+    <div class="card choice abs" id="ch2" style="top:678px">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg></div>
+      <div><div class="need">Elle veut en parler <span class="arrow">→</span></div><div class="act">Propose un créneau si l’appel peut l’aider.</div></div>
+    </div>
+    <div class="hesit abs" id="hes" style="top:900px"><span class="dot"></span>Une question à traiter avant la décision</div>
+  </div>
+
+  <!-- Scène 5 -->
+  <div class="scene" id="sc5">
+    <div class="kick abs" id="k5" style="top:300px"><span class="num">05</span><span class="bar"></span>Le setting en DM</div>
+    <h1 class="abs" id="t5" style="top:400px">Confirme le rendez-vous et <em>garde le lien</em></h1>
+  </div>
+  <div id="chain" class="abs">
+    <div class="step" id="st0">Contenu ciblé</div>
+    <div class="arr" id="ar0"><svg viewBox="0 0 58 24"><path d="M3 12h50M44 4l9 8-9 8"/></svg></div>
+    <div class="step" id="st1">Stories</div>
+    <div class="arr" id="ar1"><svg viewBox="0 0 58 24"><path d="M3 12h50M44 4l9 8-9 8"/></svg></div>
+    <div class="step last" id="st2">Échange en DM</div>
+  </div>
+
+  <!-- Téléphone -->
+  <div id="phone" class="abs">
+    <div id="screen">
+      <div id="notch"></div>
+      <div id="sbar"><span>19:42</span><span class="r"><svg width="26" height="18" viewBox="0 0 26 18"><rect x="0" y="12" width="4" height="6" rx="1"/><rect x="7" y="8" width="4" height="10" rx="1"/><rect x="14" y="4" width="4" height="14" rx="1"/><rect x="21" y="0" width="4" height="18" rx="1"/></svg><span class="bat"><i></i></span></span></div>
+      <div id="head">
+        <span class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+        <div class="av"><div>C</div></div>
+        <div class="who"><b>Cliente</b><span>Message privé</span></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10.5l6-3.5v10l-6-3.5z"/></svg></div>
+      </div>
+      <div id="msgs"><div id="feed"></div></div>
+      <div id="input"><div class="field">Écris un message…</div><div class="send"><svg viewBox="0 0 24 24"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const END = 60;
+  // ---------- conversation ----------
+  // kind: pill | msg | typing ; who: esra | cli ; at = apparition ; out = disparition (indicateur « en train d'écrire »)
+  const FEED = [
+    { kind: 'pill', text: 'Suite de la conversation', at: 0.5 },
+    { kind: 'msg', who: 'esra', at: 1.1, html: 'Tu bloques plutôt sur les idées ou sur le temps pour tourner ?' },
+    { kind: 'typing', who: 'cli', at: 2.5, out: 3.6 },
+    { kind: 'msg', who: 'cli', at: 3.6, html: '<span class="uline" id="u1">Sur le temps.</span> Je suis en formation la journée.' },
+    { kind: 'typing', who: 'esra', at: 9.6, out: 10.5 },
+    { kind: 'msg', who: 'esra', at: 10.5, html: 'À quoi ressemble ta semaine en ce moment ?' },
+    { kind: 'typing', who: 'esra', at: 13.4, out: 14.3 },
+    { kind: 'msg', who: 'esra', at: 14.3, html: 'Qu’est-ce que tu aimerais réussir à publier ?' },
+    { kind: 'typing', who: 'esra', at: 17.0, out: 17.9 },
+    { kind: 'msg', who: 'esra', at: 17.9, html: 'Quel créneau pourrais-tu vraiment y consacrer ?' },
+    { kind: 'typing', who: 'cli', at: 22.0, out: 23.1 },
+    { kind: 'msg', who: 'cli', at: 23.1, html: 'J’ai des idées, mais je repousse toujours le tournage.' },
+    { kind: 'typing', who: 'esra', at: 25.0, out: 26.2 },
+    { kind: 'msg', who: 'esra', at: 26.2, html: 'Tu as déjà tes idées. Ce qui te bloque, c’est de trouver un moment pour tourner. Est-ce que regrouper deux vidéos sur <span class="mark" id="mk"><span>un seul créneau</span></span> t’aiderait ?' },
+    { kind: 'typing', who: 'cli', at: 39.4, out: 40.5 },
+    { kind: 'msg', who: 'cli', at: 40.5, html: 'Est-ce que je peux utiliser le planning si j’ai seulement une heure par semaine ?', id: 'q' },
+    { kind: 'typing', who: 'esra', at: 43.4, out: 44.5 },
+    { kind: 'msg', who: 'esra', at: 44.5, html: 'Oui, tu peux commencer avec un seul créneau. Je te montre un exemple.' },
+    { kind: 'pill', text: 'Plus tard', at: 49.7 },
+    { kind: 'typing', who: 'esra', at: 50.3, out: 51.4 },
+    { kind: 'msg', who: 'esra', at: 51.4, html: 'C’est confirmé pour jeudi à 19 h. Je t’envoie un exemple de planning à regarder d’ici là. Si une question te vient, écris-moi ici.', id: 'conf' },
+  ];
+  const GAP = 18;
+
+  // ---------- outils ----------
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+  const easeInOut = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const outBack = (p) => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+  const P = (t, a, d) => clamp((t - a) / d);
+  const $ = (s) => document.getElementById(s);
+  function set(el, op, tr) { el.style.opacity = op; el.style.transform = tr || 'none'; el.style.visibility = op <= 0.001 ? 'hidden' : 'visible'; }
+  function up(el, t, tin, tout, dist = 36, dur = .7) {
+    const p = easeOut(P(t, tin, dur)), q = tout == null ? 0 : easeInOut(P(t, tout, .45));
+    set(el, p * (1 - q), `translateY(${(1 - p) * dist - q * 18}px)`);
+  }
+  function pop(el, t, tin, tout) {
+    const p = P(t, tin, .5), q = tout == null ? 0 : easeInOut(P(t, tout, .4));
+    const s = p <= 0 ? .7 : .7 + .3 * outBack(p);
+    set(el, clamp(p * 2.5) * (1 - q), `scale(${s * (1 - .05 * q)})`);
+  }
+  function left(el, t, tin, tout) {
+    const p = easeOut(P(t, tin, .7)), q = tout == null ? 0 : easeInOut(P(t, tout, .45));
+    set(el, p * (1 - q), `translateX(${(1 - p) * -60 - q * 30}px)`);
+  }
+
+  // ---------- minutage écran ----------
+  const S = {
+    intro: [0.3, 4.3], s1: [4.9, 8.6], s2: [9.1, 21.3], s3: [21.7, 33.5], s4: [34.0, 48.7], s5: [49.1, null],
+  };
+  const SFX = [];
+  FEED.forEach((f) => { if (f.kind === 'msg') SFX.push({ t: f.at, type: 'pop' }); });
+  SFX.push({ t: 6.3, type: 'click' });                                   // soulignement « Sur le temps »
+  [19.4, 19.75, 20.1, 20.45, 20.8].forEach((t) => SFX.push({ t, type: 'tick' }));   // puces
+  SFX.push({ t: 28.4, type: 'click' }, { t: 29.6, type: 'pop' });       // surlignage + carte
+  SFX.push({ t: 35.0, type: 'click' }, { t: 37.0, type: 'click' }, { t: 41.6, type: 'click' });
+  SFX.push({ t: 55.0, type: 'pop' }, { t: 56.2, type: 'pop' }, { t: 57.4, type: 'pop' });
+  SFX.sort((a, b) => a.t - b.t);
+
+  let E = {}, items = [], visH = 0;
+  function init() {
+    const feed = $('feed');
+    FEED.forEach((f, i) => {
+      const d = document.createElement('div');
+      d.className = 'item ' + (f.kind === 'pill' ? 'pill' : f.who + (f.kind === 'typing' ? ' typing' : ''));
+      if (f.kind === 'pill') d.innerHTML = `<span>${f.text}</span>`;
+      else if (f.kind === 'typing') d.innerHTML = '<div class="bub"><i></i><i></i><i></i></div>';
+      else d.innerHTML = `<div class="bub">${f.html}</div>`;
+      if (f.id) d.id = 'it-' + f.id;
+      feed.appendChild(d);
+      items.push({ f, el: d, bub: d.querySelector('.bub') || d.firstChild, dots: [...d.querySelectorAll('i')] });
+    });
+    items.forEach((it) => { it.h = it.el.offsetHeight; });
+    visH = $('msgs').offsetHeight;
+    // cœur sur le message de confirmation
+    const h = document.createElement('div'); h.className = 'heart'; h.id = 'heart';
+    h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+    $('it-conf').appendChild(h);
+    E = Object.fromEntries(['logo', 'crumb', 'phone', 'i-kick', 'i-title', 'i-line', 'k1', 't1', 'k2', 't2', 'k3', 't3', 'tip3', 'k4', 't4', 'ch1', 'ch2', 'hes',
+      'k5', 't5', 'chips', 'c0', 'c1', 'c2', 'c3', 'c4', 'd1', 'd2', 'd3', 'd4', 'st0', 'st1', 'st2', 'ar0', 'ar1', 'u1', 'mk', 'heart', 'it-q', 'it-conf', 'chain'].map((k) => [k, $(k)]));
+    window.SFX_EVENTS = SFX;
+    window.VIDEO_END = END;
+  }
+
+  function weight(f, t) {
+    const a = easeOut(P(t, f.at, .4));
+    const b = f.out != null ? easeInOut(P(t, f.out, .22)) : 0;
+    return a * (1 - b);
+  }
+
+  function renderFeed(t) {
+    let y = 0;
+    items.forEach((it) => {
+      const w = weight(it.f, t);
+      it.el.style.top = y + 'px';
+      y += (it.h + GAP) * w;
+      const f = it.f;
+      if (f.kind === 'typing') {
+        const p = P(t, f.at, .3), q = P(t, f.out, .18);
+        set(it.el, clamp(p * 2) * (1 - q), `scale(${(.8 + .2 * easeOut(p)) * (1 - .3 * q)})`);
+        it.dots.forEach((d, k) => {
+          const ph = (t - f.at) * 3.2 - k * .33; const b = Math.max(0, Math.sin(ph * Math.PI * 2));
+          d.style.transform = `translateY(${-7 * b}px)`; d.style.opacity = .45 + .5 * b;
+        });
+      } else if (f.kind === 'pill') {
+        const p = P(t, f.at, .5); set(it.el, easeOut(p), `translateY(${(1 - easeOut(p)) * 14}px)`);
+      } else {
+        const p = P(t, f.at, .55);
+        set(it.el, clamp(p * 3), 'none');
+        const s = p <= 0 ? .6 : .6 + .4 * outBack(p);
+        it.bub.style.transform = `scale(${s})`;
+      }
+    });
+    const scroll = Math.max(0, y - GAP + 26 - visH);
+    $('feed').style.transform = `translateY(${-scroll}px)`;
+  }
+
+  function render(t) {
+    // logo et téléphone
+    up(E.logo, t, 0, null, 0, .01); set(E.logo, 1, 'none');
+    set(E.crumb, easeOut(P(t, .2, .8)), 'none');
+    { const p = easeOut(P(t, 0, .9)); set(E.phone, 1, `translateY(${(1 - p) * 70}px)`); E.phone.style.opacity = clamp(p * 1.6); }
+
+    // intro
+    left(E['i-kick'], t, S.intro[0], S.intro[1]);
+    up(E['i-title'], t, S.intro[0] + .3, S.intro[1]);
+    { const p = easeInOut(P(t, 1.2, .9)), q = easeInOut(P(t, S.intro[1], .45)); E['i-line'].style.transform = `scaleX(${p})`; E['i-line'].style.opacity = 1 - q; }
+
+    // scène 1
+    left(E.k1, t, S.s1[0], S.s1[1]); up(E.t1, t, S.s1[0] + .2, S.s1[1]);
+    E.u1.style.setProperty('--m', easeInOut(P(t, 6.3, .6)));
+
+    // scène 2
+    left(E.k2, t, S.s2[0], S.s2[1]); up(E.t2, t, S.s2[0] + .2, S.s2[1]);
+    ['c0', 'c1', 'c2', 'c3', 'c4'].forEach((k, i) => pop(E[k], t, 19.4 + .35 * i, S.s2[1]));
+    ['d1', 'd2', 'd3', 'd4'].forEach((k, i) => pop(E[k], t, 19.6 + .35 * i, S.s2[1]));
+    set(E.chips, 1, 'none');
+
+    // scène 3
+    left(E.k3, t, S.s3[0], S.s3[1]); up(E.t3, t, S.s3[0] + .2, S.s3[1]);
+    { const m = easeInOut(P(t, 28.4, .8)); E.mk.style.setProperty('--m', m); E.mk.style.color = m > .55 ? '#141210' : ''; }
+    up(E.tip3, t, 29.6, S.s3[1], 50);
+
+    // scène 4
+    left(E.k4, t, S.s4[0], S.s4[1]); up(E.t4, t, S.s4[0] + .2, S.s4[1]);
+    left(E.ch1, t, 35.0, S.s4[1]); left(E.ch2, t, 37.0, S.s4[1]);
+    pop(E.hes, t, 41.6, S.s4[1]);
+    // la question de la cliente est mise en avant pendant qu'on y répond
+    { const g = easeInOut(P(t, 41.6, .5)) * (1 - easeInOut(P(t, 47.5, .6)));
+      const b = E['it-q'].querySelector('.bub'); b.style.boxShadow = `0 0 0 ${4 * g}px rgba(184,145,63,${.9 * g}), 0 6px 16px rgba(110,82,30,.07)`; }
+
+    // scène 5
+    left(E.k5, t, S.s5[0], null); up(E.t5, t, S.s5[0] + .2, null);
+    pop(E.heart, t, 53.6, null);
+    E.heart.style.left = '70px'; E.heart.style.bottom = '-22px';
+    pop(E.st0, t, 55.0, null); pop(E.st1, t, 56.2, null); pop(E.st2, t, 57.4, null);
+    [E.ar0, E.ar1].forEach((a, i) => { const p = easeOut(P(t, 55.6 + 1.2 * i, .5)); set(a, p, `translateX(${(1 - p) * -16}px)`); });
+    set(E.chain, 1, 'none');
+
+    renderFeed(t);
+  }
+
+  window.render = render;
+  document.fonts.ready.then(() => {
+    init();
+    render(0);
+    window.READY = true;
+    if (location.search.includes('play')) {
+      const t0 = performance.now();
+      const loop = () => { const t = (performance.now() - t0) / 1000; render(t % END); requestAnimationFrame(loop); };
+      loop();
+    }
+  });
+})();
+</script>
+</body>
+</html>
