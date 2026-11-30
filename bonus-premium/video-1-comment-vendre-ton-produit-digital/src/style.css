@@ -1,0 +1,89 @@
+:root{
+  --champagne:#F7EFE2;   /* fond champagne clair */
+  --champagne-2:#FBF6EE;
+  --champagne-3:#EFE2CC;
+  --gold:#B8893B;        /* accent doré */
+  --gold-deep:#8F6624;   /* doré lisible pour le texte */
+  --gold-light:#E8D3A8;
+  --gold-soft:#F3E6CC;
+  --ink:#111111;
+  --grey:#5c554c;
+  --white:#FFFDF9;
+  --shadow:0 22px 60px rgba(143,102,36,.14), 0 4px 14px rgba(17,17,17,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--champagne-2)}
+body{font-family:"Inter","Inter Display",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;
+  background:radial-gradient(1200px 700px at 88% 8%,#F1E2C6 0%,rgba(241,226,198,0) 60%),
+             radial-gradient(900px 700px at 0% 100%,#F3E7D3 0%,rgba(243,231,211,0) 60%),var(--champagne-2)}
+.blob{position:absolute;border-radius:50%;background:var(--champagne-3);opacity:.55}
+b,strong{font-weight:800}
+.kw{color:var(--gold-deep)}
+.grey{color:var(--grey)}
+
+/* ---------- barre du haut ---------- */
+#topbar{position:absolute;left:0;right:0;top:0;height:110px;display:flex;align-items:center;justify-content:space-between;padding:0 120px;z-index:50}
+.brand{font-weight:800;font-size:32px;letter-spacing:-.5px;display:flex;align-items:center;gap:12px}
+.brand .dot{width:16px;height:16px;border-radius:50%;background:var(--gold)}
+.brand em{font-style:normal;font-weight:500;color:var(--grey)}
+#stepper{display:flex;align-items:center;gap:18px;font-size:26px;font-weight:600;color:var(--grey)}
+#stepper .dots{display:flex;gap:8px}
+#stepper .dots i{width:34px;height:8px;border-radius:4px;background:var(--gold-light);display:block}
+#stepper .dots i.on{background:var(--gold)}
+#stepper .dots i.done{background:var(--gold-deep);opacity:.45}
+#stepper b{color:var(--ink)}
+#progress{position:absolute;left:0;bottom:0;height:8px;background:var(--gold);z-index:60}
+
+/* ---------- scènes ---------- */
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.h1{font-size:100px;line-height:1.02;font-weight:800;letter-spacing:-3px}
+.h2{font-size:68px;line-height:1.06;font-weight:800;letter-spacing:-2px}
+.h3{font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-.8px}
+.body{font-size:36px;line-height:1.3;font-weight:500}
+
+.card{background:var(--white);border-radius:32px;box-shadow:var(--shadow);padding:34px 40px}
+.card.dark{background:var(--ink);color:#fff}
+.card.goldc{background:var(--gold-soft)}
+.tag{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#fff;font-weight:800;font-size:28px;padding:12px 26px;border-radius:999px;letter-spacing:.3px}
+.tag.dark{background:var(--ink)}
+.tag.light{background:var(--white);color:var(--gold-deep);box-shadow:var(--shadow)}
+
+.ic{display:inline-flex;width:64px;height:64px;border-radius:20px;background:var(--gold-soft);align-items:center;justify-content:center;flex:none}
+.ic svg{width:60%;height:60%;stroke:var(--gold-deep);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ic.big{width:88px;height:88px;border-radius:26px}
+.ic.ondark{background:rgba(232,211,168,.18)}
+.ic.ondark svg{stroke:var(--gold-light)}
+
+.chk{display:inline-flex;width:46px;height:46px;border-radius:13px;border:5px solid var(--ink);align-items:center;justify-content:center;flex:none;background:#fff}
+.chk svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.chk.on{background:var(--gold);border-color:var(--gold)}
+.chk.on svg{opacity:1}
+
+.row{display:flex;align-items:center;gap:24px}
+.col{display:flex;flex-direction:column}
+.num{display:inline-flex;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;font-size:30px;align-items:center;justify-content:center;flex:none}
+.num.dark{background:var(--ink)}
+
+/* bulle de l'acheteuse */
+.bubble{position:relative;background:var(--white);border-radius:32px;padding:30px 36px;font-size:40px;line-height:1.22;font-weight:700;box-shadow:var(--shadow);letter-spacing:-.4px}
+.bubble:before{content:"";position:absolute;left:-24px;top:46px;border:14px solid transparent;border-right:18px solid var(--white);border-bottom:14px solid var(--white)}
+.bubble .q{color:var(--gold);font-size:64px;line-height:0;vertical-align:-18px;margin-right:6px;font-weight:800}
+
+/* téléphone */
+.phone{position:absolute;background:#141210;border-radius:58px;padding:16px;box-shadow:0 40px 80px rgba(17,17,17,.22)}
+.phone .screen{width:100%;height:100%;border-radius:44px;background:var(--champagne-2);overflow:hidden;position:relative}
+.phone .notch{position:absolute;left:50%;top:14px;width:110px;height:28px;margin-left:-55px;background:#141210;border-radius:16px;z-index:3}
+
+/* publication stylisée */
+.post{background:#fff;border-radius:22px;box-shadow:0 8px 22px rgba(143,102,36,.12);padding:14px;margin:0 18px 16px}
+.post .ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.post .av{width:30px;height:30px;border-radius:50%;background:var(--gold)}
+.post .ln{height:10px;border-radius:5px;background:var(--champagne-3)}
+.post .img{height:96px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:var(--ink);letter-spacing:-.3px;text-align:center;padding:0 10px}
+
+/* lignes d'une fiche */
+.line{height:14px;border-radius:7px;background:var(--champagne-3)}
+
+svg text{font-family:"Inter",sans-serif}
