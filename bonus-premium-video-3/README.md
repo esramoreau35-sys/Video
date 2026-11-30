@@ -9,6 +9,7 @@ Format 16:9 (1920×1080, 30 i/s), **54 s**. Pas de voix générée ni de musique
 | `output/video_sans_son.mp4` | La même vidéo sans aucun son. |
 | `output/effets_sonores.wav` | La piste des effets seule, calée sur la vidéo. |
 | `output/miniature.png` | Image de l’écran titre (miniature Skool). |
+| `docs/voix-off-les-stories-le-pont-vers-les-dm.pdf` | Le texte de ta voix off à lire, phrase par phrase, avec le minutage. |
 
 ## Découpage et calage de la voix off
 
