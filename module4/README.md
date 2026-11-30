@@ -10,6 +10,7 @@ Vidéo pédagogique de **L’Élan by Esra** · Module 4 — Semaine 4.
 | `output/video_sans_son.mp4` | La même vidéo sans aucun son. |
 | `output/effets_sonores.wav` | La piste des effets seule (pop, clic, crayon), calée sur la vidéo. |
 | `output/miniature.png` | Une image de l’écran titre pour la miniature. |
+| `docs/voix-off-module4.pdf` | Le texte de la voix off à lire, minuté sur la vidéo (source : `docs/voix-off.html`). |
 
 ## Découpage
 
