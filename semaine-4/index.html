@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Semaine 4 · Ton planning réutilisable</title>
+<link rel="stylesheet" href="../src/style.css">
+<style>
+  #toplabel{font-size:24px;font-weight:600;color:var(--grey)}
+  #toplabel b{color:var(--ink)}
+  .head{position:absolute;left:120px;top:128px;width:1700px;z-index:5}
+  .el{position:absolute;will-change:transform,opacity}
+
+  /* ---------- agenda ---------- */
+  #agenda{left:120px;top:250px;width:1180px;height:720px;transform-origin:center center;z-index:10}
+  #agenda .sheet{position:absolute;inset:0;background:#fff;border-radius:34px;box-shadow:var(--shadow);overflow:hidden}
+  #agenda .glow{position:absolute;inset:0;border-radius:34px;box-shadow:0 0 0 7px var(--pink);opacity:0;pointer-events:none}
+  .ahead{position:absolute;left:30px;right:30px;top:22px;height:64px;display:flex;align-items:center;gap:18px}
+  .arrowbtn{width:46px;height:46px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center}
+  .arrowbtn svg{width:24px;height:24px;stroke:var(--pink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .wklabel{position:relative;width:330px;height:50px;overflow:hidden}
+  .wklabel div{position:absolute;left:0;top:0;font-size:34px;font-weight:800;letter-spacing:-.8px;white-space:nowrap}
+  .ahead .total{margin-left:auto}
+  .viewport{position:absolute;left:150px;right:0;top:96px;bottom:0;overflow:hidden}
+  .week{position:absolute;left:-150px;top:0;width:1180px;height:624px}
+  .rowlab{position:absolute;left:30px;width:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:21px;font-weight:800;color:var(--grey)}
+  .rowlab .ic{width:52px;height:52px;border-radius:16px}
+  .band{position:absolute;left:150px;right:24px;border-radius:18px;background:var(--blush-2)}
+  .dayh{position:absolute;top:14px;width:133px;height:46px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;border-radius:14px;color:var(--ink)}
+  .dayh.we{color:var(--grey)}
+  .cell{position:absolute;width:133px;height:160px;border-radius:18px}
+  .form{background:repeating-linear-gradient(135deg,#F7D5E5 0 12px,#FBE3EE 12px 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+  .form b{font-size:21px;font-weight:800;color:var(--pink-deep)}
+  .form span{font-size:18px;font-weight:700;color:var(--grey)}
+  .slot{border:3px dashed var(--pink);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+  .slot .t{font-size:18px;font-weight:800;color:var(--pink)}
+  .slot .plus{font-size:46px;font-weight:700;color:var(--pink);line-height:1}
+  .slot .d{font-size:17px;font-weight:700;color:var(--grey)}
+  .fill{background:var(--pink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px;box-shadow:0 12px 26px rgba(255,46,147,.3)}
+  .fill .t{font-size:16px;font-weight:800;opacity:.85}
+  .fill .l{font-size:19px;font-weight:800;line-height:1.12}
+  .fill .ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22)}
+  .fill .ic svg{stroke:#fff}
+
+  .cover{position:absolute;inset:0;border-radius:34px;background:var(--pink);transform-origin:left center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#fff;backface-visibility:hidden;box-shadow:0 22px 60px rgba(224,18,122,.3)}
+  .cover .ring{position:absolute;left:34px;width:44px;height:22px;border-radius:11px;background:var(--blush-2);box-shadow:inset 0 0 0 5px var(--pink-deep)}
+  .cover .big{width:190px;height:190px;border-radius:52px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+  .cover .big svg{width:120px;height:120px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .cover .ttl{font-size:92px;font-weight:800;letter-spacing:-3px}
+
+  /* ---------- colonne de droite ---------- */
+  .legend{left:1350px;width:450px;display:flex;align-items:center;gap:22px;padding:26px 30px}
+  .swatch{width:64px;height:64px;border-radius:18px;flex:none}
+  .task{left:1350px;width:450px;height:108px;display:flex;align-items:center;gap:20px;padding:0 26px;z-index:30}
+  .task .h3{font-size:30px;line-height:1.12}
+  #cursor{z-index:40;width:62px;height:62px;left:0;top:0}
+  #stamp{z-index:35;left:0;top:0;width:200px;height:200px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;box-shadow:0 22px 50px rgba(255,46,147,.45),0 0 0 12px #fff}
+  #stamp svg{width:120px;height:120px;stroke:#fff;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" style="width:520px;height:520px;right:-160px;top:-180px"></div>
+  <div class="blob" style="width:380px;height:380px;left:-140px;bottom:-160px"></div>
+
+  <div id="topbar">
+    <div class="brand"><span class="dot"></span>L’Élan <em>by Esra</em></div>
+    <div id="toplabel" class="el" style="position:static">Semaine 4 · <b>Ton planning</b></div>
+  </div>
+
+  <!-- ===== Ouverture ===== -->
+  <div id="intro" class="el" style="left:160px;top:300px;width:860px;z-index:5">
+    <div id="i-tag" class="tag" style="transform-origin:left center">Semaine 4</div>
+    <div id="i-l1" class="h1" style="margin-top:40px">Ton planning</div>
+    <div id="i-l2" class="h1 kw" style="font-size:136px;letter-spacing:-5px;margin-top:4px;transform-origin:left center">réutilisable</div>
+    <svg width="820" height="60" viewBox="0 0 820 60" style="margin-top:4px"><path id="i-line" pathLength="1" style="stroke-dasharray:1" d="M8 40 C 200 10, 480 10, 810 34" stroke="#111" stroke-width="10" fill="none" stroke-linecap="round"/></svg>
+  </div>
+
+  <!-- ===== Titres ===== -->
+  <div id="hA" class="head h2 el">Combien de <span class="kw">temps</span> as-tu cette semaine ?</div>
+  <div id="hB" class="head h2 el">Choisis <span class="kw">quoi faire</span> sur chaque créneau</div>
+  <div id="hC" class="head h2 el">Envoie-moi ton <span class="kw">premier planning</span> sous <span class="kw">24 h</span></div>
+
+  <!-- ===== Agenda ===== -->
+  <div id="agenda" class="el">
+    <div class="sheet">
+      <div class="ahead">
+        <div class="arrowbtn"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+        <div class="wklabel"><div id="wk1">Cette semaine</div><div id="wk2">Semaine suivante</div></div>
+        <div class="arrowbtn" id="nextbtn"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div class="total"><span class="tag light" id="reuse" style="font-size:24px;padding:10px 22px"><span class="ic plain" data-ic="refresh" style="width:30px;height:30px"></span>Réutilise et adapte</span></div>
+      </div>
+      <div id="rowlabs"></div>
+      <div class="viewport">
+        <div class="week" id="week1"></div>
+        <div class="week" id="week2"></div>
+      </div>
+      <div class="glow" id="glow"></div>
+    </div>
+    <div class="cover" id="cover">
+      <div class="big"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg></div>
+      <div class="ttl">Mon planning</div>
+    </div>
+  </div>
+
+  <!-- ===== Légende (7–17 s) ===== -->
+  <div id="lg1" class="el card legend" style="top:270px"><span class="swatch form"></span><div><div class="h3">Formation</div><div class="small grey">tes heures déjà prises</div></div></div>
+  <div id="lg2" class="el card legend" style="top:410px"><span class="ic big" data-ic="sun"></span><div><div class="h3">Tôt le <span class="kw">matin</span></div><div class="small grey">avant ta journée</div></div></div>
+  <div id="lg3" class="el card legend" style="top:550px"><span class="ic big" data-ic="moon"></span><div><div class="h3">Le <span class="kw">soir</span></div><div class="small grey">après ta formation</div></div></div>
+  <div id="lg4" class="el card pinkc legend" style="top:700px;gap:26px"><span class="ic big onpink" data-ic="clock"></span><div><div style="font-size:84px;font-weight:800;letter-spacing:-3px;line-height:1"><span id="count">0</span> h</div><div class="small">pour ton activité</div></div></div>
+
+  <!-- ===== Cartes à glisser (17–30 s) ===== -->
+  <div id="tk0" class="el card task" style="top:270px"><span class="ic" data-ic="euro"></span><span class="h3">Faire le point sur tes <span class="kw">comptes</span></span></div>
+  <div id="tk1" class="el card task" style="top:398px"><span class="ic" data-ic="video"></span><span class="h3">Préparer une <span class="kw">vidéo</span></span></div>
+  <div id="tk2" class="el card task" style="top:526px"><span class="ic" data-ic="social"></span><span class="h3">Mettre à jour <span class="kw">Instagram</span> ou <span class="kw">Facebook</span></span></div>
+  <div id="tk3" class="el card task" style="top:654px"><span class="ic" data-ic="sparkle"></span><span class="h3">Avancer sur ton <span class="kw">offre digitale</span></span></div>
+
+  <svg id="cursor" class="el" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.4 3.6 6.6-2.7 1.5-3.6-6.6L5.4 18.6z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+
+  <!-- ===== Fin (30–40 s) ===== -->
+  <div id="stamp" class="el"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+  <div id="cta" class="el card pinkc" style="left:1350px;top:300px;width:450px;padding:40px 40px 44px">
+    <span class="ic big onpink" data-ic="send"></span>
+    <div class="h3" style="margin-top:26px;font-size:42px">Envoie-moi ton premier planning</div>
+    <div class="row" style="margin-top:30px;gap:18px;background:#fff;color:var(--ink);border-radius:22px;padding:18px 24px">
+      <span class="ic" data-ic="clock"></span><span style="font-size:52px;font-weight:800;letter-spacing:-2px;white-space:nowrap">sous <span class="kw">24 h</span></span>
+    </div>
+  </div>
+  <div id="cta2" class="el card row" style="left:1350px;top:760px;width:450px;gap:20px;padding:26px 30px">
+    <span class="ic" data-ic="refresh"></span><span class="body" style="font-weight:700;font-size:28px">Garde la même base <span class="kw">chaque semaine</span></span>
+  </div>
+
+  <div id="progress"></div>
+</div>
+<script src="timeline.js"></script>
+</body>
+</html>
