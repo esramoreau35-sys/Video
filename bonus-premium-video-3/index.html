@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les stories, le pont vers les DM</title>
+<link rel="stylesheet" href="style.css">
+<script src="timeline.js"></script>
+</head>
+<body>
+<div id="stage">
+  <div class="glow g1"></div><div class="glow g2"></div>
+
+  <!-- ===== barre du haut ===== -->
+  <div id="brand"><span class="bdot"></span>L’Élan <em>by Esra</em></div>
+  <div id="stepper">
+    <div class="st" data-st="0"><i></i><span>Problème</span></div>
+    <div class="st" data-st="1"><i></i><span>Preuve</span></div>
+    <div class="st" data-st="2"><i></i><span>CTA</span></div>
+    <div class="st" data-st="3"><i></i><span>DM</span></div>
+  </div>
+
+  <!-- ===== 0–5 s · introduction ===== -->
+  <div class="grp" id="g-intro" data-in="0" data-out="4.6">
+    <div class="abs pill" style="left:120px;top:250px" data-in=".3" data-anim="pop" data-sfx="pop"><span class="pdot"></span>Bonus premium · Vidéo 3</div>
+    <div class="abs htitle" style="left:120px;top:345px" data-in=".6">Les stories,</div>
+    <div class="abs htitle" style="left:120px;top:455px" data-in=".85"><span class="goldtxt">le pont</span> vers</div>
+    <div class="abs htitle" style="left:120px;top:565px" data-in="1.1">les DM</div>
+    <svg class="abs" style="left:116px;top:550px" width="380" height="30" viewBox="0 0 380 30"><path id="i-under" d="M6 18 C 90 6, 250 4, 372 14" class="uline"/></svg>
+    <div class="abs sub" style="left:124px;top:715px" data-in="1.5" data-anim="fade">Comment vendre son produit digital&nbsp;?</div>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080"><path id="i-arc" d="M1456 958 C 1800 920, 1860 720, 1700 612" class="arc"/></svg>
+    <div class="abs notif" id="i-notif" style="left:1480px;top:480px" data-in="3.2" data-anim="pop" data-sfx="pop">
+      <span class="nav">C</span>
+      <div><b>Nouveau message</b><span>a répondu à ta story</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 5–15 s · story 1 ===== -->
+  <div class="grp" id="g-s1" data-in="5.3" data-out="14.6">
+    <div class="abs pill" style="left:700px;top:150px" data-in="5.5" data-anim="pop" data-sfx="pop"><span class="pnum">1</span><span>Story 1 · <b>Le problème</b></span></div>
+    <div class="abs quote" style="left:700px;top:232px;width:1100px" data-in="5.9">Tu veux parler de ton offre, mais chaque soir tu bloques sur quoi publier&nbsp;?</div>
+
+    <div class="abs card draft" style="left:700px;top:545px;width:640px;height:430px" data-in="7.3" data-sfx="pop">
+      <div class="dhead"><span class="ic" data-ic="pencil"></span><b>Nouvelle publication</b><span class="dsub">Brouillon</span></div>
+      <div class="dimg"><span class="ic plain" data-ic="image"></span></div>
+      <div class="dcap"><span id="d-cursor" class="dcur"></span><span class="dph">Écris une légende…</span></div>
+      <div class="dfoot"><span class="dbtn">Publier</span></div>
+    </div>
+    <div class="abs chip warn" style="left:1100px;top:520px" data-in="11.3" data-anim="pop" data-sfx="pop">Toujours vide</div>
+
+    <div class="abs card clock" style="left:1380px;top:545px;width:420px;height:430px" data-in="8.1" data-sfx="pop">
+      <svg width="210" height="210" viewBox="0 0 210 210" class="face">
+        <circle cx="105" cy="105" r="96" fill="#FFFDF8" stroke="#15120E" stroke-width="6"/>
+        <g id="c-ticks"></g>
+        <line id="c-h" x1="105" y1="105" x2="105" y2="58" stroke="#15120E" stroke-width="9" stroke-linecap="round"/>
+        <line id="c-m" x1="105" y1="105" x2="105" y2="34" stroke="#C6A052" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="105" cy="105" r="8" fill="#15120E"/>
+      </svg>
+      <div class="digital" id="c-dig">18:00</div>
+      <div class="clab"><span class="ic plain sm" data-ic="moon"></span>Fin de journée</div>
+    </div>
+  </div>
+
+  <!-- ===== 15–28 s · story 2 ===== -->
+  <div class="grp" id="g-s2" data-in="15.2" data-out="27.6">
+    <div class="abs pill" style="left:700px;top:150px" data-in="15.4" data-anim="pop" data-sfx="pop"><span class="pnum">2</span><span>Story 2 · <b>La preuve</b></span></div>
+    <div class="abs quote" style="left:700px;top:232px;width:1100px" data-in="15.8">Voici comment je prépare mes idées de contenu à l’avance.</div>
+
+    <div class="abs card plan" id="plan" style="left:700px;top:430px;width:1100px;height:540px" data-in="17.1" data-sfx="pop">
+      <div class="phead"><span class="ic" data-ic="calendar"></span><b>Mon planning de contenu</b></div>
+      <div class="prow" style="top:120px"><span class="day">Lundi</span><div class="slot" data-slot="0"><span class="empty">+ Ajouter une idée</span><span class="full"><span class="ic sm" data-ic="bulb"></span><span class="tx" data-txt="Une astuce"></span></span><span class="ok" data-ok="0"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></div></div>
+      <div class="prow" style="top:252px"><span class="day">Mercredi</span><div class="slot" data-slot="1"><span class="empty">+ Ajouter une idée</span><span class="full"><span class="ic sm" data-ic="play"></span><span class="tx" data-txt="Une démo"></span></span><span class="ok" data-ok="1"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></div></div>
+      <div class="prow" style="top:384px"><span class="day">Vendredi</span><div class="slot" data-slot="2"><span class="empty">+ Ajouter une idée</span><span class="full"><span class="ic sm" data-ic="sparkle"></span><span class="tx" data-txt="Une présentation de mon offre"></span></span><span class="ok" data-ok="2"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></div></div>
+    </div>
+    <div class="abs chip gold" style="left:1490px;top:463px" data-in="25.4" data-anim="pop" data-sfx="pop">Prêt à l’avance</div>
+  </div>
+
+  <!-- ===== 28–38 s · story 3 ===== -->
+  <div class="grp" id="g-s3" data-in="28.2" data-out="37.6">
+    <div class="abs pill" style="left:700px;top:150px" data-in="28.4" data-anim="pop" data-sfx="pop"><span class="pnum">3</span><span>Story 3 · <b>Le CTA</b></span></div>
+    <div class="abs quote" style="left:700px;top:232px;width:1100px" data-in="28.8">Réponds <span class="mark" id="mark-big">PLANNING</span> et je t’envoie le modèle pour préparer tes contenus de la semaine.</div>
+
+    <div class="abs card inbox" style="left:1120px;top:600px;width:680px;height:330px" data-in="31.2" data-sfx="pop">
+      <div class="ihead"><span class="ic" data-ic="message"></span><b>Messages</b><span class="badge" id="i-badge">1</span></div>
+      <div class="iempty" id="i-empty">Aucun nouveau message</div>
+      <div class="irow" id="i-row">
+        <span class="nav big">C</span>
+        <div class="itx"><b>Cliente</b><span>a répondu à ta story</span><strong>PLANNING</strong></div>
+        <span class="itime">à l’instant</span>
+      </div>
+    </div>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080"><path id="f-arc" d="M576 958 C 760 600, 1000 640, 1180 768" class="arc"/></svg>
+    <div class="abs flybub" id="fly"><span class="ic plain sm" data-ic="send"></span>PLANNING</div>
+  </div>
+
+  <!-- ===== 38–48 s · DM ===== -->
+  <div class="grp" id="g-dm" data-in="38.1" data-out="47.9">
+    <div class="abs pill" style="left:700px;top:150px" data-in="38.3" data-anim="pop" data-sfx="pop"><span class="pnum ic-in" data-ic="message"></span><span>Le premier échange <b>en DM</b></span></div>
+    <div class="abs card chat" style="left:700px;top:232px;width:1100px;height:770px" data-in="38.5" data-anim="fade">
+      <div class="chead"><span class="nav big">C</span><div><b>Cliente</b><span>a répondu à ta story</span></div></div>
+      <div class="cm left" style="top:150px" data-in="39.2" data-anim="pop" data-sfx="pop"><span class="cref"><i></i>Réponse à ta story</span><div class="bub cli">PLANNING</div></div>
+      <div class="cm right" style="top:322px" data-in="41.9" data-anim="pop" data-sfx="pop">
+        <div class="file"><span class="ic" data-ic="file"></span><div><b>Modèle · Planning de contenu</b><span>PDF · 1 page</span></div></div>
+      </div>
+      <div class="cm right" style="top:448px" data-in="42.5" data-anim="pop">
+        <div class="bub esra">Voici le modèle 💛<br>Tu bloques plutôt sur les idées ou sur le temps pour tourner&nbsp;?</div>
+      </div>
+      <div class="typing" id="typ-esra" style="right:40px;top:340px"><i></i><i></i><i></i></div>
+      <div class="typing cli" id="typ-cli" style="left:40px;top:680px"><i></i><i></i><i></i></div>
+      <div class="note" style="left:40px;top:340px" data-in="43.4" data-anim="left" data-sfx="pop"><span class="nnum">1</span>Ce que tu<br>as promis</div>
+      <div class="note" style="left:40px;top:510px" data-in="44.8" data-anim="left" data-sfx="pop"><span class="nnum">2</span>Une question<br>sur sa situation</div>
+    </div>
+  </div>
+
+  <!-- ===== 48–54 s · récapitulatif ===== -->
+  <div class="grp" id="g-end" data-in="48.2" data-out="">
+    <div class="abs pill center-x" style="top:300px" data-in="48.5" data-anim="pop" data-sfx="pop"><span class="pdot"></span>Ta suite de stories</div>
+    <div class="abs recap" style="top:440px">
+      <div class="rc" data-in="49.0" data-anim="pop" data-sfx="pop"><span class="rn">1</span>Problème</div>
+      <div class="ra" data-in="49.35" data-anim="left">→</div>
+      <div class="rc" data-in="49.5" data-anim="pop" data-sfx="pop"><span class="rn">2</span>Preuve</div>
+      <div class="ra" data-in="49.85" data-anim="left">→</div>
+      <div class="rc" data-in="50.0" data-anim="pop" data-sfx="pop"><span class="rn">3</span>CTA</div>
+      <div class="ra" data-in="50.35" data-anim="left">→</div>
+      <div class="rc dark" id="rc-dm" data-in="50.6" data-anim="pop" data-sfx="pop"><span class="ic plain sm" data-ic="message"></span>Discussion en DM</div>
+    </div>
+    <div class="abs sub center-x" style="top:640px" data-in="51.4" data-anim="fade">Trois stories pour ouvrir une vraie conversation.</div>
+  </div>
+
+  <!-- ===== téléphone ===== -->
+  <div id="phone">
+    <div class="screen">
+      <!-- story 1 -->
+      <div class="page dark" id="sp1">
+        <div class="shead"><div class="segs"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="sav">E</span><b>esra</b><em>2 h</em></div></div>
+        <div class="sbody">
+          <div class="emo">🌙</div>
+          <div class="stx">Tu veux parler de ton offre, mais chaque soir tu bloques sur quoi publier&nbsp;?</div>
+          <div class="stime">21:45</div>
+        </div>
+        <div class="reply"><span class="ph">Envoyer un message</span><span class="ric" data-ic="heart"></span><span class="ric" data-ic="send"></span></div>
+      </div>
+      <!-- story 2 -->
+      <div class="page light" id="sp2">
+        <div class="shead"><div class="segs"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="sav">E</span><b>esra</b><em>2 h</em></div></div>
+        <div class="sbody">
+          <div class="stx">Voici comment je prépare mes idées de contenu à l’avance.</div>
+          <div class="mini">
+            <div class="mhead"><span class="ric gold" data-ic="calendar"></span>Mon planning</div>
+            <div class="mrow"><span>Lun</span><em data-mini="0">Une astuce</em></div>
+            <div class="mrow"><span>Mer</span><em data-mini="1">Une démo</em></div>
+            <div class="mrow"><span>Ven</span><em data-mini="2">Présentation de mon offre</em></div>
+          </div>
+        </div>
+        <div class="reply"><span class="ph">Envoyer un message</span><span class="ric" data-ic="heart"></span><span class="ric" data-ic="send"></span></div>
+      </div>
+      <!-- story 3 -->
+      <div class="page champ" id="sp3">
+        <div class="shead"><div class="segs"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="who"><span class="sav">E</span><b>esra</b><em>2 h</em></div></div>
+        <div class="sbody">
+          <div class="stx">Réponds <span class="mark" id="mark-small">PLANNING</span> et je t’envoie le modèle pour préparer tes contenus de la semaine.</div>
+          <div class="emo down">👇</div>
+        </div>
+        <div class="reply" id="r3"><span class="ph" id="r3-ph">Envoyer un message</span><span class="typed" id="r3-tx"></span><span class="caret" id="r3-caret"></span><span class="ric" data-ic="heart"></span><span class="ric send" id="r3-send" data-ic="send"></span></div>
+        <div class="sent" id="r3-sent">Message envoyé ✓</div>
+      </div>
+      <!-- conversation -->
+      <div class="page dmv" id="dmv">
+        <div class="dmh"><span class="ric" data-ic="back"></span><span class="sav cl">C</span><div><b>Cliente</b><em>Instagram</em></div></div>
+        <div class="dmb">
+          <div class="pm l" id="pm1"><span class="pref"><i></i>A répondu à ta story</span><span class="pb cli">PLANNING</span></div>
+          <div class="pm r" id="pm2"><span class="pfile"><span class="ric gold" data-ic="file"></span>Modèle · Planning</span></div>
+          <div class="pm r" id="pm3"><span class="pb esra">Voici le modèle 💛<br>Tu bloques plutôt sur les idées ou sur le temps pour tourner&nbsp;?</span></div>
+          <div class="pm l" id="pm4"><span class="ptyp"><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="reply dm"><span class="ph">Message…</span><span class="ric" data-ic="send"></span></div>
+      </div>
+      <div class="island"></div>
+    </div>
+  </div>
+
+  <!-- curseur (planning) -->
+  <svg id="cursor" width="54" height="64" viewBox="0 0 54 64"><path d="M6 4 L6 50 L18 39 L27 58 L35 54 L26 36 L42 36 Z" fill="#15120E" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+
+  <div id="progress"></div>
+</div>
+</body>
+</html>
