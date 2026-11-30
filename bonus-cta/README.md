@@ -10,6 +10,7 @@ Vidéo 16:9 de 54 s (1920×1080, 30 i/s). Fond champagne clair, texte noir, acce
 | `output/video_sans_son.mp4` | La même vidéo sans aucun son. |
 | `output/effets_sonores.wav` | La piste des effets seule, calée sur la vidéo. |
 | `output/miniature.png` | Une image de la vidéo (scène du CTA désir profond). |
+| `docs/voix-off-a-lire.pdf` | Le texte de ta voix off, phrase par phrase, avec le minutage et ce qui s’affiche à l’écran. |
 
 ## Déroulé écran par écran
 
