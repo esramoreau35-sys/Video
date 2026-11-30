@@ -11,6 +11,7 @@ Il n’y a ni voix générée ni musique, seulement des effets sonores discrets 
 | `output/comment-vendre-ton-produit-digital.mp4` | La vidéo finale avec les effets sonores. Tu poses ta voix off dessus. |
 | `output/video_sans_son.mp4` | La même vidéo sans aucun son. |
 | `output/effets_sonores.wav` | La piste des effets seule, calée sur la vidéo. |
+| `docs/voix-off-a-lire.pdf` | Le texte de la voix off à lire, phrase par phrase, avec le minutage (PDF à imprimer). Régénéré par `python3 tools/script_pdf.py`. |
 | `docs/calage-voix-off.md` | Le minutage écran par écran, avec la phrase de voix off à dire sur chaque séquence. |
 
 ## Modifier et reconstruire
