@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Écrire un CTA qui donne envie d’agir</title>
+<style>
+:root{
+  --champ:#F7F0E3;      /* fond champagne clair */
+  --champ-2:#EFE4CF;
+  --champ-3:#E6D6B6;
+  --gold:#B8892F;       /* doré : accents */
+  --gold-deep:#94691C;
+  --gold-hl:#EBCF8B;    /* doré clair : surlignage */
+  --ink:#141210;
+  --grey:#6B6359;
+  --white:#FFFDF9;
+  --shadow:0 24px 60px rgba(120,86,24,.13), 0 4px 14px rgba(20,18,16,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--champ)}
+body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(1100px 700px at 88% 8%,#F1E3C6 0%,rgba(241,227,198,0) 62%),
+             radial-gradient(900px 700px at 0% 100%,#F3E8D3 0%,rgba(243,232,211,0) 60%),var(--champ)}
+.abs{position:absolute}
+.brand{position:absolute;left:90px;top:52px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:32px;letter-spacing:-.4px;z-index:50}
+.brand i{width:16px;height:16px;border-radius:50%;background:var(--gold);display:block}
+#progress{position:absolute;left:0;bottom:0;height:8px;background:var(--gold);z-index:60}
+
+.h1{font-size:84px;line-height:1.05;font-weight:800;letter-spacing:-2.5px}
+.h2{font-size:58px;line-height:1.12;font-weight:800;letter-spacing:-1.4px}
+.card{background:var(--white);border-radius:32px;box-shadow:var(--shadow)}
+.gold{color:var(--gold)}
+mark{background:linear-gradient(var(--gold-hl),var(--gold-hl)) no-repeat 0 82%/0% 72%;color:inherit;padding:0 .08em;border-radius:6px}
+
+/* icônes */
+.ic svg{width:100%;height:100%;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- scène 1 : vidéo qui se termine ---------- */
+#s1-title{left:120px;top:300px;width:820px}
+#s1-def{left:120px;top:600px;display:flex;align-items:center;gap:22px;font-size:52px;font-weight:800;letter-spacing:-1px}
+#s1-def .pill{background:var(--ink);color:var(--white);border-radius:999px;padding:14px 34px}
+#player{left:1010px;top:200px;width:800px;height:460px;border-radius:32px;overflow:hidden;box-shadow:var(--shadow);
+  background:linear-gradient(135deg,#E9D9B8,#D9C193)}
+#player .scr{position:absolute;inset:0}
+#player .person{position:absolute;left:300px;top:90px;width:200px;height:300px}
+#player .bar{position:absolute;left:36px;right:36px;bottom:30px;height:10px;border-radius:5px;background:rgba(255,253,249,.55)}
+#player .bar i{display:block;height:100%;width:0;border-radius:5px;background:var(--white)}
+#player .play{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(20,18,16,.55);display:flex;align-items:center;justify-content:center}
+#player .veil{position:absolute;inset:0;background:linear-gradient(135deg,#CDB384,#B8995F)}
+#player .replay{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:var(--white);padding:34px;box-shadow:0 12px 30px rgba(20,18,16,.15)}
+#player .replay svg{stroke:var(--gold);stroke-width:2.4}
+
+/* ---------- bulles de commentaire ---------- */
+.bubble{position:absolute;left:0;top:0;background:var(--white);border-radius:36px;box-shadow:var(--shadow);transform-origin:0 100%}
+.bubble:after{content:"";position:absolute;left:54px;bottom:-24px;border:16px solid transparent;border-top:18px solid var(--white);border-left:18px solid var(--white)}
+.bubble .av{position:absolute;left:34px;top:34px;width:84px;height:84px;border-radius:50%;background:var(--champ-2);display:flex;align-items:center;justify-content:center}
+.bubble .av .ic{width:46px;height:46px}
+.bubble .txt{position:absolute;left:146px;top:34px;overflow:visible}
+.bubble .la,.bubble .lb{position:absolute;left:0;top:0;font-weight:700;letter-spacing:-.6px}
+.bubble .la{white-space:nowrap}
+.bubble .dots{position:absolute;left:146px;top:52px;display:flex;gap:14px}
+.bubble .dots i{width:20px;height:20px;border-radius:50%;background:var(--champ-3);display:block}
+.word{font-weight:900}
+
+#q{left:0;right:0;top:760px;text-align:center}
+#q > span{display:inline-flex;align-items:center;gap:22px;font-size:56px;font-weight:800;letter-spacing:-1.2px;background:var(--champ-2);border-radius:999px;padding:22px 48px}
+#q .ic{width:58px;height:58px}
+
+/* en-têtes des scènes 3 et 4 */
+.head{left:120px;top:160px;display:flex;align-items:center;gap:24px;font-size:56px;font-weight:800;letter-spacing:-1.2px;white-space:nowrap}
+.head .pill{background:var(--ink);color:var(--white);border-radius:999px;padding:12px 34px}
+.head .sep{color:var(--gold);font-size:72px;line-height:1}
+
+/* visuel frustration */
+#vis3{left:0;right:0;top:650px;height:330px;display:flex;justify-content:center;align-items:center;gap:56px}
+.page{position:relative;width:250px;height:300px;border-radius:26px;background:var(--white);box-shadow:var(--shadow)}
+.page .cur{position:absolute;left:46px;top:58px;width:6px;height:52px;background:var(--ink);border-radius:3px}
+.page .clock{position:absolute;right:-40px;top:-30px;background:var(--ink);color:var(--white);font-weight:800;font-size:30px;border-radius:999px;padding:10px 22px;display:flex;align-items:center;gap:10px}
+.page .clock .ic{width:30px;height:30px}
+.page .clock .ic svg{stroke:var(--gold-hl)}
+.arrow{width:110px;height:60px}
+.ideas{width:430px;padding:34px 36px;display:flex;flex-direction:column;gap:22px}
+.ideas .r{display:flex;align-items:center;gap:20px}
+.ideas .ic{width:54px;height:54px;flex:none;background:var(--champ-2);border-radius:16px;padding:10px}
+.ideas b{display:block;height:16px;border-radius:8px;background:var(--champ-3)}
+
+/* planning */
+#plan{left:1170px;top:280px;width:640px;padding:36px 40px}
+#plan .t{display:flex;align-items:center;gap:18px;font-size:34px;font-weight:800;letter-spacing:-.6px;padding-bottom:22px;border-bottom:3px solid var(--champ-2);margin-bottom:12px}
+#plan .t .ic{width:52px;height:52px}
+#plan .r{display:flex;align-items:center;gap:22px;padding:15px 0;font-size:34px;font-weight:600}
+#plan .d{width:86px;flex:none;font-weight:800;color:var(--gold-deep)}
+#plan .ck{margin-left:auto;width:42px;height:42px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+#plan .ck svg{width:26px;height:26px;stroke:var(--white);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#plan .r.hot{background:var(--champ-2);border-radius:18px;margin:0 -16px;padding:15px 16px}
+
+/* formule */
+#f-title{left:0;right:0;top:220px;text-align:center}
+#f-cards{left:0;right:0;top:500px;display:flex;justify-content:center;align-items:center;gap:46px}
+.fcard{width:620px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-size:54px;font-weight:800;letter-spacing:-1.2px;text-align:center}
+.fcard .ic{width:96px;height:96px;background:var(--champ-2);border-radius:28px;padding:18px}
+.plus{width:110px;height:110px;border-radius:50%;background:var(--gold);color:var(--white);font-size:84px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;padding-bottom:8px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="brand"><i></i>L’Élan by Esra</div>
+
+  <!-- Scène 1 -->
+  <div class="abs h1" id="s1-title">Écrire un CTA qui donne envie d’<span class="gold">agir</span></div>
+  <div class="abs" id="s1-def"><span class="pill">CTA</span><span>= appel à l’action</span></div>
+  <div class="abs" id="player">
+    <div class="scr">
+      <svg class="person" viewBox="0 0 200 300"><circle cx="100" cy="86" r="58" fill="#FFFDF9" opacity=".9"/><path d="M10 300c0-80 40-130 90-130s90 50 90 130z" fill="#FFFDF9" opacity=".9"/></svg>
+    </div>
+    <div class="play" id="pl-play"><svg viewBox="0 0 24 24" width="56" height="56"><path d="M8 5l11 7-11 7z" fill="#FFFDF9"/></svg></div>
+    <div class="veil" id="pl-veil"></div>
+    <div class="replay ic" id="pl-replay" data-ic="refresh"></div>
+    <div class="bar"><i id="pl-bar"></i></div>
+  </div>
+
+  <!-- Bulles (persistantes de la scène 1 à la scène 4) -->
+  <div class="bubble" id="b0"><span class="av"><span class="ic" data-ic="user"></span></span><div class="dots"><i></i><i></i><i></i></div></div>
+  <div class="bubble" id="b1"><span class="av"><span class="ic" data-ic="user"></span></span>
+    <div class="txt">
+      <div class="la">Commente <span class="word">GO</span> et je t’explique.</div>
+      <div class="lb">Commente <mark class="word" id="hl-go">GO</mark> et je te montre comment trouver tes idées de vidéos <mark id="hl-b1">sans passer ta soirée devant une page blanche</mark>.</div>
+    </div>
+  </div>
+  <div class="bubble" id="b2"><span class="av"><span class="ic" data-ic="user"></span></span>
+    <div class="txt">
+      <div class="la">Commente <span class="word">RESSOURCE</span> et je t’envoie ça.</div>
+      <div class="lb">Commente <mark class="word" id="hl-res">RESSOURCE</mark> et je t’envoie <mark id="hl-b2">le planning pour préparer une semaine de contenus</mark> qui présentent ton offre.</div>
+    </div>
+  </div>
+
+  <!-- Scène 2 -->
+  <div class="abs" id="q"><span><span class="ic" data-ic="help"></span>Qu’est-ce que je vais recevoir ?</span></div>
+
+  <!-- Scène 3 -->
+  <div class="abs head" id="h3"><span class="pill">CTA frustration</span><span class="sep">·</span><span>Ce qu’elle veut changer</span></div>
+  <div class="abs" id="vis3">
+    <div class="page" id="v3-page"><i class="cur" id="v3-cur"></i><span class="clock"><span class="ic" data-ic="moon"></span>23:30</span></div>
+    <svg class="arrow" id="v3-arrow" viewBox="0 0 110 60"><path d="M6 30h90M74 10l22 20-22 20" stroke="#B8892F" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="card ideas" id="v3-ideas">
+      <div class="r"><span class="ic" data-ic="bulb"></span><b style="width:260px"></b></div>
+      <div class="r"><span class="ic" data-ic="bulb"></span><b style="width:300px"></b></div>
+      <div class="r"><span class="ic" data-ic="bulb"></span><b style="width:220px"></b></div>
+    </div>
+  </div>
+
+  <!-- Scène 4 -->
+  <div class="abs head" id="h4"><span class="pill">CTA désir profond</span><span class="sep">·</span><span>Ce qu’elle veut atteindre</span></div>
+  <div class="abs card" id="plan">
+    <div class="t"><span class="ic" data-ic="calendar"></span>Ma semaine de contenus</div>
+    <div class="r"><span class="d">Lun</span>Son problème<span class="ck"></span></div>
+    <div class="r"><span class="d">Mar</span>Ta méthode<span class="ck"></span></div>
+    <div class="r"><span class="d">Mer</span>Un témoignage<span class="ck"></span></div>
+    <div class="r"><span class="d">Jeu</span>Les coulisses<span class="ck"></span></div>
+    <div class="r hot"><span class="d">Ven</span>Ton offre<span class="ck"></span></div>
+  </div>
+
+  <!-- Scène 5 -->
+  <div class="abs h1" id="f-title">Une <mark id="hl-f1">action claire</mark> <span class="gold">+</span> un <mark id="hl-f2">bénéfice précis</mark></div>
+  <div class="abs" id="f-cards">
+    <div class="card fcard" id="fc1"><span class="ic" data-ic="message"></span>Ce qu’elle doit faire</div>
+    <div class="plus" id="fplus">+</div>
+    <div class="card fcard" id="fc2"><span class="ic" data-ic="gift"></span>Ce qu’elle va obtenir</div>
+  </div>
+
+  <div id="progress"></div>
+</div>
+<script src="timeline.js"></script>
+</body>
+</html>
