@@ -67,8 +67,8 @@ Animation, couleurs et minutage : `promo/render.py` (constantes en haut du fichi
 
 ## Version holographique
 
-`output/promo-holo-elan-by-esra_9x16.mp4` (1080×1920, 30 i/s, 14 s). Une seule photo (`esra-lilas.jpg`, sur « Moi, c’est Esra »), le reste en hologrammes roses : carte prix translucide, ordinateur Idée → Offre → Premier contenu avec barre de A à Z, fenêtre de visio, carnet qui s’ouvre avec checklist, bulle de message.
+`output/promo-holo-elan-by-esra_9x16.mp4` (1080×1920, 30 i/s, 14 s). Portrait `esra-lilas.jpg` sur « Moi, c’est Esra », puis hologrammes roses : carte prix translucide, ordinateur Idée → Offre → Premier contenu avec barre de A à Z, fenêtre de visio (toi en caméra avec `esra-noir.jpg`, « Toi » en vignette), carnet qui s’ouvre avec checklist, bulle de message, et pour finir une carte « Abonne-toi » (photo ronde `esra-telephone.jpg`, @lelanbyesracoach).
 
 - Sans voix : `./promo/build_holo.sh` · Avec ta voix (sans musique) : `./promo/build_holo.sh ta-voix.m4a`
 - Calage sur la voix : repères `CUE` en haut de `promo/render_holo.py` (en secondes). Si ton enregistrement est plus lent ou plus rapide, change ces chiffres et relance.
-- Autre photo : change `PHOTO` dans le même fichier.
+- Autres photos ou pseudo : `PHOTO`, `CAM`, `AVATAR` et `HANDLE` dans le même fichier.

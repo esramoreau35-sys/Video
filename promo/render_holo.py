@@ -14,7 +14,10 @@ from render import (W, H, FPS, PHOTOS, OUT, PINK, PINK_HOT, PLUM, WHITE, font, c
                     photo_card, sparkle, hcat)
 
 DUR = 14.0
-PHOTO = ("esra-lilas.jpg", (0.50, 0.36))     # la seule photo utilisée, et son point de cadrage
+PHOTO = ("esra-lilas.jpg", (0.50, 0.36))     # portrait de présentation, et son point de cadrage
+CAM = ("esra-noir.jpg", (0.52, 0.30), 1.55)   # toi en caméra dans la visio (photo, cadrage, zoom)
+AVATAR = ("esra-telephone.jpg", (0.64, 0.23), 3.2)  # photo ronde de la carte « Abonne-toi »
+HANDLE = "@lelanbyesracoach"
 
 # Repères (secondes) = moments où les mots sont prononcés dans la voix off
 CUE = dict(
@@ -27,7 +30,8 @@ CUE = dict(
     guide=8.9,       # « …et un guide de formation. »
     sortie=10.75,    # les hologrammes s’effacent
     ecris=11.0,      # « Écris-moi ÉLAN ! »
-    appel=12.15,
+    appel=11.85,
+    abonne=12.45,    # carte « Abonne-toi »
 )
 
 BG_TOP, BG_BOT = (255, 255, 255), (255, 226, 239)
@@ -239,32 +243,39 @@ def build():
     A.ecris = hcat(text_layer("Écris-moi", font("Inter-ExtraBold.otf", 82), PLUM),
                    pill("ÉLAN", font("Inter-Black.otf", 82), WHITE, PINK, padx=28, pady=8, radius=26), gap=22)
     A.prive = text_layer("en privé", font("Inter-ExtraBold.otf", 82), PLUM)
+    A.follow = follow_card()
+    A.follow_btn = shadowed(pill("Abonne-toi", font("Inter-Black.otf", 50), WHITE, PINK, padx=44, pady=20), radius=16, opacity=0.3)
     A.appel = shadowed(pill("Appel découverte gratuit", font("Inter-ExtraBold.otf", 58), WHITE, PINK, padx=50, pady=32), radius=28, opacity=0.35)
 
 # ------------------------------------------------------------------ éléments animés
 def visio(lt):
-    w, h = 450, 400
+    w, h = 480, 430
     im = holo_panel((w, h), radius=30, fill_a=135, border=5); d = ImageDraw.Draw(im)
     for i in range(3): d.ellipse((24 + i * 26, 22, 40 + i * 26, 38), fill=HOLO + (220,))
     rec = int(lt * 2) % 2 == 0
     d.ellipse((w - 92, 22, w - 76, 38), fill=(235, 40, 90, 255 if rec else 80))
     d.text((w - 68, 16), "LIVE", font=font("Inter-Black.otf", 24), fill=PINK)
-    # tuile principale : la coach qui parle (anneau qui pulse)
-    d.rounded_rectangle((22, 56, w - 22, h - 72), 22, fill=(255, 215, 235, 150), outline=HOLO + (160,), width=3)
-    cx, cy = w / 2, 56 + (h - 128) / 2 - 4
-    pr = 72 + 10 * (0.5 + 0.5 * math.sin(lt * 9))
-    d.ellipse((cx - pr, cy - pr, cx + pr, cy + pr), outline=HOLO + (140,), width=5)
-    im.alpha_composite(avatar((150, 160), PINK + (255,)), (int(cx - 75), int(cy - 82)))
-    # petite tuile « toi »
-    d.rounded_rectangle((w - 150, h - 170, w - 34, h - 84), 14, fill=WHITE + (230,), outline=HOLO + (255,), width=3)
-    im.alpha_composite(avatar((80, 82), LILAC + (255,)), (w - 132, h - 168))
-    # barres audio
+    # caméra principale : Esra (photo réelle, seulement recadrée)
+    tw, th = w - 44, h - 128
+    cam = photo_card(os.path.join(PHOTOS, CAM[0]), (tw, th), CAM[1], zoom=CAM[2] * (1 + 0.04 * ease_in_out(lt / 3)), radius=20, border=0)
+    im.alpha_composite(cam, (22, 56))
+    pulse = int(150 + 100 * (0.5 + 0.5 * math.sin(lt * 7)))
+    d.rounded_rectangle((22, 56, w - 22, h - 72), 20, outline=HOLO + (pulse,), width=5)
+    nm = pill("Esra", font("Inter-ExtraBold.otf", 26), WHITE, PINK, padx=14, pady=6)
+    im.alpha_composite(nm, (34, h - 72 - nm.height - 12))
+    # vignette : l'autre personne (toi)
+    x0, y0, x1, y1 = w - 160, h - 196, w - 34, h - 84
+    d.rounded_rectangle((x0, y0, x1, y1), 14, fill=(245, 232, 255, 245), outline=WHITE + (255,), width=4)
+    im.alpha_composite(avatar((96, 98), LILAC + (255,)), (x0 + 15, y0 + 10))
+    toi = pill("Toi", font("Inter-ExtraBold.otf", 20), WHITE, LILAC, padx=10, pady=4)
+    im.alpha_composite(toi, (x0 + 6, y1 - toi.height - 6))
+    # barres audio + boutons
     for i in range(9):
-        a = 10 + 22 * abs(math.sin(lt * 7 + i * 0.9))
+        a = 10 + 20 * abs(math.sin(lt * 7 + i * 0.9))
         x = 40 + i * 20
-        d.rounded_rectangle((x, h - 40 - a, x + 10, h - 40 + a * 0.2), 4, fill=HOLO + (230,))
-    d.ellipse((240, h - 58, 278, h - 20), fill=PINK); d.ellipse((290, h - 58, 328, h - 20), fill=(235, 40, 90))
-    return glow(scanlines(im), passes=((12, 0.6), (4, 0.6)))
+        d.rounded_rectangle((x, h - 36 - a, x + 10, h - 36 + a * 0.2), 4, fill=HOLO + (230,))
+    d.ellipse((250, h - 56, 288, h - 18), fill=PINK); d.ellipse((300, h - 56, 338, h - 18), fill=(235, 40, 90))
+    return glow(scanlines(im, alpha=18), passes=((12, 0.6), (4, 0.6)))
 
 def carnet(lt, t_open, checks):
     """Carnet numérique qui s'ouvre (la couverture pivote) puis coche une checklist."""
@@ -419,16 +430,50 @@ def s_projet(t):
         place(c, A.lab_guide, 790, 1565, ease_out(prog(t, g + 0.25, 0.3)), 0.8 + 0.2 * back_out(prog(t, g + 0.25, 0.35)))
     return c
 
+def follow_card():
+    w, h = 920, 330
+    im = holo_panel((w, h), radius=48, fill_a=185, border=6)
+    s_ = 230
+    av = photo_card(os.path.join(PHOTOS, AVATAR[0]), (s_, s_), AVATAR[1], zoom=AVATAR[2], radius=s_ // 2, border=8)
+    ring = Image.new("RGBA", (s_ + 24, s_ + 24), (0, 0, 0, 0))
+    ImageDraw.Draw(ring).ellipse((0, 0, s_ + 23, s_ + 23), outline=HOLO + (255,), width=7)
+    ring.alpha_composite(av, (12, 12))
+    d = ImageDraw.Draw(ring)
+    d.ellipse((s_ - 52, s_ - 52, s_ + 18, s_ + 18), fill=PINK, outline=WHITE, width=6)
+    d.line([(s_ - 17, s_ - 34), (s_ - 17, s_ + 0)], fill=WHITE, width=8)
+    d.line([(s_ - 34, s_ - 17), (s_ + 0, s_ - 17)], fill=WHITE, width=8)
+    im.alpha_composite(ring, (34, (h - ring.height) // 2))
+    x = 34 + ring.width + 34
+    n = text_layer("L’Élan by Esra", font("InterDisplay-ExtraBold.otf", 56), PLUM, pad=0)
+    hd = text_layer(HANDLE, font("Inter-SemiBold.otf", 36), (190, 80, 140), pad=0)
+    im.alpha_composite(n, (x, 44)); im.alpha_composite(hd, (x, 44 + n.height + 12))
+    A.follow_btn_pos = (x, 44 + n.height + 12 + hd.height + 24)
+    return im
+
 def s_invite(t):
     c = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lt = t - CUE["ecris"]
-    place(c, A.brand, W / 2, 330, ease_out(prog(lt, 0, 0.4)))
     b, grow = bubble(lt)
-    place(c, b, W / 2, 800 + 8 * math.sin(lt * 2.2), grow, 0.6 + 0.4 * back_out(prog(lt, 0, 0.4)))
+    place(c, b, W / 2, 560 + 8 * math.sin(lt * 2.2), grow, 0.6 + 0.4 * back_out(prog(lt, 0, 0.4)))
     pa = prog(t, CUE["appel"], 0.5)
     if pa > 0:
         pulse = 1 + 0.03 * math.sin(max(0, t - CUE["appel"] - 0.6) * 5) * (t > CUE["appel"] + 0.6)
-        place(c, A.appel, W / 2, 1250, ease_out(prog(t, CUE["appel"], 0.2)), (0.5 + 0.5 * back_out(pa)) * pulse)
-    for (x, y, ph, im) in [(150, 560, 0.2, A.spark), (950, 1080, 1.0, A.spark), (920, 470, 2.0, A.spark_w), (170, 1180, 2.8, A.spark_w)]:
+        place(c, A.appel, W / 2, 925, ease_out(prog(t, CUE["appel"], 0.2)), (0.5 + 0.5 * back_out(pa)) * pulse)
+    # carte « Abonne-toi » avec ta photo
+    pf = prog(t, CUE["abonne"], 0.55)
+    if pf > 0:
+        card = A.follow.copy()
+        bx, by = A.follow_btn_pos
+        bt = A.follow_btn
+        tap = prog(t, CUE["abonne"] + 0.9, 0.5)       # petit « tap » sur le bouton
+        bs = 1 - 0.08 * math.sin(math.pi * tap)
+        if abs(bs - 1) > 1e-3: bt = bt.resize((round(bt.width * bs), round(bt.height * bs)), Image.BICUBIC)
+        card.alpha_composite(bt, (int(bx - 60 + (A.follow_btn.width - bt.width) / 2), int(by - 60 + (A.follow_btn.height - bt.height) / 2)))
+        if 0 < tap < 1:
+            d = ImageDraw.Draw(card); cx, cy = bx - 60 + A.follow_btn.width / 2, by - 60 + A.follow_btn.height / 2
+            r = 20 + 120 * ease_out(tap)
+            d.ellipse((cx - r, cy - r * 0.55, cx + r, cy + r * 0.55), outline=WHITE + (int(220 * (1 - tap)),), width=6)
+        put(c, glow(card), W / 2, 1290 + 40 * (1 - ease_out(pf)), pf, seed=12)
+    for (x, y, ph, im) in [(150, 330, 0.2, A.spark), (960, 820, 1.0, A.spark), (930, 300, 2.0, A.spark_w), (120, 1080, 2.8, A.spark_w)]:
         place(c, im, x, y, ease_out(prog(lt, 0.3, 0.5)), 0.7 + 0.3 * math.sin(lt * 3 + ph), lt * 30 + ph * 50)
     return c
 
@@ -455,14 +500,14 @@ def sfx_events():
             (c["dissolve"], "whoosh"), (c["projet"] + 0.1, "shimmer"),
             (c["idee"], "tick"), (c["offre_step"], "tick"), (c["contenu"], "tick"),
             (c["coaching"], "pop"), (g, "pop"), (g + 0.3, "whoosh"), (g + 0.95, "click"), (g + 1.3, "click"), (g + 1.65, "click"),
-            (c["sortie"], "whoosh"), (c["ecris"] + 0.05, "pop"), (c["ecris"] + 0.6, "tick"), (c["appel"], "ding")]
+            (c["sortie"], "whoosh"), (c["ecris"] + 0.05, "pop"), (c["ecris"] + 0.6, "tick"), (c["appel"], "ding"), (c["abonne"], "shimmer"), (c["abonne"] + 0.9, "click")]
 
 def main():
     build()
     os.makedirs(OUT, exist_ok=True)
     if "--stills" in sys.argv:
         d = os.path.join(OUT, "promo-apercus"); os.makedirs(d, exist_ok=True)
-        for t in [0.0, 1.5, 3.25, 4.2, 4.85, 5.4, 7.2, 8.3, 10.5, 11.3, 12.0, 13.9]:
+        for t in [0.0, 1.5, 3.25, 4.2, 4.85, 5.4, 7.2, 8.3, 10.5, 11.3, 12.6, 13.9]:
             frame(t).save(os.path.join(d, f"holo_{t:04.1f}.jpg"), quality=88)
         print("aperçus ->", d); return
     out = os.path.join(OUT, "promo-holo_sans-son.mp4")
