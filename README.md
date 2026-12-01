@@ -64,3 +64,11 @@ Vidéo verticale de 14 s pour TikTok et Instagram (Reels) : `output/promo-elan-b
 Repères pour caler ta voix : « Moi, c’est Esra » vers 3,3 s, « de A à Z » vers 6,6 s, « Écris-moi ÉLAN » vers 11 s.
 
 Animation, couleurs et minutage : `promo/render.py` (constantes en haut du fichier). Les photos sont dans `promo/photos/` ; elles sont seulement recadrées, jamais retouchées.
+
+## Version holographique
+
+`output/promo-holo-elan-by-esra_9x16.mp4` (1080×1920, 30 i/s, 14 s). Une seule photo (`esra-lilas.jpg`, sur « Moi, c’est Esra »), le reste en hologrammes roses : carte prix translucide, ordinateur Idée → Offre → Premier contenu avec barre de A à Z, fenêtre de visio, carnet qui s’ouvre avec checklist, bulle de message.
+
+- Sans voix : `./promo/build_holo.sh` · Avec ta voix (sans musique) : `./promo/build_holo.sh ta-voix.m4a`
+- Calage sur la voix : repères `CUE` en haut de `promo/render_holo.py` (en secondes). Si ton enregistrement est plus lent ou plus rapide, change ces chiffres et relance.
+- Autre photo : change `PHOTO` dans le même fichier.

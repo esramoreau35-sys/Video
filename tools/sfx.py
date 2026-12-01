@@ -45,7 +45,15 @@ def ding():
     s = sum(a * np.sin(2 * np.pi * f * t) for f, a in [(1318.5, 1), (1975.5, .45), (2637, .2)])
     return s * env(n, .003, .45) * .16
 
-GEN = {"pop": pop, "tick": tick, "click": click, "whoosh": whoosh, "ding": ding}
+def shimmer():
+    """Scintillement holographique : petites notes aiguës qui montent, très douces."""
+    n = int(.7 * SR); t = np.arange(n) / SR; out = np.zeros(n)
+    for i, f in enumerate([1568, 2093, 2637, 3136]):
+        k = int(i * .07 * SR); tt = t[: n - k]
+        out[k:] += np.sin(2 * np.pi * f * tt) * env(n - k, .004, .18) * (.5 - i * .08)
+    return out * .2
+
+GEN = {"shimmer": shimmer, "pop": pop, "tick": tick, "click": click, "whoosh": whoosh, "ding": ding}
 
 def main(events_path, out_path, gain_db=-12.0):
     data = json.load(open(events_path))
