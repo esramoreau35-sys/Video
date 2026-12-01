@@ -43,3 +43,24 @@ L’animation se trouve dans `src/index.html`, les couleurs dans `src/style.css`
 > Reprends les réponses de la première vidéo, puis complète les questions 4 à 7 de la fiche « Définir exactement mon offre ». Précise le résultat que ta cliente pourra obtenir, ta façon de l’aider, ce qui est inclus, le format en ligne et le tarif envisagé. Termine en écrivant ton offre en une phrase.
 >
 > Quand ta fiche est prête, passe à la leçon « Envoie-moi ta fiche ».
+
+---
+
+# Vidéo promo 9:16 · Offre de lancement
+
+Vidéo verticale de 14 s pour TikTok et Instagram (Reels) : `output/promo-elan-by-esra_9x16.mp4` (1080×1920, 30 i/s, H.264 + AAC).
+
+| Moment | À l’écran |
+|---|---|
+| 0 à 3 s | Portrait à droite, « Offre de lancement », « 599 € » en grand, « au lieu de 899 € » barré. Tout est visible dès la première image. |
+| 3 à 10 s | Deux photos avec un léger zoom, « Moi, c’est Esra » puis « Ton projet en ligne de A à Z », bulles « Coaching individuel » et « Guide de formation inclus ». |
+| 10 à 14 s | Photo au téléphone, « L’Élan by Esra », « Écris-moi ÉLAN en message privé », « Appel découverte gratuit ». |
+
+- Sans voix : `./promo/build.sh` (textes + petits effets sonores discrets : pop, tic, whoosh, ding).
+- Avec ta voix : enregistre le texte ci-dessous en partant de 0 s (11 à 13 s environ), puis `./promo/build.sh ta-voix.m4a` -> `output/promo-elan-by-esra_9x16_avec-voix.mp4`. La voix passe devant, les effets restent en dessous.
+
+> « Offre de lancement : 599 euros au lieu de 899. Moi, c’est Esra. Je t’aide à créer ton projet en ligne de A à Z, avec un coaching individuel et un guide de formation. Écris-moi ÉLAN ! »
+
+Repères pour caler ta voix : « Moi, c’est Esra » vers 3,3 s, « de A à Z » vers 6,6 s, « Écris-moi ÉLAN » vers 11 s.
+
+Animation, couleurs et minutage : `promo/render.py` (constantes en haut du fichier). Les photos sont dans `promo/photos/` ; elles sont seulement recadrées, jamais retouchées.

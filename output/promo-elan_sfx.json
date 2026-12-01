@@ -1,0 +1,53 @@
+{
+ "end": 14.0,
+ "events": [
+  {
+   "t": 0.05,
+   "type": "pop"
+  },
+  {
+   "t": 1.2,
+   "type": "tick"
+  },
+  {
+   "t": 2.85,
+   "type": "whoosh"
+  },
+  {
+   "t": 3.3,
+   "type": "tick"
+  },
+  {
+   "t": 6.4,
+   "type": "whoosh"
+  },
+  {
+   "t": 6.65,
+   "type": "tick"
+  },
+  {
+   "t": 7.38,
+   "type": "pop"
+  },
+  {
+   "t": 8.08,
+   "type": "pop"
+  },
+  {
+   "t": 9.85,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.3,
+   "type": "tick"
+  },
+  {
+   "t": 10.95,
+   "type": "click"
+  },
+  {
+   "t": 11.95,
+   "type": "ding"
+  }
+ ]
+}
