@@ -10,7 +10,7 @@ Vidéo verticale 9:16 (1080×1920, 30 i/s, 35 s) pour TikTok et Instagram Reels 
 | `output/miniature.jpg` | Une image de couverture (le prix à 599 €). |
 | `docs/voix-off-lancement.md` | Le texte à dire avec le minutage, et comment ajouter ta voix. |
 
-## Déroulé
+## Déroulé (temps de la maquette, recalés sur la voix dans la vidéo finale)
 
 1. **0 – 5 s** · Deux cartes de prix : 899 € se barre, puis 599 € passe au premier plan avec « Pour les 6 premières ».
 2. **5 – 11 s** · Ton portrait entre dans un cadre arrondi, avec ton nom. Le cadre glisse ensuite à gauche pour laisser la place à « 4 semaines ».
@@ -19,8 +19,6 @@ Vidéo verticale 9:16 (1080×1920, 30 i/s, 35 s) pour TikTok et Instagram Reels 
 5. **Fin** · Retour sur ton visage, la bulle « ÉLAN » en message privé, puis la signature L’Élan by Esra.
 
 Les sous-titres restent entre 1290 et 1440 px de hauteur, au-dessus des boutons de TikTok et d’Instagram.
-
-## Reconstruire
 
 ## Voix off
 
