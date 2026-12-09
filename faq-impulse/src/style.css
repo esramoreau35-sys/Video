@@ -1,0 +1,116 @@
+:root{
+  --pink:#FF2E93;
+  --pink-deep:#E0127A;
+  --blush:#FFE3EF;
+  --ink:#111111;
+  --grey:#6b6468;
+  --white:#ffffff;
+  --shadow:0 18px 50px rgba(17,17,17,.22), 0 3px 10px rgba(17,17,17,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+body{font-family:"Inter","Inter Display",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+
+/* ---- fonds selon le mode ---- */
+#bg{position:absolute;inset:0;display:none}
+.mode-preview #bg{display:block;background:linear-gradient(170deg,#3b2a31 0%,#6d4a57 45%,#c98ea6 100%)}
+.mode-green #stage{background:#00B140}
+.mode-green{--shadow:none}
+.mode-green .shock{text-shadow:none}
+.person{position:absolute;left:50%;transform:translateX(-50%)}
+.person.head{top:520px;width:400px;height:480px;border-radius:50%;background:#e9b9a2;opacity:.55}
+.person.hair{top:470px;width:470px;height:430px;border-radius:50% 50% 40% 40%;background:#2a1b1f;opacity:.55}
+.person.body{top:1000px;width:980px;height:1100px;border-radius:48% 48% 0 0;background:#1b1418;opacity:.6}
+.ph{position:absolute;left:0;right:0;top:1760px;text-align:center;color:rgba(255,255,255,.55);font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase}
+
+/* ---- éléments ---- */
+.el{position:absolute;opacity:0}
+.caps{text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+
+/* ouverture */
+.kicker{left:0;right:0;top:330px;text-align:center}
+.kicker span{display:inline-block;background:var(--ink);color:#fff;font-size:40px;padding:20px 38px;border-radius:999px}
+.kicker b{color:var(--pink)}
+.faq{left:0;right:0;top:395px;text-align:center;font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:400px;letter-spacing:-16px;color:var(--pink);line-height:1;
+  text-shadow:0 14px 40px rgba(0,0,0,.25)}
+.mode-green .faq{text-shadow:none}
+
+/* barre de recherche */
+.sbar{left:60px;top:300px;width:960px;height:136px;border-radius:68px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;padding:0 22px 0 40px;gap:24px}
+.sbar .mag{width:52px;height:52px;flex:none}
+.sbar .mag svg{width:100%;height:100%;stroke:#8a8387;fill:none;stroke-width:2.4;stroke-linecap:round}
+.sbar .txt{flex:1;font-size:50px;font-weight:600;letter-spacing:-.5px;white-space:nowrap;display:flex;align-items:center;overflow:hidden}
+.sbar .q{opacity:1}
+.sbar .caret{display:inline-block;width:4px;height:58px;background:var(--pink);margin-left:4px}
+.sbar .go{width:96px;height:96px;border-radius:50%;background:var(--pink);flex:none;display:flex;align-items:center;justify-content:center}
+.sbar .go svg{width:50px;height:50px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* flash blanc */
+.flash{inset:0;background:#fff;z-index:90}
+
+/* étiquette sur ficelle */
+.hang{left:620px;top:0;width:360px;transform-origin:180px 0}
+.hang .string{width:4px;height:400px;background:#fff;margin:0 auto;box-shadow:0 0 6px rgba(0,0,0,.25)}
+.mode-green .hang .string{box-shadow:none;background:#111}
+.hang .tag{position:relative;margin-top:-6px;background:#fff;border-radius:26px;padding:62px 30px 34px;text-align:center;box-shadow:var(--shadow)}
+.hang .tag:before{content:"";position:absolute;left:50%;top:20px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:transparent;border:5px solid var(--ink)}
+.hang .tag .l{font-size:46px;font-weight:900;letter-spacing:.06em;line-height:1.1}
+.hang .tag .d{width:14px;height:14px;border-radius:50%;background:var(--pink);margin:14px auto}
+
+/* mot-choc */
+.shock{left:0;top:560px;padding:0 40px 20px;white-space:nowrap;font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:250px;letter-spacing:-9px;line-height:1;color:var(--pink);
+  text-shadow:0 10px 30px rgba(0,0,0,.28)}
+.shock.s{top:470px;font-size:200px;letter-spacing:-7px;line-height:.92}
+
+/* mini-fenêtre */
+.win{left:100px;top:1160px;width:880px;background:#fff;border-radius:30px;box-shadow:var(--shadow);overflow:hidden}
+.win .bar{display:flex;align-items:center;gap:12px;padding:20px 28px;background:#f4f1f2;border-bottom:2px solid #ebe6e8}
+.win .bar i{width:18px;height:18px;border-radius:50%;background:#d9d2d5;display:block}
+.win .bar i:first-child{background:var(--pink)}
+.win .bar span{margin-left:14px;font-size:26px;font-weight:700;color:var(--grey)}
+.win .rows{padding:16px 36px 24px}
+.win .r{display:flex;align-items:center;gap:26px;padding:14px 0}
+.win .r + .r{border-top:2px solid #f3eef0}
+.win .wk{width:150px;font-size:24px;font-weight:700;color:var(--grey);text-transform:uppercase;letter-spacing:.1em}
+.win .nm{font-size:44px;font-weight:800;letter-spacing:-.5px}
+.chk{display:inline-flex;width:52px;height:52px;border-radius:14px;border:5px solid var(--ink);align-items:center;justify-content:center;flex:none;background:#fff}
+.chk svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.chk.on{background:var(--pink);border-color:var(--pink)}
+.chk.on svg{opacity:1}
+
+/* cartes prix inclinées */
+.tilt{position:absolute;transform-origin:center}
+.pcard{border-radius:30px;box-shadow:var(--shadow);padding:34px 44px;text-align:left}
+.pcard .lab{font-size:30px}
+.pcard .amt{font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:150px;letter-spacing:-6px;line-height:1;margin-top:10px;position:relative;display:inline-block}
+.pcard.white{background:#fff;color:var(--ink)}
+.pcard.white .lab{color:var(--grey)}
+.pcard.white .strike{position:absolute;left:-10px;right:-10px;top:52%;height:14px;border-radius:7px;background:var(--pink);transform-origin:left center}
+.pcard.black{background:var(--ink);color:#fff}
+.pcard.black .lab{color:var(--pink)}
+.pcard.black .amt{font-size:190px;letter-spacing:-8px}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--pink);color:#fff;font-weight:800;font-size:34px;padding:14px 30px;border-radius:999px;white-space:nowrap}
+.pill.light{background:#fff;color:var(--ink)}
+
+/* pas besoin de */
+.nope{left:110px;top:1180px;width:860px;background:#fff;border-radius:30px;box-shadow:var(--shadow);padding:40px 46px}
+.nope .lab{font-size:32px;color:var(--grey)}
+.nope .r{display:flex;align-items:center;gap:26px;margin-top:26px}
+.nope .x{width:60px;height:60px;border-radius:50%;background:var(--pink);flex:none;display:flex;align-items:center;justify-content:center}
+.nope .x svg{width:30px;height:30px;stroke:#fff;stroke-width:4.5;stroke-linecap:round;fill:none}
+.nope .t{font-size:50px;font-weight:800;letter-spacing:-.8px}
+
+/* fin */
+.cta{left:90px;top:1170px;width:900px;background:var(--ink);color:#fff;border-radius:34px;box-shadow:var(--shadow);padding:44px 50px;text-align:center}
+.cta .lab{font-size:28px;color:#bdb4b8}
+.cta .big{font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:92px;letter-spacing:-3px;line-height:1.02;margin-top:14px}
+.cta .pillw{margin-top:28px;display:flex;justify-content:center}
+.cta .pill{font-size:52px;padding:18px 46px;letter-spacing:.12em}
+.bio{left:0;right:0;top:1540px;text-align:center}
+.bio .pill svg{width:38px;height:38px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* sous-titres */
+#subs{position:absolute;left:70px;right:70px;top:900px;text-align:center;font-family:"Caladea","Liberation Serif",serif;font-style:italic;font-size:76px;line-height:1.08;color:#fff;
+  text-shadow:0 3px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6);z-index:70;opacity:0}
+.nosubs #subs{display:none}

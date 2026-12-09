@@ -1,0 +1,186 @@
+{
+ "end": 60.62,
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Ouverture",
+   "question": null,
+   "start": 0.0,
+   "speech": 0.9,
+   "end": 5.67,
+   "text": "Les questions que vous me posez le plus sur mon accompagnement."
+  },
+  {
+   "id": "q1",
+   "title": "C’est pour qui ?",
+   "question": "C’est pour qui ?",
+   "start": 5.67,
+   "speech": 8.63,
+   "end": 17.3,
+   "text": "Pour toi si tu veux créer quelque chose en ligne mais que tu sais pas par où commencer."
+  },
+  {
+   "id": "q2",
+   "title": "Ça dure combien de temps ?",
+   "question": "Ça dure combien de temps ?",
+   "start": 17.3,
+   "speech": 20.86,
+   "end": 27.27,
+   "text": "Un mois complet, avec une visio chaque semaine."
+  },
+  {
+   "id": "q3",
+   "title": "Ça coûte combien ?",
+   "question": "Ça coûte combien ?",
+   "start": 27.27,
+   "speech": 31.75,
+   "end": 39.39,
+   "text": "Pour les quatre premières, c’est 599 € en échange d’un témoignage."
+  },
+  {
+   "id": "q4",
+   "title": "Faut être douée ?",
+   "question": "Faut être douée ?",
+   "start": 39.39,
+   "speech": 42.41,
+   "end": 50.34,
+   "text": "Pas du tout. Pas besoin d’avoir une audience, ni d’être sûre de ton idée."
+  },
+  {
+   "id": "fin",
+   "title": "Appel découverte",
+   "question": null,
+   "start": 50.34,
+   "speech": 50.94,
+   "end": 60.62,
+   "text": "Si tu veux savoir si c’est fait pour toi, l’appel découverte est gratuit. Lien en bio."
+  }
+ ],
+ "subs": [
+  {
+   "t": 0.9,
+   "e": 2.38,
+   "text": "Les questions que vous"
+  },
+  {
+   "t": 2.38,
+   "e": 3.86,
+   "text": "me posez le plus"
+  },
+  {
+   "t": 3.86,
+   "e": 5.12,
+   "text": "sur mon accompagnement."
+  },
+  {
+   "t": 8.63,
+   "e": 10.12,
+   "text": "Pour toi si tu"
+  },
+  {
+   "t": 10.12,
+   "e": 11.6,
+   "text": "veux créer quelque chose"
+  },
+  {
+   "t": 11.6,
+   "e": 13.08,
+   "text": "en ligne mais que"
+  },
+  {
+   "t": 13.08,
+   "e": 14.56,
+   "text": "tu sais pas par"
+  },
+  {
+   "t": 14.56,
+   "e": 15.45,
+   "text": "où commencer."
+  },
+  {
+   "t": 20.86,
+   "e": 22.12,
+   "text": "Un mois complet,"
+  },
+  {
+   "t": 22.22,
+   "e": 23.7,
+   "text": "avec une visio chaque"
+  },
+  {
+   "t": 23.7,
+   "e": 24.22,
+   "text": "semaine."
+  },
+  {
+   "t": 31.75,
+   "e": 32.86,
+   "text": "Pour les quatre"
+  },
+  {
+   "t": 32.86,
+   "e": 33.39,
+   "text": "premières,"
+  },
+  {
+   "t": 33.49,
+   "e": 36.08,
+   "text": "c’est 599 € en"
+  },
+  {
+   "t": 36.08,
+   "e": 37.34,
+   "text": "échange d’un témoignage."
+  },
+  {
+   "t": 42.41,
+   "e": 43.67,
+   "text": "Pas du tout."
+  },
+  {
+   "t": 44.02,
+   "e": 45.5,
+   "text": "Pas besoin d’avoir une"
+  },
+  {
+   "t": 45.5,
+   "e": 46.02,
+   "text": "audience,"
+  },
+  {
+   "t": 46.12,
+   "e": 47.6,
+   "text": "ni d’être sûre de"
+  },
+  {
+   "t": 47.6,
+   "e": 48.49,
+   "text": "ton idée."
+  },
+  {
+   "t": 50.94,
+   "e": 52.43,
+   "text": "Si tu veux savoir"
+  },
+  {
+   "t": 52.43,
+   "e": 53.91,
+   "text": "si c’est fait pour"
+  },
+  {
+   "t": 53.91,
+   "e": 54.43,
+   "text": "toi,"
+  },
+  {
+   "t": 54.53,
+   "e": 56.16,
+   "text": "l’appel découverte est gratuit."
+  },
+  {
+   "t": 56.51,
+   "e": 57.77,
+   "text": "Lien en bio."
+  }
+ ]
+}

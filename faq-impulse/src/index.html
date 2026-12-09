@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FAQ Impulse</title>
+<link rel="stylesheet" href="style.css">
+<script src="cues.js"></script>
+<script src="engine.js"></script>
+</head>
+<body>
+<!--
+  Modes (paramètre ?mode=) :
+    preview  fond qui imite la vidéo face caméra + sous-titres (aperçu)
+    overlay  fond transparent, sans sous-titres (incrustations à poser sur ta vidéo)
+    green    fond vert, sans sous-titres (incrustations pour l'outil « incrustation chroma »)
+  Lecture en direct : index.html?mode=preview&play
+-->
+<div id="stage">
+  <div id="bg">
+    <div class="person body"></div><div class="person hair"></div><div class="person head"></div>
+    <div class="ph">ta vidéo face caméra</div>
+  </div>
+
+  <!-- ============ OUVERTURE ============ -->
+  <div class="el kicker" data-card="01-titre-accompagnement" data-in="0.15" data-out="intro.end-0.4" data-anim="down" data-sfx="pop">
+    <span class="caps">L’accompagnement <b>Impulse</b></span>
+  </div>
+  <div class="el faq" data-card="02-titre-faq" data-in="0.55" data-out="intro.end-0.4" data-anim="pop" data-sfx="pop">FAQ</div>
+
+  <!-- ============ Q1 · C'EST POUR QUI ? ============ -->
+  <div data-search="q1">C’est pour qui ?</div>
+  <div class="el hang" data-card="04-etiquette-ficelle" data-in="q1.creer" data-out="q1.end-0.5" data-anim="hang" data-sfx="whoosh">
+    <div class="string"></div>
+    <div class="tag">
+      <div class="l">MAMAN</div><div class="d"></div>
+      <div class="l">ÉTUDIANTE</div><div class="d"></div>
+      <div class="l">SALARIÉE</div>
+    </div>
+  </div>
+
+  <!-- ============ Q2 · ÇA DURE COMBIEN DE TEMPS ? ============ -->
+  <div data-search="q2">Ça dure combien de temps ?</div>
+  <div class="el shock" data-card="05-mot-choc-1-mois" data-in="q2.mois-0.15" data-dur="2.1" data-anim="sweep" data-sfx="whoosh">1 MOIS</div>
+  <div class="el win" data-card="06-fenetre-4-semaines" data-in="q2.visio+0.35" data-out="q2.end-0.45" data-anim="up" data-sfx="pop">
+    <div class="bar"><i></i><i></i><i></i><span>Impulse · 1 visio par semaine</span></div>
+    <div class="rows">
+      <div class="r"><span class="chk" data-in="q2.visio+0.9" data-anim="check" data-sfx="click"></span><span class="wk">Sem. 1</span><span class="nm">Direction</span></div>
+      <div class="r"><span class="chk" data-in="q2.visio+1.4" data-anim="check" data-sfx="click"></span><span class="wk">Sem. 2</span><span class="nm">Offre</span></div>
+      <div class="r"><span class="chk" data-in="q2.visio+1.9" data-anim="check" data-sfx="click"></span><span class="wk">Sem. 3</span><span class="nm">Contenu</span></div>
+      <div class="r"><span class="chk" data-in="q2.visio+2.4" data-anim="check" data-sfx="click"></span><span class="wk">Sem. 4</span><span class="nm">Autonomie</span></div>
+    </div>
+  </div>
+
+  <!-- ============ Q3 · ÇA COÛTE COMBIEN ? ============ -->
+  <div data-search="q3">Ça coûte combien ?</div>
+  <div class="tilt" style="left:80px;top:1130px;transform:rotate(-7deg)" data-wrap>
+    <div class="el pcard white" style="position:relative" data-card="07-carte-prix-normal" data-in="q3.speech-1.15" data-out="q3.end-0.45" data-anim="tilt" data-sfx="pop">
+      <div class="lab caps">Prix normal</div>
+      <div class="amt">899 €<span class="el strike" data-in="q3.prix-0.25" data-anim="grow" data-dur="0.35"></span></div>
+    </div>
+  </div>
+  <div class="tilt" style="left:420px;top:1250px;transform:rotate(5deg)" data-wrap>
+    <div class="el pcard black" style="position:relative" data-card="08-carte-prix-lancement" data-in="q3.prix" data-out="q3.end-0.45" data-anim="tilt" data-sfx="pop">
+      <div class="lab caps">Lancement</div>
+      <div class="amt">599 €</div>
+      <div style="margin-top:14px"><span class="pill">4 places</span></div>
+    </div>
+  </div>
+
+  <!-- ============ Q4 · FAUT ÊTRE DOUÉE ? ============ -->
+  <div data-search="q4">Faut être douée ?</div>
+  <div class="el shock s" data-card="09-mot-choc-pas-du-tout" data-in="q4.pas-0.15" data-dur="2.0" data-anim="sweep" data-sfx="whoosh">PAS DU<br>TOUT</div>
+  <div class="el nope" data-card="10-carte-pas-besoin" data-in="q4.besoin+0.25" data-out="q4.end-0.45" data-anim="up" data-sfx="pop">
+    <div class="lab caps">Pas besoin de…</div>
+    <div class="r" data-in="q4.aud" data-anim="left" data-sfx="tick"><span class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="t">Avoir une audience</span></div>
+    <div class="r" data-in="q4.sure" data-anim="left" data-sfx="tick"><span class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="t">Être sûre de ton idée</span></div>
+  </div>
+
+  <!-- ============ FIN · APPEL DÉCOUVERTE ============ -->
+  <div class="el cta" data-card="11-carte-appel-decouverte" data-in="fin.appel" data-anim="pop" data-sfx="pop">
+    <div class="lab caps">Pour savoir si c’est fait pour toi</div>
+    <div class="big">Appel découverte</div>
+    <div class="pillw"><span class="el pill" style="position:relative" data-in="fin.gratuit" data-anim="pop" data-sfx="ding">GRATUIT</span></div>
+  </div>
+  <div class="el bio" data-card="12-lien-en-bio" data-in="fin.bio" data-anim="up" data-sfx="pop">
+    <span class="pill light" data-loop="bob">Lien en bio <svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span>
+  </div>
+
+  <div id="subs"></div>
+</div>
+</body>
+</html>
