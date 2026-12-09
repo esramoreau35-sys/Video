@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>L’Élan by Esra · Lancement</title>
+<style>
+:root{
+  --cream:#F6F0E7;
+  --cream-2:#EDE4D6;
+  --paper:#FFFDF9;
+  --ink:#141212;
+  --muted:#8C837B;
+  --rose:#EBC6C4;       /* rose poudré */
+  --rose-soft:#F5E3E0;
+  --rose-deep:#B5727C;  /* rose lisible pour les mots-clés */
+  --shadow:0 40px 80px rgba(60,40,30,.16), 0 10px 24px rgba(60,40,30,.08);
+  --sans:"Inter Display","Inter",system-ui,sans-serif;
+  --serif:"Liberation Serif","FreeSerif",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(900px 900px at 50% 42%,#FBF7F0 0%,rgba(251,247,240,0) 70%),
+             radial-gradient(700px 500px at 100% 0%,#F3E4DE 0%,rgba(243,228,222,0) 70%),
+             radial-gradient(800px 600px at 0% 100%,#EFE3D3 0%,rgba(239,227,211,0) 70%),var(--cream)}
+.a{transform-origin:center center;will-change:transform,opacity}
+#stage>.a{position:absolute}
+.heavy{font-family:var(--sans);font-weight:900;letter-spacing:-1.5px;line-height:.92}
+.caps{font-family:var(--sans);font-weight:800;letter-spacing:7px;text-transform:uppercase}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.5px}
+.rose{color:var(--rose-deep)}
+.center{text-align:center}
+.card{border-radius:40px;box-shadow:var(--shadow)}
+
+/* ---------- sous-titres ---------- */
+#sub{position:absolute;left:70px;right:70px;top:1290px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--serif);font-style:italic;font-size:62px;line-height:1.05;letter-spacing:-.8px;color:var(--ink)}
+#sub .kw{color:var(--rose-deep)}
+
+/* ---------- 1. prix ---------- */
+#kicker{left:0;right:0;top:215px}
+#kicker .small{font-size:24px;color:var(--muted)}
+#kicker .big{font-size:118px;margin-top:20px}
+#kicker .it{font-size:86px;margin-top:-18px;margin-left:300px;color:var(--rose-deep)}
+#cardA{left:150px;top:600px;width:560px;height:330px;background:var(--paper);padding:44px 52px}
+#cardA .lbl{font-size:22px;color:var(--muted)}
+#cardA .price{font-size:150px;margin-top:30px;position:relative;display:inline-block;color:#3b3532}
+#strike{position:absolute;left:-14px;right:-14px;top:52%;height:12px;border-radius:6px;background:var(--ink);transform-origin:left center}
+#cardB{left:230px;top:735px;width:620px;height:470px;background:var(--ink);color:#fff;padding:46px 56px;z-index:3}
+#cardB .lbl{font-size:22px;color:var(--rose)}
+#cardB .price{font-size:196px;margin-top:22px;letter-spacing:-6px}
+#cardB .price small{font-size:120px;letter-spacing:-2px}
+#uline{height:10px;width:330px;border-radius:5px;background:var(--rose);margin-top:14px;transform-origin:left center}
+#pill6{display:inline-flex;align-items:center;gap:14px;margin-top:30px;background:var(--rose);color:var(--ink);border-radius:999px;padding:14px 28px;font-size:34px;font-weight:800;letter-spacing:-.3px}
+#pill6 .it{font-size:36px;font-weight:400}
+
+/* ---------- cadre principal (se transforme d'une scène à l'autre) ---------- */
+#frame{left:0;top:0;border-radius:46px;overflow:hidden;background:var(--cream-2);box-shadow:var(--shadow);border:7px solid var(--ink);z-index:2}
+.layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.layer img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 35%}
+#lNote{background:#EFE6D8}
+#lOffer{background:var(--rose-soft)}
+#lPhone{background:#E9DFD0}
+#lVisio{background:var(--ink);color:#fff;flex-direction:column}
+#stepPill{position:absolute;left:28px;top:26px;z-index:5;background:var(--paper);border-radius:999px;padding:10px 20px;font-size:22px;font-weight:800;letter-spacing:3px;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+
+/* ---------- 2. présentation ---------- */
+#esraTag{left:0;right:0;top:1168px;display:flex;justify-content:center;z-index:4}
+#esraTag>div{display:inline-flex;align-items:baseline;gap:16px;background:var(--paper);border-radius:999px;padding:16px 34px;box-shadow:var(--shadow)}
+#esraTag b{font-size:40px;font-weight:900;letter-spacing:-.5px}
+#esraTag .it{font-size:34px;color:var(--muted)}
+.chip{background:var(--paper);border-radius:28px;padding:22px 30px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;white-space:nowrap;z-index:4}
+.chip .it{font-size:40px}
+.chip svg{width:46px;height:46px;stroke:var(--rose-deep);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#chipLaunch{left:44px;top:760px}
+#chipWhere{left:600px;top:280px}
+#weeks{left:530px;top:470px;width:500px}
+#weeks .n{font-size:330px;letter-spacing:-12px;line-height:.82}
+#weeks .w{font-size:76px;letter-spacing:-1px;margin-top:6px}
+#weeks .it{font-size:60px;margin-top:10px}
+#weeksLine{height:8px;width:300px;border-radius:4px;background:var(--rose);margin-top:6px;transform-origin:left center}
+#brandTop{left:0;right:0;top:225px;font-size:24px;color:var(--muted)}
+
+/* ---------- 3. étapes ---------- */
+.stepH{left:0;right:0;top:205px;text-align:center}
+.stepH .it{font-size:52px;color:var(--rose-deep)}
+.stepH .heavy{font-size:84px;margin-top:4px}
+
+/* ---------- 4. visio + guide ---------- */
+#s4h{left:0;right:0;top:250px;text-align:center}
+#s4h .caps{font-size:28px;color:var(--muted)}
+#s4h .heavy{font-size:128px;margin-top:14px}
+#card2{left:560px;top:620px;width:450px;height:620px;background:var(--paper);z-index:3;padding:40px 0 0}
+#card2 .caps{font-size:20px;color:var(--muted);text-align:center}
+.page{position:absolute;left:95px;top:120px;width:260px;height:350px;border-radius:14px;background:#fff;box-shadow:0 18px 40px rgba(60,40,30,.16);transform-origin:50% 100%;padding:28px 24px;overflow:hidden}
+.page i{display:block;height:9px;border-radius:5px;background:#E7DED2;margin-top:14px}
+.page.cover{background:var(--cream)}
+.page.cover .heavy{font-size:34px;letter-spacing:-.5px;line-height:1}
+.page.cover .it{font-size:30px;color:var(--rose-deep);margin-top:4px}
+.page.cover .mark{position:absolute;left:24px;bottom:24px;font-size:13px;letter-spacing:4px;color:var(--muted);font-weight:800}
+.page.cover .bar{width:60px;height:7px;border-radius:4px;background:var(--rose);margin-top:18px}
+#card2Tag{position:absolute;left:0;right:0;bottom:40px;text-align:center}
+#card2Tag span{display:inline-block;background:var(--rose-soft);border-radius:999px;padding:12px 24px;font-size:30px}
+
+/* ---------- 5. appel à l'action ---------- */
+#s5h{left:0;right:0;top:205px;text-align:center}
+#s5h .it{font-size:54px}
+#s5h .heavy{font-size:96px;margin-top:6px}
+#dm{left:170px;top:930px;width:740px;background:var(--paper);border-radius:36px;box-shadow:var(--shadow);padding:26px 30px 30px;z-index:6}
+#dm .head{display:flex;align-items:center;gap:16px;font-size:26px;font-weight:700}
+#dm .av{width:56px;height:56px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:34px}
+#dm .head small{display:block;font-size:20px;font-weight:600;color:var(--muted)}
+#dm .row{display:flex;justify-content:flex-end;margin-top:20px;height:120px;align-items:center;position:relative}
+#typing{position:absolute;right:0;display:flex;gap:10px;background:#EFE8E0;border-radius:40px;padding:26px 30px}
+#typing i{width:16px;height:16px;border-radius:50%;background:#9d948c;display:block}
+#bubble{background:var(--ink);color:#fff;border-radius:44px 44px 12px 44px;padding:22px 48px;font-size:72px;font-weight:900;letter-spacing:2px;transform-origin:100% 100%}
+#sign{left:0;right:0;top:1300px;text-align:center}
+#sign .it{font-size:96px;line-height:1}
+#sign .caps{font-size:24px;margin-top:10px}
+#signLine{width:120px;height:7px;border-radius:4px;background:var(--rose);margin:22px auto 0;transform-origin:center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ================= 1. PRIX (0 – 5 s) ================= -->
+  <div id="kicker" class="a center">
+    <div class="caps small">L’Élan by Esra · Lancement</div>
+    <div class="heavy big">COACHING</div>
+    <div class="it">individuel</div>
+  </div>
+
+  <div id="cardA" class="a card">
+    <div class="caps lbl">Prix normal</div>
+    <div class="heavy price">899 €<div id="strike" class="a"></div></div>
+  </div>
+
+  <div id="cardB" class="a card">
+    <div class="caps lbl">Prix de lancement</div>
+    <div class="heavy price">599<small> €</small></div>
+    <div id="uline" class="a" style="position:relative"></div>
+    <div id="pill6" class="a" style="position:relative">Pour les 6 premières</div>
+  </div>
+
+  <!-- ================= 2. PRÉSENTATION (5 – 11 s) ================= -->
+  <div id="brandTop" class="a caps center">L’Élan by Esra</div>
+
+  <div id="chipLaunch" class="a chip">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M9 9l3-2 3 2M12 7v6"/></svg>
+    <span class="it">te lancer <span class="rose">en ligne</span></span>
+  </div>
+  <div id="chipWhere" class="a chip">
+    <span class="it">par où <span class="rose">commencer ?</span></span>
+  </div>
+
+  <div id="esraTag" class="a"><div><b>Esra</b><span class="it">fondatrice de L’Élan</span></div></div>
+
+  <div id="weeks" class="a">
+    <div class="heavy n">4</div>
+    <div class="heavy w">SEMAINES</div>
+    <div class="it rose">à tes côtés</div>
+    <div id="weeksLine" class="a" style="position:relative"></div>
+  </div>
+
+  <!-- ================= 3. ÉTAPES (11 – 20 s) ================= -->
+  <div id="h1" class="a stepH"><div class="it">ensemble, on clarifie</div><div class="heavy">TON IDÉE</div></div>
+  <div id="h2" class="a stepH"><div class="it">on construit</div><div class="heavy">TON OFFRE</div></div>
+  <div id="h3" class="a stepH"><div class="it">on prépare tes premiers</div><div class="heavy">CONTENUS</div></div>
+
+  <!-- ================= 4. VISIO + GUIDE (20 – 28 s) ================= -->
+  <div id="s4h" class="a"><div class="caps">Chaque</div><div class="heavy">SEMAINE</div></div>
+
+  <div id="card2" class="a card">
+    <div class="caps">Ton guide</div>
+    <div class="page a" id="pg1"><i style="width:70%"></i><i></i><i style="width:85%"></i><i></i><i style="width:60%"></i><i></i><i style="width:75%"></i><i></i><i style="width:50%"></i></div>
+    <div class="page a" id="pg2"><i style="width:55%;background:var(--rose)"></i><i></i><i style="width:80%"></i><i></i><i style="width:90%"></i><i style="width:40%"></i><i></i><i style="width:70%"></i><i></i></div>
+    <div class="page cover a" id="pg3">
+      <div class="heavy">TON GUIDE</div>
+      <div class="it">de formation</div>
+      <div class="bar"></div>
+      <i style="width:80%;margin-top:30px"></i><i style="width:65%"></i><i style="width:72%"></i>
+      <div class="mark">L’ÉLAN BY ESRA</div>
+    </div>
+    <div id="card2Tag" class="a"><span class="it">entre nos <span class="rose">rendez-vous</span></span></div>
+  </div>
+
+  <!-- ================= 5. APPEL À L'ACTION (28 – 34,5 s) ================= -->
+  <div id="s5h" class="a"><div class="it">tu veux qu’on parle de</div><div class="heavy">TON IDÉE ?</div></div>
+
+  <div id="dm" class="a">
+    <div class="head"><div class="av">É</div><div>l.elan.by.esra<small>Message privé</small></div></div>
+    <div class="row">
+      <div id="typing" class="a"><i></i><i></i><i></i></div>
+      <div id="bubble" class="a">ÉLAN</div>
+    </div>
+  </div>
+
+  <div id="sign" class="a">
+    <div class="it">L’Élan</div>
+    <div class="caps">by Esra</div>
+    <div id="signLine" class="a"></div>
+  </div>
+
+  <!-- ================= CADRE QUI SE TRANSFORME ================= -->
+  <div id="frame" class="a">
+    <div id="lPortrait" class="layer"><img class="photo" src="media/esra-portrait.jpg" alt=""></div>
+
+    <div id="lNote" class="layer">
+      <svg width="620" height="560" viewBox="0 0 620 560">
+        <g transform="rotate(-4 310 280)">
+          <rect x="70" y="60" width="480" height="440" rx="18" fill="#141212"/>
+          <rect x="84" y="70" width="460" height="420" rx="14" fill="#FFFDF9"/>
+          <g fill="#141212">
+            <circle cx="120" cy="64" r="9"/><circle cx="170" cy="64" r="9"/><circle cx="220" cy="64" r="9"/><circle cx="270" cy="64" r="9"/><circle cx="320" cy="64" r="9"/><circle cx="370" cy="64" r="9"/><circle cx="420" cy="64" r="9"/><circle cx="470" cy="64" r="9"/><circle cx="520" cy="64" r="9"/>
+          </g>
+          <g stroke="#E7DED2" stroke-width="3"><path d="M110 200H520M110 260H520M110 320H520M110 380H520M110 440H520"/></g>
+          <text x="112" y="160" font-family="Liberation Serif" font-style="italic" font-size="54" fill="#141212">Mon idée :</text>
+          <path id="scr1" d="M112 245 C 170 228, 230 250, 290 236 S 400 230, 450 240" stroke="#141212" stroke-width="7" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>
+          <path id="scr2" d="M112 305 C 160 292, 220 312, 270 300 S 340 296, 380 302" stroke="#141212" stroke-width="7" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>
+          <path id="scr3" d="M150 352 C 230 330, 360 334, 430 356 C 470 372, 440 410, 380 412 C 290 416, 170 408, 140 386 C 115 368, 130 350, 168 345" stroke="#B5727C" stroke-width="6" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>
+        </g>
+        <g id="bulb" transform="translate(470 360)">
+          <circle cx="0" cy="0" r="62" fill="#EBC6C4"/>
+          <path d="M-14 26h28M-10 38h20M0 -34a26 26 0 0 0-17 45c4 4 5 8 5 13h24c0-5 1-9 5-13A26 26 0 0 0 0-34z" stroke="#141212" stroke-width="5" fill="#FFFDF9" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(70 470) rotate(-28)"><rect x="0" y="-10" width="200" height="20" rx="6" fill="#141212"/><path d="M200 -10l26 10-26 10z" fill="#EBC6C4"/></g>
+      </svg>
+    </div>
+
+    <div id="lOffer" class="layer">
+      <div id="sheet" style="position:relative;width:500px;height:640px;background:#FFFDF9;border-radius:22px;box-shadow:0 30px 60px rgba(60,40,30,.18);padding:46px 44px;transform:rotate(2deg)">
+        <div class="caps" style="font-size:20px;color:var(--muted)">Fiche</div>
+        <div class="heavy" style="font-size:66px;margin-top:8px">MON OFFRE</div>
+        <div style="width:80px;height:8px;border-radius:4px;background:var(--rose);margin-top:16px"></div>
+        <div id="fields" style="margin-top:34px;display:flex;flex-direction:column;gap:30px">
+          <div class="fld"><span class="ck"></span><div><div class="it" style="font-size:36px">Pour qui ?</div><i class="bar"></i></div></div>
+          <div class="fld"><span class="ck"></span><div><div class="it" style="font-size:36px">Le résultat</div><i class="bar"></i></div></div>
+          <div class="fld"><span class="ck"></span><div><div class="it" style="font-size:36px">Le format</div><i class="bar"></i></div></div>
+          <div class="fld"><span class="ck"></span><div><div class="it" style="font-size:36px">Le prix</div><i class="bar"></i></div></div>
+        </div>
+      </div>
+      <style>
+        .fld{display:flex;gap:22px;align-items:flex-start}
+        .fld .ck{width:44px;height:44px;border-radius:12px;border:4px solid var(--ink);flex:none;margin-top:4px;position:relative}
+        .fld .ck.on{background:var(--ink)}
+        .fld .ck.on:after{content:"";position:absolute;left:11px;top:3px;width:10px;height:20px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg)}
+        .fld .bar{display:block;height:9px;width:300px;border-radius:5px;background:#E7DED2;margin-top:10px;transform-origin:left center}
+      </style>
+    </div>
+
+    <div id="lPhone" class="layer">
+      <div style="position:relative;width:360px;height:700px;border-radius:56px;background:#141212;padding:14px;box-shadow:0 40px 70px rgba(20,18,18,.3);transform:rotate(-3deg)">
+        <div style="position:absolute;left:50%;top:26px;width:110px;height:30px;border-radius:15px;background:#141212;transform:translateX(-50%);z-index:3"></div>
+        <div style="width:100%;height:100%;border-radius:44px;background:var(--cream);overflow:hidden;padding:76px 18px 18px;position:relative">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:54px;height:54px;border-radius:50%;background:var(--rose)"></div>
+            <div><div style="font-weight:800;font-size:19px">ton.projet</div><div style="font-size:15px;color:var(--muted)">3 publications</div></div>
+          </div>
+          <div id="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:22px">
+            <div class="tile" style="background:#141212;color:#fff">Ton<br><span class="it" style="color:var(--rose)">histoire</span></div>
+            <div class="tile" style="background:var(--rose)">3<br>conseils</div>
+            <div class="tile" style="background:#fff">Ton<br><span class="it" style="color:var(--rose-deep)">offre</span></div>
+            <div class="tile" style="background:#fff">FAQ</div>
+            <div class="tile" style="background:#141212;color:#fff">Avant<br><span class="it" style="color:var(--rose)">après</span></div>
+            <div class="tile" style="background:var(--rose-soft)">Mon<br>parcours</div>
+          </div>
+          <div id="postBtn" style="position:absolute;left:18px;right:18px;bottom:26px;height:70px;border-radius:20px;background:#141212;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;letter-spacing:2px">PUBLIER</div>
+        </div>
+      </div>
+      <svg id="heart" class="a" width="110" height="110" viewBox="0 0 24 24" style="position:absolute;left:62%;top:58%"><path d="M12 20s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.4-8 10-8 10z" fill="#EBC6C4" stroke="#141212" stroke-width="1.3"/></svg>
+      <style>.tile{aspect-ratio:1/1.25;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:17px;line-height:1.05;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.tile .it{font-size:20px;font-weight:400}</style>
+    </div>
+
+    <div id="lVisio" class="layer">
+      <svg id="ring" width="170" height="170" viewBox="0 0 170 170">
+        <circle cx="85" cy="85" r="74" stroke="rgba(255,255,255,.12)" stroke-width="10" fill="none"/>
+        <circle id="ringArc" cx="85" cy="85" r="74" stroke="#EBC6C4" stroke-width="10" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" transform="rotate(-90 85 85)"/>
+        <g transform="translate(55 60)" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"><rect x="0" y="6" width="42" height="38" rx="8"/><path d="M42 18l20-11v36l-20-11z"/></g>
+      </svg>
+      <div id="v1" class="a heavy" style="font-size:104px;margin-top:34px">1 visio</div>
+      <div id="v2" class="a heavy" style="font-size:74px;color:var(--rose);margin-top:10px">de 45 min</div>
+      <div id="v3" class="a it" style="font-size:52px;margin-top:18px;color:#E9E2DA">par semaine</div>
+    </div>
+
+    <div id="lCta" class="layer"><img class="photo" src="media/esra-cta.jpg" alt="" style="transform-origin:50% 30%"></div>
+
+    <div id="stepPill" class="a">01 / 03</div>
+  </div>
+
+  <div id="sub" class="a"></div>
+</div>
+
+<script>
+(function () {
+  // ---------------------------------------------------------------
+  // Minutage (secondes). Chaque ligne de sous-titre = un morceau de la voix.
+  // Pour recaler sur ta vraie voix, change seulement ces nombres.
+  // ---------------------------------------------------------------
+  const SUBS = [
+    [0.25, 1.45, 'Mon coaching individuel'],
+    [1.45, 2.95, 'est à *599 euros*'],
+    [2.95, 4.05, 'au lieu de 899,'],
+    [4.05, 5.00, 'pour les *six premières*.'],
+    [5.25, 6.40, 'Moi, c’est *Esra*.'],
+    [6.50, 7.95, 'Si tu veux te lancer *en ligne*'],
+    [7.95, 9.35, 'mais que tu ne sais pas<br>par où *commencer*,'],
+    [9.35, 10.95, 'je t’accompagne<br>pendant *quatre semaines*.'],
+    [11.10, 11.80, 'Ensemble,'],
+    [11.80, 14.40, 'on clarifie *ton idée*,'],
+    [14.50, 17.10, 'on construit *ton offre*'],
+    [17.20, 19.90, 'et on prépare<br>tes *premiers contenus*.'],
+    [20.10, 21.00, 'Chaque semaine,'],
+    [21.00, 23.40, 'on se retrouve *45 minutes*<br>en visio,'],
+    [23.50, 24.80, 'et tu as *un guide*'],
+    [24.80, 27.50, 'pour avancer<br>entre nos *rendez-vous*.'],
+    [28.10, 29.80, 'Tu veux qu’on parle<br>de *ton idée* ?'],
+    [29.90, 31.10, 'Écris-moi *« ÉLAN »*'],
+    [31.10, 32.40, 'en message privé.'],
+  ];
+  const END = 34.5;
+  // Effets sonores (lus par tools/sfx.py via output/sfx_events.json)
+  const SFX = [
+    [0.35, 'whoosh'], [1.55, 'whoosh'], [3.40, 'tick'], [3.90, 'pop'], [3.95, 'ding'], [4.30, 'pop'],
+    [5.00, 'whoosh'], [9.40, 'whoosh'], [11.00, 'whoosh'], [14.55, 'tick'], [17.25, 'tick'],
+    [20.00, 'whoosh'], [23.45, 'whoosh'], [27.60, 'whoosh'], [30.50, 'pop'], [30.55, 'ding'], [32.60, 'tick'],
+  ];
+
+  // ---------------- outils ----------------
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const E = {
+    io: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+    o: p => 1 - Math.pow(1 - p, 3),
+    i: p => p * p * p,
+    back: p => { const c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); },
+    lin: p => p,
+  };
+  const P = (t, a, d, e = 'o') => E[e](cl((t - a) / d));
+  const $ = id => document.getElementById(id);
+  const DEF = { x: 0, y: 0, s: 1, r: 0, o: 1, blur: 0, sx: 1 };
+
+  // Interpolation d'images clés : [[t, {props}, easing], ...]
+  function track(kf, t) {
+    const keys = new Set();
+    kf.forEach(k => Object.keys(k[1]).forEach(n => keys.add(n)));
+    const val = (k, n) => (n in k[1] ? k[1][n] : (n in DEF ? DEF[n] : 0));
+    // valeur effective = dernière valeur définie (héritage le long de la piste)
+    const full = []; let prev = {};
+    for (const k of kf) { prev = { ...prev, ...k[1] }; full.push([k[0], prev, k[2]]); }
+    const get = (k, n) => (n in k[1] ? k[1][n] : (n in DEF ? DEF[n] : 0));
+    if (t <= full[0][0]) { const o = {}; keys.forEach(n => o[n] = get(full[0], n)); return o; }
+    for (let i = 0; i < full.length - 1; i++) {
+      const a = full[i], b = full[i + 1];
+      if (t < b[0]) {
+        const p = E[b[2] || 'io'](cl((t - a[0]) / (b[0] - a[0])));
+        const o = {}; keys.forEach(n => { const va = get(a, n), vb = get(b, n); o[n] = va + (vb - va) * p; }); return o;
+      }
+    }
+    const o = {}; keys.forEach(n => o[n] = get(full[full.length - 1], n)); return o;
+  }
+  function apply(el, v) {
+    if (typeof el === 'string') el = $(el);
+    const o = v.o == null ? 1 : v.o;
+    if (o <= 0.002) { el.style.visibility = 'hidden'; return; }
+    el.style.visibility = '';
+    if ('L' in v) { el.style.left = v.L + 'px'; el.style.top = v.T + 'px'; el.style.width = v.W + 'px'; el.style.height = v.H + 'px'; }
+    el.style.transform = `translate(${v.x || 0}px,${v.y || 0}px) rotate(${v.r || 0}deg) scale(${v.s == null ? 1 : v.s}) scaleX(${v.sx == null ? 1 : v.sx})`;
+    el.style.opacity = o;
+    el.style.filter = v.blur > .05 ? `blur(${v.blur}px)` : 'none';
+  }
+  const bob = (t, ph, amp = 10, sp = 1.3) => Math.sin((t + ph) * sp) * amp;
+
+  // ---------------- pistes ----------------
+  const TL = {
+    // 1. prix
+    kicker: [[0.05, { o: 0, y: 30 }], [0.6, { o: 1, y: 0 }, 'o'], [4.9, {}], [5.25, { o: 0, y: -60, blur: 6 }, 'i']],
+    cardA: [[0.30, { x: 720, r: 8, o: 0 }], [1.05, { x: 0, r: -6, o: 1 }, 'o'],
+      [3.60, {}], [4.25, { x: -40, y: -130, s: .8, r: -9, o: .55 }, 'io'],
+      [4.95, {}], [5.30, { x: -820, o: 0, blur: 8 }, 'i']],
+    strike: [[3.40, { sx: 0, r: -7 }], [3.75, { sx: 1 }, 'io']],
+    cardB: [[1.55, { x: 760, y: 220, s: .62, r: 10, o: 0 }], [2.30, { x: 240, y: 170, s: .62, r: 6, o: 1 }, 'o'],
+      [3.90, {}], [4.50, { x: 0, y: 0, s: 1, r: -2 }, 'back'],
+      [5.00, {}], [5.35, { x: -900, o: 0, blur: 8 }, 'i']],
+    uline: [[4.10, { sx: 0 }], [4.55, { sx: 1 }, 'io']],
+    pill6: [[4.25, { o: 0, s: .6 }], [4.70, { o: 1, s: 1 }, 'back']],
+
+    // 2. présentation
+    brandTop: [[5.30, { o: 0 }], [5.80, { o: 1 }], [10.6, {}], [11.0, { o: 0 }]],
+    frame: [
+      [5.22, { L: 220, T: 560, W: 640, H: 790, o: 0, s: .9 }],
+      [5.80, { L: 220, T: 330, W: 640, H: 800, o: 1, s: 1 }, 'o'],
+      [9.35, {}],
+      [10.15, { L: 70, T: 470, W: 430, H: 560, r: -3 }, 'io'],
+      [11.00, {}],
+      [11.75, { L: 150, T: 400, W: 780, H: 800, r: 0 }, 'io'],
+      [14.50, {}], [15.10, { L: 135, T: 385, W: 810, H: 830 }, 'io'],
+      [17.20, {}], [17.80, { L: 120, T: 370, W: 840, H: 860 }, 'io'],
+      [20.00, {}], [20.75, { L: 70, T: 590, W: 450, H: 620, r: -3 }, 'io'],
+      [27.55, {}], [28.40, { L: 150, T: 380, W: 780, H: 860, r: 0 }, 'io'],
+    ],
+    esraTag: [[5.75, { o: 0, y: 30, s: .8 }], [6.25, { o: 1, y: 0, s: 1 }, 'back'], [9.30, {}], [9.65, { o: 0, y: 20 }]],
+    chipLaunch: [[6.70, { o: 0, x: -80, r: -10 }], [7.25, { o: 1, x: 0, r: -5 }, 'back'], [9.30, {}], [9.70, { o: 0, x: -120 }, 'i']],
+    chipWhere: [[8.40, { o: 0, y: -40, r: 12, s: .8 }], [8.95, { o: 1, y: 0, r: 5, s: 1 }, 'back'], [9.35, {}], [9.75, { o: 0, x: 140 }, 'i']],
+    weeks: [[9.95, { o: 0, x: 90 }], [10.55, { o: 1, x: 0 }, 'o'], [11.0, {}], [11.4, { o: 0, x: 260, blur: 6 }, 'i']],
+    weeksLine: [[10.45, { sx: 0 }], [10.9, { sx: 1 }, 'io']],
+
+    // 3. étapes (titres au-dessus du cadre)
+    h1: [[11.10, { o: 0, y: 30 }], [11.6, { o: 1, y: 0 }, 'o'], [14.40, {}], [14.75, { o: 0, y: -40 }, 'i']],
+    h2: [[14.80, { o: 0, y: 40 }], [15.25, { o: 1, y: 0 }, 'o'], [17.10, {}], [17.40, { o: 0, y: -40 }, 'i']],
+    h3: [[17.45, { o: 0, y: 40 }], [17.90, { o: 1, y: 0 }, 'o'], [19.90, {}], [20.20, { o: 0, y: -40 }, 'i']],
+    stepPill: [[11.5, { o: 0, s: .6 }], [11.9, { o: 1, s: 1 }, 'back'], [19.95, {}], [20.3, { o: 0 }]],
+
+    // 4. visio + guide
+    s4h: [[20.25, { o: 0, y: 30 }], [20.7, { o: 1, y: 0 }, 'o'], [27.5, {}], [27.95, { o: 0, y: -60, blur: 6 }, 'i']],
+    v1: [[21.00, { o: 0, y: 30 }], [21.45, { o: 1, y: 0 }, 'o']],
+    v2: [[21.75, { o: 0, y: 30, s: .9 }], [22.25, { o: 1, y: 0, s: 1 }, 'back']],
+    v3: [[22.35, { o: 0, y: 20 }], [22.8, { o: 1, y: 0 }, 'o']],
+    card2: [[23.45, { x: 640, r: 12, o: 0 }], [24.15, { x: 0, r: 3, o: 1 }, 'o'], [27.55, {}], [28.1, { x: 700, r: 14, o: 0, blur: 6 }, 'i']],
+    pg1: [[24.25, { r: 0, x: 0 }], [24.95, { r: -13, x: -62, y: 8 }, 'back']],
+    pg2: [[24.35, { r: 0, x: 0 }], [25.05, { r: 12, x: 62, y: 8 }, 'back']],
+    pg3: [[24.15, { r: 0, y: 0 }], [24.85, { r: -1, y: -10 }, 'o']],
+    card2Tag: [[25.10, { o: 0, y: 20 }], [25.55, { o: 1, y: 0 }, 'o']],
+
+    // 5. appel à l'action
+    s5h: [[28.10, { o: 0, y: 30 }], [28.6, { o: 1, y: 0 }, 'o']],
+    dm: [[29.75, { o: 0, y: 70, s: .9 }], [30.25, { o: 1, y: 0, s: 1 }, 'back']],
+    typing: [[29.9, { o: 0 }], [30.1, { o: 1 }], [30.4, {}], [30.5, { o: 0, s: .6 }]],
+    bubble: [[30.45, { o: 0, s: .4 }], [30.9, { o: 1, s: 1 }, 'back']],
+    sign: [[32.55, { o: 0, y: 30 }], [33.15, { o: 1, y: 0 }, 'o']],
+    signLine: [[32.9, { sx: 0 }], [33.4, { sx: 1 }, 'io']],
+  };
+
+  // Couches à l'intérieur du cadre : [entrée, sortie]
+  const LAYERS = {
+    lPortrait: [5.0, 11.15], lNote: [11.15, 14.55], lOffer: [14.55, 17.25],
+    lPhone: [17.25, 20.10], lVisio: [20.10, 27.70], lCta: [27.70, 99],
+  };
+
+  // ---------------- sous-titres ----------------
+  const fmt = s => s.replace(/\*(.+?)\*/g, '<span class="kw">$1</span>');
+  let lastSub = -2;
+  function renderSub(t) {
+    const sub = $('sub');
+    let idx = -1;
+    for (let i = 0; i < SUBS.length; i++) if (t >= SUBS[i][0] && t < SUBS[i][1]) idx = i;
+    if (idx !== lastSub) { sub.innerHTML = idx >= 0 ? '<div>' + fmt(SUBS[idx][2]) + '</div>' : ''; lastSub = idx; }
+    if (idx < 0) { sub.style.opacity = 0; return; }
+    const [a, b] = SUBS[idx];
+    const pin = P(t, a, .22), pout = cl((t - (b - .12)) / .12);
+    // pas de fondu de sortie quand la ligne suivante démarre tout de suite
+    const next = SUBS[idx + 1], chained = next && Math.abs(next[0] - b) < .05;
+    sub.style.opacity = pin * (chained ? 1 : 1 - pout);
+    sub.style.transform = `translateY(${(1 - pin) * 18}px)`;
+  }
+
+  function render(t) {
+    for (const id in TL) apply(id, track(TL[id], t));
+
+    // flottement léger des cartes
+    const fw = cl((t - 20.75) / .4) * (1 - cl((t - 27.55) / .3));
+    const fr = track(TL.frame, t);
+    fr.y = (fr.y || 0) + bob(t, 0, 9) * fw;
+    fr.r = (fr.r || 0) + Math.sin(t * .9) * .6 * fw;
+    apply('frame', fr);
+    if (t > 24.15 && t < 28.1) { const c = track(TL.card2, t); c.y = (c.y || 0) + bob(t, 1.7, 9); apply('card2', c); }
+    for (const [id, ph] of [['chipLaunch', 0], ['chipWhere', 1.1]]) {
+      const v = track(TL[id], t); v.y = (v.y || 0) + bob(t, ph, 8, 1.6); apply(id, v);
+    }
+    if (t > 1.05 && t < 3.6) { const v = track(TL.cardA, t); v.y = (v.y || 0) + bob(t, .3, 6, 1.5) * cl((t - 1.05) / .4); apply('cardA', v); }
+
+    // couches du cadre (fondu + glissement)
+    for (const id in LAYERS) {
+      const [a, b] = LAYERS[id], el = $(id);
+      const pin = id === 'lPortrait' ? 1 : P(t, a, .5, 'o');
+      const pout = P(t, b, .5, 'io');
+      const vis = t >= a - .01 && t < b + .5;
+      el.style.visibility = vis ? '' : 'hidden';
+      if (!vis) continue;
+      // volet qui monte : la nouvelle image recouvre l'ancienne sans fondu fantôme
+      el.style.opacity = 1;
+      el.style.clipPath = pin >= 1 ? 'none' : `inset(${(1 - pin) * 100}% 0 0 0)`;
+      el.style.transform = `translateY(${(1 - pin) * 40}px)`;
+      el.style.zIndex = Math.round(a * 10);
+    }
+    // Ken Burns sur les photos
+    $('lPortrait').querySelector('img').style.transform = `scale(${1.14 - .12 * P(t, 5, 6, 'lin')})`;
+    $('lCta').querySelector('img').style.transform = `scale(${1.02 + .1 * P(t, 27.7, 6.8, 'lin')})`;
+    // contour du cadre : noir partout, rose poudré sur la carte visio
+    const vk = cl((t - 20.1) / .4) * (1 - cl((t - 27.7) / .4));
+    $('frame').style.borderColor = vk > .5 ? '#141212' : '#141212';
+    $('frame').style.borderRadius = (46 - 6 * vk) + 'px';
+
+    // 3a carnet : gribouillis
+    [['scr1', 11.95], ['scr2', 12.45], ['scr3', 13.05]].forEach(([id, a]) => { $(id).style.strokeDashoffset = 1 - P(t, a, .7, 'io'); });
+    const bk = P(t, 12.9, .5, 'back');
+    $('bulb').setAttribute('transform', `translate(470 360) scale(${Math.max(.001, bk)}) rotate(${Math.sin(t * 2) * 6})`);
+    // 3b fiche offre : barres + cases
+    document.querySelectorAll('#fields .fld').forEach((f, i) => {
+      const a = 15.0 + i * .45;
+      f.querySelector('.bar').style.transform = `scaleX(${.15 + .85 * P(t, a, .45, 'io')})`;
+      f.querySelector('.bar').style.background = t > a + .3 ? '#141212' : '#E7DED2';
+      f.querySelector('.ck').classList.toggle('on', t > a + .4);
+    });
+    // 3c téléphone : vignettes qui apparaissent + cœur
+    document.querySelectorAll('#grid .tile').forEach((el, i) => {
+      const p = P(t, 17.7 + i * .2, .35, 'back');
+      el.style.transform = `scale(${Math.max(.001, p)})`; el.style.opacity = cl(p * 2);
+    });
+    const hk = P(t, 19.0, .5, 'back');
+    apply('heart', { s: Math.max(.001, hk), y: -40 * P(t, 19, 1.2, 'o'), r: Math.sin(t * 3) * 8, o: hk > 0 ? 1 : 0 });
+    $('postBtn').style.background = t > 18.9 ? '#B5727C' : '#141212';
+    // pastille d'étape
+    $('stepPill').textContent = t < 14.55 ? '01 / 03' : t < 17.25 ? '02 / 03' : '03 / 03';
+    // 4 visio : anneau 45 min
+    $('ringArc').style.strokeDashoffset = 1 - .75 * P(t, 21.8, 1.3, 'io');
+    // 5 indicateur de saisie
+    document.querySelectorAll('#typing i').forEach((d, i) => { d.style.transform = `translateY(${Math.sin(t * 9 - i * .9) * 5}px)`; });
+    // z : la carte 599 passe devant
+    $('cardB').style.zIndex = 3; $('cardA').style.zIndex = t < 3.9 ? 4 : 2;
+
+    renderSub(t);
+  }
+
+  window.render = render;
+  window.VIDEO_END = END;
+  window.SFX_EVENTS = SFX.map(([t, type]) => ({ t, type }));
+  window.addEventListener('load', () => {
+    const q = new URLSearchParams(location.search);
+    if (q.has('t')) render(parseFloat(q.get('t')));
+    else if (q.has('play')) {
+      const t0 = performance.now() - parseFloat(q.get('play') || 0) * 1000;
+      const loop = () => { const t = (performance.now() - t0) / 1000; render(t % END); requestAnimationFrame(loop); };
+      loop();
+    } else render(0);
+    window.READY = true;
+  });
+})();
+</script>
+</body>
+</html>

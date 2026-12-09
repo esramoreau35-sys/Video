@@ -1,0 +1,73 @@
+{
+ "end": 34.5,
+ "events": [
+  {
+   "t": 0.35,
+   "type": "whoosh"
+  },
+  {
+   "t": 1.55,
+   "type": "whoosh"
+  },
+  {
+   "t": 3.4,
+   "type": "tick"
+  },
+  {
+   "t": 3.9,
+   "type": "pop"
+  },
+  {
+   "t": 3.95,
+   "type": "ding"
+  },
+  {
+   "t": 4.3,
+   "type": "pop"
+  },
+  {
+   "t": 5,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.4,
+   "type": "whoosh"
+  },
+  {
+   "t": 11,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.55,
+   "type": "tick"
+  },
+  {
+   "t": 17.25,
+   "type": "tick"
+  },
+  {
+   "t": 20,
+   "type": "whoosh"
+  },
+  {
+   "t": 23.45,
+   "type": "whoosh"
+  },
+  {
+   "t": 27.6,
+   "type": "whoosh"
+  },
+  {
+   "t": 30.5,
+   "type": "pop"
+  },
+  {
+   "t": 30.55,
+   "type": "ding"
+  },
+  {
+   "t": 32.6,
+   "type": "tick"
+  }
+ ]
+}
