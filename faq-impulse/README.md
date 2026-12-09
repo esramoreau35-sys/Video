@@ -7,7 +7,7 @@ Vidéo verticale (9:16, 1080×1920, 30 i/s, 1 min environ) au format « FAQ » :
 | Fichier | À quoi il sert |
 |---|---|
 | `output/apercu.mp4` | Aperçu : les animations sur un fond qui imite ta vidéo face caméra, avec les sous-titres et les effets sonores. Il sert à voir le rythme. |
-| `output/incrustations_transparentes.mov` | Les animations seules, sur fond **transparent**. Pose-la au-dessus de ta vidéo dans CapCut (ordinateur) : piste « Incrustation ». |
+| `output/incrustations_transparentes_partie1.mov` et `_partie2.mov` | Les animations seules, sur fond **transparent**, coupées en deux moitiés (0 à 30 s, puis 30 s à la fin) car GitHub refuse les fichiers de plus de 100 Mo. Dans CapCut sur ordinateur, pose les deux bout à bout sur la piste d’incrustation, au-dessus de ta vidéo. |
 | `output/incrustations_fond_vert.mp4` | La même chose sur **fond vert**. Dans CapCut (téléphone), ajoute-la en incrustation, puis applique « Supprimer l’arrière-plan → Incrustation chroma » et choisis le vert. |
 | `output/effets_sonores.wav` | Les petits sons (frappe au clavier, pop, clic, whoosh, ding), calés sur les incrustations. |
 | `output/fond-rose.png` | Le fond rose uni (#F9D3E3) en 1080×1920, à mettre derrière toi si tu ne filmes pas devant un mur rose. |
