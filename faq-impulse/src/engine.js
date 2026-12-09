@@ -148,7 +148,7 @@
     // sous-titres
     const s = (window.SUBS || []).find((x) => t >= x.t && t < x.e);
     if (s) {
-      if (subsEl.textContent !== s.text) subsEl.textContent = s.text;
+      if (subsEl.dataset.k !== s.text) { subsEl.dataset.k = s.text; subsEl.innerHTML = s.text.replace(/\*([^*]+)\*/g, '<em>$1</em>'); }
       const k = clamp((t - s.t) / .12);
       subsEl.style.opacity = k;
       subsEl.style.transform = `translateY(${(1 - k) * 12}px)`;

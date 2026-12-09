@@ -60,7 +60,7 @@
   {
    "t": 0.9,
    "e": 2.38,
-   "text": "Les questions que vous"
+   "text": "Les *questions* que vous"
   },
   {
    "t": 2.38,
@@ -70,17 +70,17 @@
   {
    "t": 3.86,
    "e": 5.12,
-   "text": "sur mon accompagnement."
+   "text": "sur mon *accompagnement*."
   },
   {
    "t": 8.63,
    "e": 10.12,
-   "text": "Pour toi si tu"
+   "text": "Pour *toi* si tu"
   },
   {
    "t": 10.12,
    "e": 11.6,
-   "text": "veux créer quelque chose"
+   "text": "veux *créer* quelque chose"
   },
   {
    "t": 11.6,
@@ -95,12 +95,12 @@
   {
    "t": 14.56,
    "e": 15.45,
-   "text": "où commencer."
+   "text": "où *commencer*."
   },
   {
    "t": 20.86,
    "e": 22.12,
-   "text": "Un mois complet,"
+   "text": "Un *mois* complet,"
   },
   {
    "t": 22.22,
@@ -110,12 +110,12 @@
   {
    "t": 23.7,
    "e": 24.22,
-   "text": "semaine."
+   "text": "*semaine*."
   },
   {
    "t": 31.75,
    "e": 32.86,
-   "text": "Pour les quatre"
+   "text": "Pour les *quatre*"
   },
   {
    "t": 32.86,
@@ -125,17 +125,17 @@
   {
    "t": 33.49,
    "e": 36.08,
-   "text": "c’est 599 € en"
+   "text": "c’est *599* € en"
   },
   {
    "t": 36.08,
    "e": 37.34,
-   "text": "échange d’un témoignage."
+   "text": "échange d’un *témoignage*."
   },
   {
    "t": 42.41,
    "e": 43.67,
-   "text": "Pas du tout."
+   "text": "Pas du *tout*."
   },
   {
    "t": 44.02,
@@ -145,7 +145,7 @@
   {
    "t": 45.5,
    "e": 46.02,
-   "text": "audience,"
+   "text": "*audience*,"
   },
   {
    "t": 46.12,
@@ -155,7 +155,7 @@
   {
    "t": 47.6,
    "e": 48.49,
-   "text": "ton idée."
+   "text": "ton *idée*."
   },
   {
    "t": 50.94,
@@ -170,17 +170,22 @@
   {
    "t": 53.91,
    "e": 54.43,
-   "text": "toi,"
+   "text": "*toi*,"
   },
   {
    "t": 54.53,
+   "e": 55.64,
+   "text": "l’appel découverte est"
+  },
+  {
+   "t": 55.64,
    "e": 56.16,
-   "text": "l’appel découverte est gratuit."
+   "text": "*gratuit*."
   },
   {
    "t": 56.51,
    "e": 57.77,
-   "text": "Lien en bio."
+   "text": "Lien en *bio*."
   }
  ]
 }
